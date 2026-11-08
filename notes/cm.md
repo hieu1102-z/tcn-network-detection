@@ -1,57 +1,44 @@
-## chạy môi trường ảo trước khi chạy các lệnh
+# Các lệnh chạy từ thư mục gốc dự án
 
-# chạy bằng powershell
+## Môi trường
 
 ```powershell
 .venv\Scripts\Activate.ps1
-```
-
-# *chạy lần đầu cài thư viện*
-
-```
 pip install -r requirements.txt
 ```
 
-### EDA
+## EDA
 
-# khảo sát một file (thay Syn.csv bằng tên file)
+Khảo sát nhanh 1.000 dòng đầu mỗi CSV, tạo báo cáo riêng từng file:
 
-```
-.\.venv\Scripts\python.exe src\stage1_eda.py Syn.csv
-```
-
-```
-python.exe src\stage1_eda.py <tên file>
+```powershell
+python src/eda-cicddos2019.py --row 1000 --chunk 500 --file --output-dir reports/cicddos2019/eda_smoke
+python src/eda-cicids2017.py --row 1000 --chunk 500 --file --encoding utf-8-sig --output-dir reports/cicids2017/eda_smoke
 ```
 
-# khảo sát 1 fiel với số dòng giới hạn (thay tên file)
+Quét toàn bộ từng dataset, giữ mẫu 200.000 dòng và tạo báo cáo tổng hợp:
 
-*mặc định là 100000 dòng*
-
-```
-.\.venv\Scripts\python.exe src\stage1_eda.py DrDos_UDP.csv --nrows 500000
-```
-
-```
-python.exe src\stage1_eda.py DrDos_UDP.csv --nrows 500000
+```powershell
+python src/eda-cicddos2019.py --row 0 --chunk 100000 --sample-size 200000 --plot-sample 10000 --all
+python src/eda-cicids2017.py --row 0 --chunk 100000 --sample-size 200000 --plot-sample 10000 --all --encoding utf-8-sig
 ```
 
-*--nrows 0 sẽ đọc toàn bộ file*
+`--row` giới hạn số dòng mỗi CSV; `0` là toàn bộ. `--file` tạo báo cáo từng CSV, `--all` tạo báo cáo chung. `--data-dir` chỉ định thư mục CSV; không truyền tên file làm đối số vị trí. Xem [hướng dẫn EDA](huong-dan-chay-eda.md).
 
-```
-.\.venv\Scripts\python.exe src\stage1_eda.py Syn.csv --nrows 0
-```
+## Tiền xử lý
 
-### preprocess
+Chạy trực tiếp `preprocess.py`. Các lệnh dưới chỉ khảo sát pipeline hiện có, chưa đáp ứng chia tập theo nhóm/thời gian cho TCN. Mã hiện đổi mọi nhãn khác BENIGN thành tên file; cần sửa trước khi dùng với CSV đa nhãn hoặc CICIDS2017. Dùng output riêng cho mỗi cấu hình vì script có thể ghi đè các split.
 
-# chạy preprocess hết các file
+Thử trên 1.000 dòng mỗi file CICDDoS2019:
 
-```
-python.exe src\preprocess.py --all-files --all-rows --chunksize 25000 --sample-rows 10000 --output data\processed
+```powershell
+python src/preprocess.py --input-dir data/raw/cicddos2019 --all-files --nrows 1000 --output data/processed_test
 ```
 
-# chạy preprocess 1000 hàng mỗi file
+Quét toàn bộ khi đã kiểm tra quy tắc nhãn và dung lượng:
 
+```powershell
+python src/preprocess.py --input-dir data/raw/cicddos2019 --all-files --all-rows --chunksize 25000 --sample-rows 10000 --output data/processed
 ```
-python.exe src\preprocess.py --all-files --nrows 1000 --output data\processed_test
-```
+
+Xem [quy trình tiền xử lý và chia tập](../docs/03_tien_xu_ly_va_chia_tap.md).

@@ -1,0 +1,1171 @@
+﻿label,feature,rows,scope,missing_count,parse_failure_count,inf_count,negative_count,finite_count,missing_pct
+BENIGN,ACK Flag Count,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Active Max,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Active Mean,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Active Min,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Active Std,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Average Packet Size,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Avg Bwd Segment Size,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Avg Fwd Segment Size,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd Avg Bulk Rate,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd Avg Bytes/Bulk,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd Avg Packets/Bulk,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd Header Length,2273097,all_scanned_rows,0,0,0,22,2273097,0.0
+BENIGN,Bwd IAT Max,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd IAT Mean,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd IAT Min,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd IAT Std,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd IAT Total,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd PSH Flags,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd Packet Length Max,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd Packet Length Mean,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd Packet Length Min,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd Packet Length Std,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd Packets/s,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Bwd URG Flags,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,CWE Flag Count,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Destination Port,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Down/Up Ratio,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,ECE Flag Count,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,FIN Flag Count,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Flow Bytes/s,2273097,all_scanned_rows,409,0,1368,85,2271320,0.01799307288690276
+BENIGN,Flow Duration,2273097,all_scanned_rows,0,0,0,115,2273097,0.0
+BENIGN,Flow IAT Max,2273097,all_scanned_rows,0,0,0,115,2273097,0.0
+BENIGN,Flow IAT Mean,2273097,all_scanned_rows,0,0,0,115,2273097,0.0
+BENIGN,Flow IAT Min,2273097,all_scanned_rows,0,0,0,2697,2273097,0.0
+BENIGN,Flow IAT Std,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Flow Packets/s,2273097,all_scanned_rows,0,0,1777,115,2271320,0.0
+BENIGN,Fwd Avg Bulk Rate,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd Avg Bytes/Bulk,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd Avg Packets/Bulk,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd Header Length,2273097,all_scanned_rows,0,0,0,35,2273097,0.0
+BENIGN,Fwd Header Length.1,2273097,all_scanned_rows,0,0,0,35,2273097,0.0
+BENIGN,Fwd IAT Max,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd IAT Mean,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd IAT Min,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd IAT Std,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd IAT Total,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd PSH Flags,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd Packet Length Max,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd Packet Length Mean,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd Packet Length Min,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd Packet Length Std,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd Packets/s,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Fwd URG Flags,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Idle Max,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Idle Mean,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Idle Min,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Idle Std,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Init_Win_bytes_backward,2273097,all_scanned_rows,0,0,0,1318981,2273097,0.0
+BENIGN,Init_Win_bytes_forward,2273097,all_scanned_rows,0,0,0,1001182,2273097,0.0
+BENIGN,Max Packet Length,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Min Packet Length,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,PSH Flag Count,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Packet Length Mean,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Packet Length Std,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Packet Length Variance,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,RST Flag Count,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,SYN Flag Count,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Subflow Bwd Bytes,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Subflow Bwd Packets,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Subflow Fwd Bytes,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Subflow Fwd Packets,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Total Backward Packets,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Total Fwd Packets,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Total Length of Bwd Packets,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,Total Length of Fwd Packets,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,URG Flag Count,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,act_data_pkt_fwd,2273097,all_scanned_rows,0,0,0,0,2273097,0.0
+BENIGN,min_seg_size_forward,2273097,all_scanned_rows,0,0,0,35,2273097,0.0
+DDoS,ACK Flag Count,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Active Max,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Active Mean,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Active Min,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Active Std,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Average Packet Size,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Avg Bwd Segment Size,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Avg Fwd Segment Size,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd Avg Bulk Rate,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd Avg Bytes/Bulk,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd Avg Packets/Bulk,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd Header Length,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd IAT Max,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd IAT Mean,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd IAT Min,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd IAT Std,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd IAT Total,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd PSH Flags,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd Packet Length Max,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd Packet Length Mean,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd Packet Length Min,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd Packet Length Std,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd Packets/s,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Bwd URG Flags,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,CWE Flag Count,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Destination Port,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Down/Up Ratio,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,ECE Flag Count,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,FIN Flag Count,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Flow Bytes/s,128027,all_scanned_rows,0,0,2,0,128025,0.0
+DDoS,Flow Duration,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Flow IAT Max,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Flow IAT Mean,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Flow IAT Min,128027,all_scanned_rows,0,0,0,19,128027,0.0
+DDoS,Flow IAT Std,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Flow Packets/s,128027,all_scanned_rows,0,0,2,0,128025,0.0
+DDoS,Fwd Avg Bulk Rate,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd Avg Bytes/Bulk,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd Avg Packets/Bulk,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd Header Length,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd Header Length.1,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd IAT Max,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd IAT Mean,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd IAT Min,128027,all_scanned_rows,0,0,0,6,128027,0.0
+DDoS,Fwd IAT Std,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd IAT Total,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd PSH Flags,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd Packet Length Max,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd Packet Length Mean,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd Packet Length Min,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd Packet Length Std,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd Packets/s,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Fwd URG Flags,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Idle Max,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Idle Mean,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Idle Min,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Idle Std,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Init_Win_bytes_backward,128027,all_scanned_rows,0,0,0,46528,128027,0.0
+DDoS,Init_Win_bytes_forward,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Max Packet Length,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Min Packet Length,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,PSH Flag Count,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Packet Length Mean,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Packet Length Std,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Packet Length Variance,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,RST Flag Count,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,SYN Flag Count,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Subflow Bwd Bytes,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Subflow Bwd Packets,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Subflow Fwd Bytes,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Subflow Fwd Packets,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Total Backward Packets,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Total Fwd Packets,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Total Length of Bwd Packets,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,Total Length of Fwd Packets,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,URG Flag Count,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,act_data_pkt_fwd,128027,all_scanned_rows,0,0,0,0,128027,0.0
+DDoS,min_seg_size_forward,128027,all_scanned_rows,0,0,0,0,128027,0.0
+PortScan,ACK Flag Count,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Active Max,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Active Mean,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Active Min,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Active Std,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Average Packet Size,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Avg Bwd Segment Size,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Avg Fwd Segment Size,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd Avg Bulk Rate,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd Avg Bytes/Bulk,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd Avg Packets/Bulk,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd Header Length,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd IAT Max,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd IAT Mean,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd IAT Min,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd IAT Std,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd IAT Total,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd PSH Flags,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd Packet Length Max,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd Packet Length Mean,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd Packet Length Min,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd Packet Length Std,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd Packets/s,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Bwd URG Flags,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,CWE Flag Count,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Destination Port,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Down/Up Ratio,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,ECE Flag Count,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,FIN Flag Count,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Flow Bytes/s,158930,all_scanned_rows,0,0,126,0,158804,0.0
+PortScan,Flow Duration,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Flow IAT Max,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Flow IAT Mean,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Flow IAT Min,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Flow IAT Std,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Flow Packets/s,158930,all_scanned_rows,0,0,126,0,158804,0.0
+PortScan,Fwd Avg Bulk Rate,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd Avg Bytes/Bulk,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd Avg Packets/Bulk,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd Header Length,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd Header Length.1,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd IAT Max,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd IAT Mean,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd IAT Min,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd IAT Std,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd IAT Total,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd PSH Flags,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd Packet Length Max,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd Packet Length Mean,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd Packet Length Min,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd Packet Length Std,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd Packets/s,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Fwd URG Flags,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Idle Max,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Idle Mean,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Idle Min,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Idle Std,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Init_Win_bytes_backward,158930,all_scanned_rows,0,0,0,64,158930,0.0
+PortScan,Init_Win_bytes_forward,158930,all_scanned_rows,0,0,0,7,158930,0.0
+PortScan,Max Packet Length,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Min Packet Length,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,PSH Flag Count,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Packet Length Mean,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Packet Length Std,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Packet Length Variance,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,RST Flag Count,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,SYN Flag Count,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Subflow Bwd Bytes,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Subflow Bwd Packets,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Subflow Fwd Bytes,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Subflow Fwd Packets,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Total Backward Packets,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Total Fwd Packets,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Total Length of Bwd Packets,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,Total Length of Fwd Packets,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,URG Flag Count,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,act_data_pkt_fwd,158930,all_scanned_rows,0,0,0,0,158930,0.0
+PortScan,min_seg_size_forward,158930,all_scanned_rows,0,0,0,0,158930,0.0
+Bot,ACK Flag Count,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Active Max,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Active Mean,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Active Min,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Active Std,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Average Packet Size,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Avg Bwd Segment Size,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Avg Fwd Segment Size,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd Avg Bulk Rate,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd Avg Bytes/Bulk,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd Avg Packets/Bulk,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd Header Length,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd IAT Max,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd IAT Mean,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd IAT Min,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd IAT Std,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd IAT Total,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd PSH Flags,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd Packet Length Max,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd Packet Length Mean,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd Packet Length Min,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd Packet Length Std,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd Packets/s,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Bwd URG Flags,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,CWE Flag Count,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Destination Port,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Down/Up Ratio,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,ECE Flag Count,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,FIN Flag Count,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Flow Bytes/s,1966,all_scanned_rows,0,0,10,0,1956,0.0
+Bot,Flow Duration,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Flow IAT Max,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Flow IAT Mean,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Flow IAT Min,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Flow IAT Std,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Flow Packets/s,1966,all_scanned_rows,0,0,10,0,1956,0.0
+Bot,Fwd Avg Bulk Rate,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd Avg Bytes/Bulk,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd Avg Packets/Bulk,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd Header Length,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd Header Length.1,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd IAT Max,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd IAT Mean,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd IAT Min,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd IAT Std,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd IAT Total,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd PSH Flags,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd Packet Length Max,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd Packet Length Mean,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd Packet Length Min,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd Packet Length Std,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd Packets/s,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Fwd URG Flags,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Idle Max,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Idle Mean,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Idle Min,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Idle Std,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Init_Win_bytes_backward,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Init_Win_bytes_forward,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Max Packet Length,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Min Packet Length,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,PSH Flag Count,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Packet Length Mean,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Packet Length Std,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Packet Length Variance,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,RST Flag Count,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,SYN Flag Count,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Subflow Bwd Bytes,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Subflow Bwd Packets,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Subflow Fwd Bytes,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Subflow Fwd Packets,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Total Backward Packets,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Total Fwd Packets,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Total Length of Bwd Packets,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,Total Length of Fwd Packets,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,URG Flag Count,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,act_data_pkt_fwd,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Bot,min_seg_size_forward,1966,all_scanned_rows,0,0,0,0,1966,0.0
+Infiltration,ACK Flag Count,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Active Max,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Active Mean,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Active Min,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Active Std,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Average Packet Size,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Avg Bwd Segment Size,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Avg Fwd Segment Size,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd Avg Bulk Rate,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd Avg Bytes/Bulk,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd Avg Packets/Bulk,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd Header Length,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd IAT Max,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd IAT Mean,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd IAT Min,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd IAT Std,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd IAT Total,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd PSH Flags,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd Packet Length Max,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd Packet Length Mean,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd Packet Length Min,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd Packet Length Std,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd Packets/s,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Bwd URG Flags,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,CWE Flag Count,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Destination Port,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Down/Up Ratio,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,ECE Flag Count,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,FIN Flag Count,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Flow Bytes/s,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Flow Duration,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Flow IAT Max,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Flow IAT Mean,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Flow IAT Min,36,all_scanned_rows,0,0,0,1,36,0.0
+Infiltration,Flow IAT Std,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Flow Packets/s,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd Avg Bulk Rate,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd Avg Bytes/Bulk,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd Avg Packets/Bulk,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd Header Length,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd Header Length.1,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd IAT Max,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd IAT Mean,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd IAT Min,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd IAT Std,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd IAT Total,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd PSH Flags,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd Packet Length Max,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd Packet Length Mean,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd Packet Length Min,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd Packet Length Std,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd Packets/s,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Fwd URG Flags,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Idle Max,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Idle Mean,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Idle Min,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Idle Std,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Init_Win_bytes_backward,36,all_scanned_rows,0,0,0,3,36,0.0
+Infiltration,Init_Win_bytes_forward,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Max Packet Length,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Min Packet Length,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,PSH Flag Count,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Packet Length Mean,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Packet Length Std,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Packet Length Variance,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,RST Flag Count,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,SYN Flag Count,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Subflow Bwd Bytes,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Subflow Bwd Packets,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Subflow Fwd Bytes,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Subflow Fwd Packets,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Total Backward Packets,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Total Fwd Packets,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Total Length of Bwd Packets,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,Total Length of Fwd Packets,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,URG Flag Count,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,act_data_pkt_fwd,36,all_scanned_rows,0,0,0,0,36,0.0
+Infiltration,min_seg_size_forward,36,all_scanned_rows,0,0,0,0,36,0.0
+Web Attack � Brute Force,ACK Flag Count,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Active Max,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Active Mean,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Active Min,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Active Std,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Average Packet Size,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Avg Bwd Segment Size,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Avg Fwd Segment Size,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd Avg Bulk Rate,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd Avg Bytes/Bulk,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd Avg Packets/Bulk,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd Header Length,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd IAT Max,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd IAT Mean,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd IAT Min,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd IAT Std,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd IAT Total,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd PSH Flags,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd Packet Length Max,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd Packet Length Mean,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd Packet Length Min,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd Packet Length Std,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd Packets/s,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Bwd URG Flags,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,CWE Flag Count,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Destination Port,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Down/Up Ratio,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,ECE Flag Count,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,FIN Flag Count,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Flow Bytes/s,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Flow Duration,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Flow IAT Max,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Flow IAT Mean,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Flow IAT Min,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Flow IAT Std,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Flow Packets/s,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd Avg Bulk Rate,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd Avg Bytes/Bulk,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd Avg Packets/Bulk,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd Header Length,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd Header Length.1,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd IAT Max,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd IAT Mean,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd IAT Min,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd IAT Std,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd IAT Total,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd PSH Flags,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd Packet Length Max,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd Packet Length Mean,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd Packet Length Min,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd Packet Length Std,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd Packets/s,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Fwd URG Flags,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Idle Max,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Idle Mean,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Idle Min,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Idle Std,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Init_Win_bytes_backward,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Init_Win_bytes_forward,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Max Packet Length,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Min Packet Length,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,PSH Flag Count,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Packet Length Mean,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Packet Length Std,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Packet Length Variance,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,RST Flag Count,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,SYN Flag Count,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Subflow Bwd Bytes,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Subflow Bwd Packets,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Subflow Fwd Bytes,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Subflow Fwd Packets,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Total Backward Packets,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Total Fwd Packets,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Total Length of Bwd Packets,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,Total Length of Fwd Packets,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,URG Flag Count,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,act_data_pkt_fwd,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � Brute Force,min_seg_size_forward,1507,all_scanned_rows,0,0,0,0,1507,0.0
+Web Attack � XSS,ACK Flag Count,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Active Max,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Active Mean,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Active Min,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Active Std,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Average Packet Size,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Avg Bwd Segment Size,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Avg Fwd Segment Size,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd Avg Bulk Rate,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd Avg Bytes/Bulk,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd Avg Packets/Bulk,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd Header Length,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd IAT Max,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd IAT Mean,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd IAT Min,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd IAT Std,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd IAT Total,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd PSH Flags,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd Packet Length Max,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd Packet Length Mean,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd Packet Length Min,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd Packet Length Std,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd Packets/s,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Bwd URG Flags,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,CWE Flag Count,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Destination Port,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Down/Up Ratio,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,ECE Flag Count,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,FIN Flag Count,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Flow Bytes/s,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Flow Duration,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Flow IAT Max,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Flow IAT Mean,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Flow IAT Min,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Flow IAT Std,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Flow Packets/s,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd Avg Bulk Rate,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd Avg Bytes/Bulk,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd Avg Packets/Bulk,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd Header Length,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd Header Length.1,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd IAT Max,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd IAT Mean,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd IAT Min,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd IAT Std,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd IAT Total,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd PSH Flags,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd Packet Length Max,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd Packet Length Mean,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd Packet Length Min,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd Packet Length Std,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd Packets/s,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Fwd URG Flags,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Idle Max,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Idle Mean,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Idle Min,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Idle Std,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Init_Win_bytes_backward,652,all_scanned_rows,0,0,0,17,652,0.0
+Web Attack � XSS,Init_Win_bytes_forward,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Max Packet Length,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Min Packet Length,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,PSH Flag Count,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Packet Length Mean,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Packet Length Std,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Packet Length Variance,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,RST Flag Count,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,SYN Flag Count,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Subflow Bwd Bytes,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Subflow Bwd Packets,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Subflow Fwd Bytes,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Subflow Fwd Packets,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Total Backward Packets,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Total Fwd Packets,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Total Length of Bwd Packets,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,Total Length of Fwd Packets,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,URG Flag Count,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,act_data_pkt_fwd,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � XSS,min_seg_size_forward,652,all_scanned_rows,0,0,0,0,652,0.0
+Web Attack � Sql Injection,ACK Flag Count,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Active Max,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Active Mean,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Active Min,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Active Std,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Average Packet Size,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Avg Bwd Segment Size,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Avg Fwd Segment Size,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd Avg Bulk Rate,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd Avg Bytes/Bulk,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd Avg Packets/Bulk,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd Header Length,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd IAT Max,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd IAT Mean,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd IAT Min,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd IAT Std,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd IAT Total,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd PSH Flags,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd Packet Length Max,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd Packet Length Mean,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd Packet Length Min,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd Packet Length Std,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd Packets/s,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Bwd URG Flags,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,CWE Flag Count,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Destination Port,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Down/Up Ratio,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,ECE Flag Count,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,FIN Flag Count,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Flow Bytes/s,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Flow Duration,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Flow IAT Max,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Flow IAT Mean,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Flow IAT Min,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Flow IAT Std,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Flow Packets/s,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd Avg Bulk Rate,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd Avg Bytes/Bulk,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd Avg Packets/Bulk,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd Header Length,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd Header Length.1,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd IAT Max,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd IAT Mean,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd IAT Min,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd IAT Std,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd IAT Total,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd PSH Flags,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd Packet Length Max,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd Packet Length Mean,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd Packet Length Min,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd Packet Length Std,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd Packets/s,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Fwd URG Flags,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Idle Max,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Idle Mean,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Idle Min,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Idle Std,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Init_Win_bytes_backward,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Init_Win_bytes_forward,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Max Packet Length,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Min Packet Length,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,PSH Flag Count,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Packet Length Mean,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Packet Length Std,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Packet Length Variance,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,RST Flag Count,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,SYN Flag Count,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Subflow Bwd Bytes,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Subflow Bwd Packets,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Subflow Fwd Bytes,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Subflow Fwd Packets,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Total Backward Packets,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Total Fwd Packets,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Total Length of Bwd Packets,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,Total Length of Fwd Packets,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,URG Flag Count,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,act_data_pkt_fwd,21,all_scanned_rows,0,0,0,0,21,0.0
+Web Attack � Sql Injection,min_seg_size_forward,21,all_scanned_rows,0,0,0,0,21,0.0
+FTP-Patator,ACK Flag Count,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Active Max,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Active Mean,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Active Min,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Active Std,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Average Packet Size,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Avg Bwd Segment Size,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Avg Fwd Segment Size,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd Avg Bulk Rate,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd Avg Bytes/Bulk,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd Avg Packets/Bulk,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd Header Length,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd IAT Max,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd IAT Mean,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd IAT Min,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd IAT Std,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd IAT Total,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd PSH Flags,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd Packet Length Max,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd Packet Length Mean,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd Packet Length Min,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd Packet Length Std,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd Packets/s,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Bwd URG Flags,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,CWE Flag Count,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Destination Port,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Down/Up Ratio,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,ECE Flag Count,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,FIN Flag Count,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Flow Bytes/s,7938,all_scanned_rows,0,0,3,0,7935,0.0
+FTP-Patator,Flow Duration,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Flow IAT Max,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Flow IAT Mean,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Flow IAT Min,7938,all_scanned_rows,0,0,0,4,7938,0.0
+FTP-Patator,Flow IAT Std,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Flow Packets/s,7938,all_scanned_rows,0,0,3,0,7935,0.0
+FTP-Patator,Fwd Avg Bulk Rate,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd Avg Bytes/Bulk,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd Avg Packets/Bulk,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd Header Length,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd Header Length.1,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd IAT Max,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd IAT Mean,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd IAT Min,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd IAT Std,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd IAT Total,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd PSH Flags,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd Packet Length Max,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd Packet Length Mean,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd Packet Length Min,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd Packet Length Std,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd Packets/s,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Fwd URG Flags,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Idle Max,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Idle Mean,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Idle Min,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Idle Std,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Init_Win_bytes_backward,7938,all_scanned_rows,0,0,0,1494,7938,0.0
+FTP-Patator,Init_Win_bytes_forward,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Max Packet Length,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Min Packet Length,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,PSH Flag Count,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Packet Length Mean,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Packet Length Std,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Packet Length Variance,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,RST Flag Count,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,SYN Flag Count,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Subflow Bwd Bytes,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Subflow Bwd Packets,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Subflow Fwd Bytes,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Subflow Fwd Packets,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Total Backward Packets,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Total Fwd Packets,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Total Length of Bwd Packets,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,Total Length of Fwd Packets,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,URG Flag Count,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,act_data_pkt_fwd,7938,all_scanned_rows,0,0,0,0,7938,0.0
+FTP-Patator,min_seg_size_forward,7938,all_scanned_rows,0,0,0,0,7938,0.0
+SSH-Patator,ACK Flag Count,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Active Max,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Active Mean,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Active Min,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Active Std,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Average Packet Size,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Avg Bwd Segment Size,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Avg Fwd Segment Size,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd Avg Bulk Rate,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd Avg Bytes/Bulk,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd Avg Packets/Bulk,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd Header Length,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd IAT Max,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd IAT Mean,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd IAT Min,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd IAT Std,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd IAT Total,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd PSH Flags,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd Packet Length Max,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd Packet Length Mean,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd Packet Length Min,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd Packet Length Std,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd Packets/s,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Bwd URG Flags,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,CWE Flag Count,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Destination Port,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Down/Up Ratio,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,ECE Flag Count,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,FIN Flag Count,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Flow Bytes/s,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Flow Duration,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Flow IAT Max,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Flow IAT Mean,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Flow IAT Min,5897,all_scanned_rows,0,0,0,2,5897,0.0
+SSH-Patator,Flow IAT Std,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Flow Packets/s,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd Avg Bulk Rate,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd Avg Bytes/Bulk,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd Avg Packets/Bulk,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd Header Length,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd Header Length.1,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd IAT Max,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd IAT Mean,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd IAT Min,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd IAT Std,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd IAT Total,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd PSH Flags,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd Packet Length Max,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd Packet Length Mean,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd Packet Length Min,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd Packet Length Std,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd Packets/s,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Fwd URG Flags,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Idle Max,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Idle Mean,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Idle Min,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Idle Std,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Init_Win_bytes_backward,5897,all_scanned_rows,0,0,0,12,5897,0.0
+SSH-Patator,Init_Win_bytes_forward,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Max Packet Length,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Min Packet Length,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,PSH Flag Count,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Packet Length Mean,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Packet Length Std,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Packet Length Variance,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,RST Flag Count,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,SYN Flag Count,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Subflow Bwd Bytes,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Subflow Bwd Packets,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Subflow Fwd Bytes,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Subflow Fwd Packets,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Total Backward Packets,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Total Fwd Packets,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Total Length of Bwd Packets,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,Total Length of Fwd Packets,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,URG Flag Count,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,act_data_pkt_fwd,5897,all_scanned_rows,0,0,0,0,5897,0.0
+SSH-Patator,min_seg_size_forward,5897,all_scanned_rows,0,0,0,0,5897,0.0
+DoS slowloris,ACK Flag Count,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Active Max,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Active Mean,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Active Min,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Active Std,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Average Packet Size,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Avg Bwd Segment Size,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Avg Fwd Segment Size,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd Avg Bulk Rate,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd Avg Bytes/Bulk,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd Avg Packets/Bulk,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd Header Length,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd IAT Max,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd IAT Mean,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd IAT Min,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd IAT Std,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd IAT Total,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd PSH Flags,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd Packet Length Max,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd Packet Length Mean,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd Packet Length Min,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd Packet Length Std,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd Packets/s,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Bwd URG Flags,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,CWE Flag Count,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Destination Port,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Down/Up Ratio,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,ECE Flag Count,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,FIN Flag Count,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Flow Bytes/s,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Flow Duration,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Flow IAT Max,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Flow IAT Mean,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Flow IAT Min,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Flow IAT Std,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Flow Packets/s,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd Avg Bulk Rate,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd Avg Bytes/Bulk,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd Avg Packets/Bulk,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd Header Length,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd Header Length.1,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd IAT Max,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd IAT Mean,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd IAT Min,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd IAT Std,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd IAT Total,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd PSH Flags,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd Packet Length Max,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd Packet Length Mean,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd Packet Length Min,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd Packet Length Std,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd Packets/s,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Fwd URG Flags,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Idle Max,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Idle Mean,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Idle Min,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Idle Std,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Init_Win_bytes_backward,5796,all_scanned_rows,0,0,0,1642,5796,0.0
+DoS slowloris,Init_Win_bytes_forward,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Max Packet Length,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Min Packet Length,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,PSH Flag Count,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Packet Length Mean,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Packet Length Std,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Packet Length Variance,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,RST Flag Count,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,SYN Flag Count,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Subflow Bwd Bytes,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Subflow Bwd Packets,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Subflow Fwd Bytes,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Subflow Fwd Packets,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Total Backward Packets,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Total Fwd Packets,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Total Length of Bwd Packets,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,Total Length of Fwd Packets,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,URG Flag Count,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,act_data_pkt_fwd,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS slowloris,min_seg_size_forward,5796,all_scanned_rows,0,0,0,0,5796,0.0
+DoS Slowhttptest,ACK Flag Count,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Active Max,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Active Mean,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Active Min,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Active Std,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Average Packet Size,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Avg Bwd Segment Size,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Avg Fwd Segment Size,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd Avg Bulk Rate,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd Avg Bytes/Bulk,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd Avg Packets/Bulk,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd Header Length,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd IAT Max,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd IAT Mean,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd IAT Min,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd IAT Std,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd IAT Total,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd PSH Flags,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd Packet Length Max,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd Packet Length Mean,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd Packet Length Min,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd Packet Length Std,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd Packets/s,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Bwd URG Flags,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,CWE Flag Count,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Destination Port,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Down/Up Ratio,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,ECE Flag Count,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,FIN Flag Count,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Flow Bytes/s,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Flow Duration,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Flow IAT Max,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Flow IAT Mean,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Flow IAT Min,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Flow IAT Std,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Flow Packets/s,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd Avg Bulk Rate,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd Avg Bytes/Bulk,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd Avg Packets/Bulk,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd Header Length,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd Header Length.1,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd IAT Max,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd IAT Mean,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd IAT Min,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd IAT Std,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd IAT Total,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd PSH Flags,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd Packet Length Max,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd Packet Length Mean,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd Packet Length Min,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd Packet Length Std,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd Packets/s,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Fwd URG Flags,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Idle Max,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Idle Mean,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Idle Min,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Idle Std,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Init_Win_bytes_backward,5499,all_scanned_rows,0,0,0,3172,5499,0.0
+DoS Slowhttptest,Init_Win_bytes_forward,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Max Packet Length,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Min Packet Length,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,PSH Flag Count,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Packet Length Mean,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Packet Length Std,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Packet Length Variance,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,RST Flag Count,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,SYN Flag Count,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Subflow Bwd Bytes,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Subflow Bwd Packets,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Subflow Fwd Bytes,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Subflow Fwd Packets,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Total Backward Packets,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Total Fwd Packets,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Total Length of Bwd Packets,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,Total Length of Fwd Packets,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,URG Flag Count,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,act_data_pkt_fwd,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Slowhttptest,min_seg_size_forward,5499,all_scanned_rows,0,0,0,0,5499,0.0
+DoS Hulk,ACK Flag Count,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Active Max,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Active Mean,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Active Min,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Active Std,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Average Packet Size,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Avg Bwd Segment Size,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Avg Fwd Segment Size,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd Avg Bulk Rate,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd Avg Bytes/Bulk,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd Avg Packets/Bulk,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd Header Length,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd IAT Max,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd IAT Mean,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd IAT Min,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd IAT Std,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd IAT Total,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd PSH Flags,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd Packet Length Max,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd Packet Length Mean,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd Packet Length Min,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd Packet Length Std,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd Packets/s,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Bwd URG Flags,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,CWE Flag Count,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Destination Port,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Down/Up Ratio,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,ECE Flag Count,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,FIN Flag Count,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Flow Bytes/s,231073,all_scanned_rows,949,0,0,0,230124,0.41069272480990854
+DoS Hulk,Flow Duration,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Flow IAT Max,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Flow IAT Mean,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Flow IAT Min,231073,all_scanned_rows,0,0,0,159,231073,0.0
+DoS Hulk,Flow IAT Std,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Flow Packets/s,231073,all_scanned_rows,0,0,949,0,230124,0.0
+DoS Hulk,Fwd Avg Bulk Rate,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd Avg Bytes/Bulk,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd Avg Packets/Bulk,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd Header Length,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd Header Length.1,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd IAT Max,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd IAT Mean,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd IAT Min,231073,all_scanned_rows,0,0,0,8,231073,0.0
+DoS Hulk,Fwd IAT Std,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd IAT Total,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd PSH Flags,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd Packet Length Max,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd Packet Length Mean,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd Packet Length Min,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd Packet Length Std,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd Packets/s,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Fwd URG Flags,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Idle Max,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Idle Mean,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Idle Min,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Idle Std,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Init_Win_bytes_backward,231073,all_scanned_rows,0,0,0,67060,231073,0.0
+DoS Hulk,Init_Win_bytes_forward,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Max Packet Length,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Min Packet Length,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,PSH Flag Count,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Packet Length Mean,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Packet Length Std,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Packet Length Variance,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,RST Flag Count,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,SYN Flag Count,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Subflow Bwd Bytes,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Subflow Bwd Packets,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Subflow Fwd Bytes,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Subflow Fwd Packets,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Total Backward Packets,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Total Fwd Packets,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Total Length of Bwd Packets,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,Total Length of Fwd Packets,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,URG Flag Count,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,act_data_pkt_fwd,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS Hulk,min_seg_size_forward,231073,all_scanned_rows,0,0,0,0,231073,0.0
+DoS GoldenEye,ACK Flag Count,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Active Max,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Active Mean,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Active Min,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Active Std,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Average Packet Size,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Avg Bwd Segment Size,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Avg Fwd Segment Size,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd Avg Bulk Rate,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd Avg Bytes/Bulk,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd Avg Packets/Bulk,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd Header Length,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd IAT Max,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd IAT Mean,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd IAT Min,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd IAT Std,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd IAT Total,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd PSH Flags,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd Packet Length Max,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd Packet Length Mean,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd Packet Length Min,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd Packet Length Std,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd Packets/s,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Bwd URG Flags,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,CWE Flag Count,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Destination Port,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Down/Up Ratio,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,ECE Flag Count,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,FIN Flag Count,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Flow Bytes/s,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Flow Duration,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Flow IAT Max,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Flow IAT Mean,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Flow IAT Min,10293,all_scanned_rows,0,0,0,5,10293,0.0
+DoS GoldenEye,Flow IAT Std,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Flow Packets/s,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd Avg Bulk Rate,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd Avg Bytes/Bulk,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd Avg Packets/Bulk,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd Header Length,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd Header Length.1,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd IAT Max,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd IAT Mean,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd IAT Min,10293,all_scanned_rows,0,0,0,3,10293,0.0
+DoS GoldenEye,Fwd IAT Std,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd IAT Total,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd PSH Flags,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd Packet Length Max,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd Packet Length Mean,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd Packet Length Min,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd Packet Length Std,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd Packets/s,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Fwd URG Flags,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Idle Max,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Idle Mean,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Idle Min,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Idle Std,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Init_Win_bytes_backward,10293,all_scanned_rows,0,0,0,2579,10293,0.0
+DoS GoldenEye,Init_Win_bytes_forward,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Max Packet Length,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Min Packet Length,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,PSH Flag Count,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Packet Length Mean,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Packet Length Std,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Packet Length Variance,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,RST Flag Count,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,SYN Flag Count,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Subflow Bwd Bytes,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Subflow Bwd Packets,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Subflow Fwd Bytes,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Subflow Fwd Packets,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Total Backward Packets,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Total Fwd Packets,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Total Length of Bwd Packets,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,Total Length of Fwd Packets,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,URG Flag Count,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,act_data_pkt_fwd,10293,all_scanned_rows,0,0,0,0,10293,0.0
+DoS GoldenEye,min_seg_size_forward,10293,all_scanned_rows,0,0,0,0,10293,0.0
+Heartbleed,ACK Flag Count,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Active Max,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Active Mean,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Active Min,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Active Std,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Average Packet Size,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Avg Bwd Segment Size,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Avg Fwd Segment Size,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd Avg Bulk Rate,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd Avg Bytes/Bulk,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd Avg Packets/Bulk,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd Header Length,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd IAT Max,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd IAT Mean,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd IAT Min,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd IAT Std,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd IAT Total,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd PSH Flags,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd Packet Length Max,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd Packet Length Mean,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd Packet Length Min,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd Packet Length Std,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd Packets/s,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Bwd URG Flags,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,CWE Flag Count,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Destination Port,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Down/Up Ratio,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,ECE Flag Count,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,FIN Flag Count,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Flow Bytes/s,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Flow Duration,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Flow IAT Max,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Flow IAT Mean,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Flow IAT Min,11,all_scanned_rows,0,0,0,4,11,0.0
+Heartbleed,Flow IAT Std,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Flow Packets/s,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd Avg Bulk Rate,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd Avg Bytes/Bulk,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd Avg Packets/Bulk,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd Header Length,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd Header Length.1,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd IAT Max,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd IAT Mean,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd IAT Min,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd IAT Std,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd IAT Total,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd PSH Flags,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd Packet Length Max,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd Packet Length Mean,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd Packet Length Min,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd Packet Length Std,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd Packets/s,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Fwd URG Flags,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Idle Max,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Idle Mean,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Idle Min,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Idle Std,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Init_Win_bytes_backward,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Init_Win_bytes_forward,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Max Packet Length,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Min Packet Length,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,PSH Flag Count,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Packet Length Mean,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Packet Length Std,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Packet Length Variance,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,RST Flag Count,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,SYN Flag Count,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Subflow Bwd Bytes,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Subflow Bwd Packets,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Subflow Fwd Bytes,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Subflow Fwd Packets,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Total Backward Packets,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Total Fwd Packets,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Total Length of Bwd Packets,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,Total Length of Fwd Packets,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,URG Flag Count,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,act_data_pkt_fwd,11,all_scanned_rows,0,0,0,0,11,0.0
+Heartbleed,min_seg_size_forward,11,all_scanned_rows,0,0,0,0,11,0.0

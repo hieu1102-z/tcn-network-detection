@@ -1,3 +1,6 @@
 data
-
-./src/__pycache__/
+private
+__pycache__/
+*.py[cod]
+/reports/**/eda-chunks-*/
+/reports/**/eda_labels_smoke/
