@@ -1,5 +1,6 @@
 data
 private
-./src/__pycache__/
-# SQLite tạm do EDA tạo
+__pycache__/
+*.py[cod]
 /reports/**/eda-chunks-*/
+/reports/**/eda_labels_smoke/
