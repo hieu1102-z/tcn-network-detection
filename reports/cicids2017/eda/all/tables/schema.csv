@@ -1,0 +1,80 @@
+﻿,dtype,non_null
+Destination Port,numeric,2830743
+Flow Duration,numeric,2830743
+Total Fwd Packets,numeric,2830743
+Total Backward Packets,numeric,2830743
+Total Length of Fwd Packets,numeric,2830743
+Total Length of Bwd Packets,numeric,2830743
+Fwd Packet Length Max,numeric,2830743
+Fwd Packet Length Min,numeric,2830743
+Fwd Packet Length Mean,numeric,2830743
+Fwd Packet Length Std,numeric,2830743
+Bwd Packet Length Max,numeric,2830743
+Bwd Packet Length Min,numeric,2830743
+Bwd Packet Length Mean,numeric,2830743
+Bwd Packet Length Std,numeric,2830743
+Flow Bytes/s,numeric,2829385
+Flow Packets/s,numeric,2830743
+Flow IAT Mean,numeric,2830743
+Flow IAT Std,numeric,2830743
+Flow IAT Max,numeric,2830743
+Flow IAT Min,numeric,2830743
+Fwd IAT Total,numeric,2830743
+Fwd IAT Mean,numeric,2830743
+Fwd IAT Std,numeric,2830743
+Fwd IAT Max,numeric,2830743
+Fwd IAT Min,numeric,2830743
+Bwd IAT Total,numeric,2830743
+Bwd IAT Mean,numeric,2830743
+Bwd IAT Std,numeric,2830743
+Bwd IAT Max,numeric,2830743
+Bwd IAT Min,numeric,2830743
+Fwd PSH Flags,numeric,2830743
+Bwd PSH Flags,numeric,2830743
+Fwd URG Flags,numeric,2830743
+Bwd URG Flags,numeric,2830743
+Fwd Header Length,numeric,2830743
+Bwd Header Length,numeric,2830743
+Fwd Packets/s,numeric,2830743
+Bwd Packets/s,numeric,2830743
+Min Packet Length,numeric,2830743
+Max Packet Length,numeric,2830743
+Packet Length Mean,numeric,2830743
+Packet Length Std,numeric,2830743
+Packet Length Variance,numeric,2830743
+FIN Flag Count,numeric,2830743
+SYN Flag Count,numeric,2830743
+RST Flag Count,numeric,2830743
+PSH Flag Count,numeric,2830743
+ACK Flag Count,numeric,2830743
+URG Flag Count,numeric,2830743
+CWE Flag Count,numeric,2830743
+ECE Flag Count,numeric,2830743
+Down/Up Ratio,numeric,2830743
+Average Packet Size,numeric,2830743
+Avg Fwd Segment Size,numeric,2830743
+Avg Bwd Segment Size,numeric,2830743
+Fwd Header Length.1,numeric,2830743
+Fwd Avg Bytes/Bulk,numeric,2830743
+Fwd Avg Packets/Bulk,numeric,2830743
+Fwd Avg Bulk Rate,numeric,2830743
+Bwd Avg Bytes/Bulk,numeric,2830743
+Bwd Avg Packets/Bulk,numeric,2830743
+Bwd Avg Bulk Rate,numeric,2830743
+Subflow Fwd Packets,numeric,2830743
+Subflow Fwd Bytes,numeric,2830743
+Subflow Bwd Packets,numeric,2830743
+Subflow Bwd Bytes,numeric,2830743
+Init_Win_bytes_forward,numeric,2830743
+Init_Win_bytes_backward,numeric,2830743
+act_data_pkt_fwd,numeric,2830743
+min_seg_size_forward,numeric,2830743
+Active Mean,numeric,2830743
+Active Std,numeric,2830743
+Active Max,numeric,2830743
+Active Min,numeric,2830743
+Idle Mean,numeric,2830743
+Idle Std,numeric,2830743
+Idle Max,numeric,2830743
+Idle Min,numeric,2830743
+Label,string,2830743

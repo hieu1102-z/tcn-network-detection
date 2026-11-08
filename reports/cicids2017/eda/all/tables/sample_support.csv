@@ -1,0 +1,16 @@
+﻿label,scanned_rows,uniform_sample_rows,stratified_sample_rows,sampling_fraction,low_support
+BENIGN,2273097,160660,2000,0.0008798568648852204,False
+DDoS,128027,8921,2000,0.015621704796644457,False
+PortScan,158930,11344,2000,0.012584156546907444,False
+Bot,1966,137,1966,1.0,False
+Infiltration,36,1,36,1.0,False
+Web Attack � Brute Force,1507,106,1507,1.0,False
+Web Attack � XSS,652,48,652,1.0,False
+Web Attack � Sql Injection,21,1,21,1.0,True
+FTP-Patator,7938,551,2000,0.25195263290501385,False
+SSH-Patator,5897,439,2000,0.3391555027980329,False
+DoS slowloris,5796,417,2000,0.3450655624568668,False
+DoS Slowhttptest,5499,376,2000,0.36370249136206584,False
+DoS Hulk,231073,16230,2000,0.008655273441726207,False
+DoS GoldenEye,10293,768,2000,0.1943068104537064,False
+Heartbleed,11,1,11,1.0,True

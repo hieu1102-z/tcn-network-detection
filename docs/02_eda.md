@@ -42,7 +42,7 @@ Không tính trùng chỉ trên feature đã làm tròn rồi xóa hàng loạt:
 4. Kiểm tra BENIGN nằm ở những khoảng thời gian nào, có nhóm/capture chỉ chứa một nhãn không.
 5. Không cân bằng toàn dataset để vẽ phân bố chính; hình lấy mẫu phải ghi cách lấy mẫu.
 
-Ví dụ từ **báo cáo lịch sử** `reports/stage1.md`: mẫu 100.000 dòng DNS có 98.290 DrDoS_DNS và 1.710 BENIGN. Dự đoán tất cả là tấn công đạt 98,29% Accuracy nhưng Recall_BENIGN bằng 0 và balanced accuracy bằng 0,5. Đây là minh họa vì sao cần Macro-F1, không phải thống kê toàn CICDDoS2019; cần chạy lại trên phiên bản raw được khóa.
+Ví dụ từ [báo cáo EDA final CICDDoS2019](../reports/cicddos2019/eda/all/eda_report.md): trong 50.063.112 dòng đã quét có 56.863 BENIGN. Dự đoán tất cả là ATTACK đạt Accuracy nhị phân khoảng 99,8864% nhưng Recall_BENIGN bằng 0 và balanced accuracy bằng 0,5. Đây là phép tính từ phân bố nhãn, không phải kết quả huấn luyện; minh họa vì sao cần Macro-F1 và metric từng lớp. Phạm vi là các CSV hiện có, chưa khẳng định đầy đủ mọi phần của bản phát hành gốc.
 
 ### Bước 4 — Phân tích đặc trưng
 
@@ -72,24 +72,49 @@ Một CSV chứa một kịch bản tấn công không tự động là một ph
 
 ## 3. Lệnh EDA đã có trong dự án
 
+### 3.1. Phạm vi báo cáo chính thức
+
+Tạo **báo cáo từng CSV và báo cáo tổng hợp dataset**. Quét toàn bộ dữ liệu cho counts, nhãn, missing, inf và kiểm tra trùng liên file; có thể đọc theo chunk. 10.000 dòng đầu chỉ dùng kiểm tra nhanh. Quantile, correlation và hình nặng có thể dùng mẫu đại diện xuyên suốt dữ liệu với seed, ghi rõ cỡ mẫu; không gọi thống kê trên mẫu là toàn bộ.
+
+Các script theo dataset hiện có hỗ trợ:
+
+```powershell
+python src/eda-cicddos2019.py --row 0 --chunk 100000 --all
+python src/eda-cicddos2019.py --row 0 --chunk 100000 --file
+python src/eda-cicids2017.py --row 0 --chunk 100000 --all
+python src/eda-cicids2017.py --row 0 --chunk 100000 --file
+```
+
+`--all` ghi báo cáo tại `reports/<dataset>/eda/all/eda_report.md`; `--file` tại `reports/<dataset>/eda/files/<file_stem>/eda_report.md`. Hai chế độ chạy riêng, không ghép flag. Đối chiếu row count và cấu hình trong báo cáo để biết lần chạy đã quét toàn bộ hay chưa. Xem thêm [hướng dẫn chạy hiện có](../notes/huong-dan-chay-eda.md).
+
+### 3.2. Khảo sát nhanh bằng script theo dataset
+
 Chạy từ thư mục gốc, trong môi trường đã cài `requirements.txt`:
 
 ```powershell
-python src/stage1_eda.py DrDoS_DNS.csv --nrows 100000 --output-dir reports/cicddos2019/eda_sample/figures --report-dir reports/cicddos2019/eda_sample
+python src/eda-cicddos2019.py --row 100000 --chunk 50000 --file --output-dir reports/cicddos2019/eda_sample
+python src/eda-cicids2017.py --row 100000 --chunk 50000 --file --output-dir reports/cicids2017/eda_sample --encoding utf-8-sig
 ```
 
-Đây là khảo sát **100.000 dòng đầu**. Lệnh `--nrows 0` đọc toàn bộ vào RAM nên chỉ dùng khi đủ bộ nhớ. Script hiện tại hỗ trợ thống kê cơ bản và biểu đồ nhãn; các bảng thời gian, kiểm tra liên file và báo cáo nâng cao ở trên cần triển khai thêm.
+Các lệnh này khảo sát **100.000 dòng đầu mỗi CSV**, tạo báo cáo riêng cho từng file. Đây không phải mẫu ngẫu nhiên của toàn dataset. Dùng `--row 0 --chunk 100000` để quét toàn bộ và `--all` để tổng hợp, kiểm tra trùng liên file. Các bảng thời gian và kiểm toán nâng cao ở trên cần triển khai thêm.
 
-Với dataset thứ hai, có thể truyền đường dẫn CSV thật làm đối số vị trí thay vì tên file. Không giả định CSV bất kỳ có timestamp/IP; kiểm tra header trước.
+`--data-dir` chỉ định thư mục chứa CSV; đối số vị trí là số dòng, không phải đường dẫn file. Không giả định CSV bất kỳ có timestamp/IP; kiểm tra header trước.
 
 ## 4. Thang đo và nghiệm thu
 
 - 100% file trong phạm vi có thống kê hoặc ghi rõ lỗi parse; đối soát tổng số dòng.
 - Có tỷ lệ missing/inf/duplicate, phân bố lớp và metadata theo file.
-- Có biểu đồ cho cả hai lớp và support thực, không chỉ Accuracy hoặc hình trên mẫu thuận tiện.
+- Có biểu đồ và support cho BENIGN, từng loại tấn công và bản gộp nhị phân; không chỉ hình trên mẫu thuận tiện.
 - Mọi loại bỏ có lý do, số lượng và quy tắc tái lập.
 - Có quyết định tạo nhóm, thứ tự, flow availability và split khả thi; chưa đạt các điều này thì chưa chuyển sang TCN.
 
 ## 5. Lưu ý
 
 Khi đọc chunk, cộng counts bằng streaming; quantile/correlation có thể cần thuật toán xấp xỉ hoặc mẫu cố định. Ghi phương pháp và sai số nếu dùng xấp xỉ. Không cộng số duplicate từng chunk rồi gọi đó là duplicate toàn tập. Không xem label dùng trong khảo sát train là feature đầu vào.
+
+## 6. EDA phục vụ PCAP, anomaly và botnet
+
+- Theo host/window, khảo sát số đích/cổng đích unique, flow rate, tỷ lệ TCP SYN và lượng byte; so sánh normal với scan/flood khi có nhãn.
+- Theo cặp host–đích, khảo sát inter-connection intervals, mean/std/CV và số lần kết nối để chuẩn bị beaconing. Đều đặn không đủ kết luận botnet vì dịch vụ hợp lệ cũng có thể định kỳ.
+- Theo graph window, thống kê số node/edge, degree và thành phần liên thông; không suy ra topology C2 chỉ từ nhãn Bot.
+- Xác minh độ đầy đủ capture, timestamp, packet loss và các cột không có khi chạy online. Track realtime dùng đặc trưng từ dữ liệu đã khả dụng; các thống kê full-flow chỉ dành cho track flow hoàn tất nếu chưa trích lại snapshot.

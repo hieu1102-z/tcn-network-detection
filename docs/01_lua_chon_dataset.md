@@ -24,7 +24,7 @@ Nguồn dữ liệu: [CICDDoS2019 — UNB](https://www.unb.ca/cic/datasets/ddos-
 
 ## 3. Chốt phạm vi bài toán trước EDA chuyên sâu
 
-### 3.1. Nhị phân — bắt buộc
+### 3.1. Nhị phân — bước khởi đầu và anomaly detection
 
 - CICDDoS2019: BENIGN và các nhãn tấn công hợp lệ có trong phạm vi đã chọn.
 - CICIDS2017: BENIGN và tất cả nhãn tấn công hợp lệ trong phạm vi đã chọn.
@@ -33,9 +33,11 @@ Nguồn dữ liệu: [CICDDoS2019 — UNB](https://www.unb.ca/cic/datasets/ddos-
 
 Nếu cần phép thử DDoS tương đồng giữa hai bộ, tạo **bài toán phụ** BENIGN–DDoS với allowlist nhãn rõ ràng. Không gộp DoS đơn nguồn thành DDoS nếu không có định nghĩa nghiên cứu tương ứng.
 
-### 3.2. Đa lớp — tùy chọn
+### 3.2. Đa lớp — mục tiêu chính trong kế hoạch
 
 Mỗi họ tấn công là một lớp. Chỉ báo cáo closed-set khi mọi lớp cần đánh giá có trong train. Lớp chỉ xuất hiện ở test là tình huống open-set; báo cáo riêng, không gộp âm thầm vào lớp khác để tăng điểm.
+
+Bao gồm BENIGN trong không gian nhãn chính; lưu `label_multiclass_id` và thứ tự K lớp cố định. Không gộp nhiều loại tấn công chỉ để làm điểm cao hơn. Nếu báo thêm attack-only classification, phải tách thành bảng phụ và tính cả sai sót tầng phát hiện khi đánh giá pipeline.
 
 ## 4. Các bước thực hiện
 
@@ -74,7 +76,15 @@ Không cho điểm dataset dựa trên việc TCN dễ thắng. Số lượng t�
 
 ## 7. Lưu ý về tài nguyên và thực nghiệm chéo bộ
 
-- Không tải/đọc toàn bộ PCAP nếu CSV đã đủ cho phạm vi đề tài.
+- CSV có thể dùng cho thực nghiệm offline ban đầu; yêu cầu kế thừa PCAP → features cần có ít nhất một pipeline chuyển đổi và bộ kiểm chứng PCAP riêng theo tài liệu 07, không được thay hoàn toàn bằng CSV có sẵn.
 - Lấy mẫu phải có seed và danh sách row ID; không coi `head(100000)` là mẫu đại diện.
 - CICDDoS2019 và CICIDS2017 huấn luyện/đánh giá độc lập. Một thí nghiệm train bộ A, test bộ B là **cross-dataset** riêng, cần feature intersection tương thích, mapping nhãn và preprocessing học trên A.
 - Không dùng kết quả cross-dataset thay cho yêu cầu so sánh các mô hình trên cùng dataset.
+
+## 8. Phiên bản dữ liệu và dữ liệu cho các module kế thừa
+
+Ghi chú của thầy “CICDDoS2019 (xem version mới)” được xử lý bằng kiểm tra nguồn chính thức, ngày phát hành/cập nhật, phiên bản extractor và các bản sửa nhãn. Lưu kết quả vào `version_audit.md`, kể cả khi không tìm thấy bản mới có thể xác minh. Không đổi tên bộ khác thành CICDDoS2019 mới hoặc xem ngày tải là ngày phát hành. [Trang UNB](https://www.unb.ca/cic/datasets/ddos-2019.html) là điểm đối chiếu nguồn; tài liệu này chưa xác nhận có bản phát hành thay thế.
+
+Giữ CICDDoS2019 và CICIDS2017 cho hai thực nghiệm phân loại. Nếu metadata/ground truth không đủ đánh giá botnet centralized/P2P, bổ sung CTU-13 hoặc capture lab có nhãn cấu trúc; đó là dữ liệu bổ sung cho module 09, không tự thay dataset thứ hai. Với CTU-13 phải phân biệt botnet, normal và background theo nguồn, không tự gán mọi background là BENIGN. Dataset card cần ghi rõ đơn vị nhãn flow/host/graph và bằng chứng topology.
+
+Tách raw thành `data/raw/cicddos2019/`, `data/raw/cicids2017/`; dữ liệu bổ sung đặt trong thư mục riêng. EDA, preprocessing và kết quả luôn có dataset ID.

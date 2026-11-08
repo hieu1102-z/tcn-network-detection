@@ -8,6 +8,8 @@
 
 **Output:** phân tích lựa chọn kiến trúc, cấu hình, TCN gốc, TCN mở rộng, ablation, checkpoints, training logs và predictions. Kiến trúc dưới đây là đề xuất cần kiểm chứng, chưa phải đóng góp mới đã được xác nhận.
 
+**Hai cấu hình nhiệm vụ:** các sơ đồ 1-logit/BCE bên dưới mô tả bản nhị phân khởi đầu. Với bài toán chính đa lớp, thay head bằng `Linear(..., K)` cho logits `[B,K]`, dùng cross-entropy/weighted cross-entropy, y integer `[B]`, và argmax để dự đoán. Softmax chỉ dùng khi cần xuất xác suất, không áp trước CrossEntropyLoss. Weighted loss lấy trọng số từng lớp từ cửa sổ train. Phải huấn luyện và báo cáo bản đa lớp, không chỉ đổi tên kết quả binary.
+
 ## 2. Vì sao thử TCN?
 
 Giả thuyết của đề tài: lịch sử lưu lượng quanh một đích có thể chứa thông tin hữu ích ngoài thống kê của một flow. TCN cho phép học phụ thuộc trên trục thời gian qua convolution causal và dilation; residual giúp tối ưu mạng sâu hơn. Tham khảo [Bai, Kolter, Koltun — TCN](https://arxiv.org/abs/1803.01271) và [mã nguồn tác giả](https://github.com/locuslab/TCN).
@@ -82,7 +84,7 @@ Tránh BatchNorm gộp chiều thời gian nếu muốn bảo đảm tính causa
 | Early stopping | patience 10 | Theo validation Macro-F1 |
 | Gradient clipping | norm 1,0 | Ghi lại khi thay đổi |
 
-Ngân sách khởi đầu tối đa 30 trial/kiến trúc/dataset, tối đa 4 giờ như baseline. Ghi cả số trial hoàn thành và phần cứng, không coi cùng số trial là bằng nhau về compute. Không tăng ngân sách TCN sau khi nhìn test.
+Khuyến nghị ngân sách khởi đầu 30 trial/kiến trúc/dataset và 4 giờ; đây không phải yêu cầu thầy. Khóa ngân sách phù hợp sau smoke run như baseline. Ghi trials, phần cứng, tổng ngân sách qua các ablation; cùng số trial không có nghĩa bằng compute. Không tăng ngân sách sau khi nhìn test.
 
 Với BCE, nếu dùng `pos_weight`, tính `n_BENIGN/n_ATTACK` từ **cửa sổ train**; không mặc định lớn hơn 1. Phân biệt `pos_weight` với trọng số loss theo từng mẫu. Focal loss là ablation có kiểm soát, không mặc nhiên tốt hơn weighted BCE.
 
@@ -91,13 +93,15 @@ Với BCE, nếu dùng `pos_weight`, tính `n_BENIGN/n_ATTACK` từ **cửa sổ
 1. Smoke run trên các segment train nhỏ: kiểm tra shape, forward/backward, loss hữu hạn và mapping labels. Kiểm tra causal convolution bằng thay đổi input tương lai và xác nhận hidden state quá khứ không đổi ở eval mode.
 2. Cố định seeds Python/NumPy/framework, DataLoader, threads và deterministic settings nếu có. Ghi giới hạn không xác định của GPU.
 3. Train theo batch; chỉ shuffle thứ tự **cửa sổ train**, không shuffle các timestep trong cửa sổ. Validation/test không weighted-sample.
-4. Mỗi epoch lưu train loss, validation loss, Macro-F1, recall từng lớp và FPR. Dùng threshold mặc định cố định trong early stopping, ví dụ sigmoid >= 0,5; tránh đổi cách đo giữa các epoch.
-5. Lưu checkpoint có validation Macro-F1 tốt nhất. Sau đó chọn threshold trên validation theo cùng quy tắc với baseline, không theo test.
+4. Mỗi epoch lưu train/validation loss, Macro-F1 và recall từng lớp. Đa lớp dùng argmax nhất quán; binary dùng threshold cố định, ví dụ sigmoid >= 0,5, trong early stopping. FPR vận hành tính bằng BENIGN so với mọi attack.
+5. Lưu checkpoint có validation Macro-F1 tốt nhất. Chỉ bản binary chọn threshold sau đó trên validation; bản đa lớp dùng argmax, mọi calibration/reject rule nếu có phải chọn trước test và báo riêng.
 6. Tuning chỉ train/validation; lựa chọn kiến trúc/siêu tham số theo validation. Chạy 5 seed như baseline trên cấu hình đã khóa.
 7. Đánh giá test đúng một giai đoạn cuối; lưu logits/scores và target IDs, không chỉ nhãn dự đoán.
 8. Không refit train+validation nếu còn dùng validation đó để chọn threshold/early stopping. Nếu muốn refit, phải có giao thức calibration/epoch count độc lập được khóa trước; mặc định đề tài giữ nguyên train/validation.
 
 ## 7. Ablation tối thiểu
+
+Bảng dưới là tên loss cho bản binary. Với bản đa lớp, A0 dùng cross-entropy thường; A1–A4 dùng weighted cross-entropy. A5 chỉ làm khi có định nghĩa focal loss đa lớp rõ ràng. Giữ cùng task, K, mapping và target IDs khi so sánh ablation.
 
 | ID | Kiến trúc | Loss | Câu hỏi |
 | --- | --- | --- | --- |
@@ -121,3 +125,5 @@ Cùng split, target IDs, seed set và cơ chế tuning. Báo số tham số/FLOP
 ## 9. Nghiệm thu
 
 Có TCN gốc và tối thiểu A1–A4, cấu hình đầy đủ, learning curves, checkpoint, parameter count và paired predictions. Chỉ gọi mở rộng có ích khi so sánh ablation hỗ trợ nhận định. PyTorch/XGBoost và script huấn luyện chưa có trong repository; bước triển khai sau phải bổ sung và khóa môi trường.
+
+Để triển khai realtime, đóng gói weights/state_dict, kiến trúc, label mapping, feature schema, transformers và window config; không chỉ lưu checkpoint rời. Benchmark flow hoàn tất không chứng minh khả năng phát hiện giữa flow. Snapshot model phải được train/evaluate trên snapshot theo tài liệu 07 và 10.

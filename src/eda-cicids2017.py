@@ -13,6 +13,7 @@ import sys
 import sqlite3
 import tempfile
 from collections import Counter
+from eda_labels import LabelAnalysis
 
 import matplotlib
 
@@ -62,7 +63,11 @@ def parse_args() -> argparse.Namespace:
                         help="Đọc theo chunk N dòng; chỉ --chunk dùng 100000 dòng/chunk.")
     parser.add_argument("--sample-size", type=nonnegative, default=50000,
                         help="Số dòng mẫu giữ trong RAM khi chunking (mặc định 50000).")
+    parser.add_argument('--label-sample-size', type=nonnegative, default=2000,
+                        help='Số mẫu ngẫu nhiên tối đa mỗi nhãn cho EDA phân tầng (mặc định 2000).')
     args = parser.parse_args()
+    if args.label_sample_size < 1:
+        parser.error('--label-sample-size phải >= 1.')
     if args.row is not None and args.row_option is not None:
         parser.error("Chỉ truyền row vị trí hoặc --row, không truyền cả hai.")
     args.row = args.row_option if args.row_option is not None else args.row
@@ -119,6 +124,7 @@ class ChunkScan:
         self.positive = Counter()
         self.negative = Counter()
         self.labels = Counter()
+        self.label_analysis = LabelAnalysis(args.seed + 1, args.label_sample_size)
         self.moments: dict[str, tuple] = {}
         self.non_numeric: set[str] = set()
         self.dtypes: dict[str, set] = {}
@@ -156,6 +162,7 @@ class ChunkScan:
                 if raw.empty:
                     continue
                 n = len(raw)
+                self.label_analysis.update(raw)
                 self.missing.update(raw.isna().sum().to_dict())
                 self.labels.update(raw["Label"].fillna("<MISSING>").value_counts().to_dict())
                 parsed = raw.copy()
@@ -473,6 +480,10 @@ def report(frame: pd.DataFrame, inventory: pd.DataFrame, target: Path,
                     "Không dùng thống kê toàn bộ dữ liệu để fit scaler, imputer hoặc chọn "
                     "ngưỡng mô hình trước khi chia train/validation/test. "
                     "Nhãn gốc được giữ nguyên ngoài strip khoảng trắng; thiếu nhãn vẫn là thiếu.\n")
+    analysis = scan.label_analysis if scan else LabelAnalysis(args.seed + 1, args.label_sample_size)
+    if scan is None:
+        analysis.update(frame.reset_index(drop=True))
+    sections.append(analysis.write(target, PREFERRED, frame, duplicate_count))
     path = target / "eda_report.md"
     path.write_text("\n".join(sections), encoding="utf-8")
     return path

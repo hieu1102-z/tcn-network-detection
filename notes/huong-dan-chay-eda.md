@@ -215,3 +215,26 @@ Kiểm tra `python --version` và đường dẫn Python trong `.venv/pyvenv.cfg
 ## 9. Giới hạn diễn giải
 
 EDA giúp hiểu cấu trúc, chất lượng và phân bố dữ liệu. Không dùng các thống kê toàn dataset để fit imputer/scaler hoặc chọn ngưỡng mô hình trước khi chia train/validation/test. Báo cáo hiện chưa tự thiết kế temporal split hoặc tạo cửa sổ TCN; không suy thứ tự thời gian từ chỉ số dòng khi CSV thiếu timestamp và metadata nhóm.
+# EDA bổ sung theo nhãn
+
+Hai script dùng chung `src/eda_labels.py`. Tham số `--label-sample-size` (mặc định **2000**) giới hạn số dòng ngẫu nhiên giữ riêng **mỗi nhãn**, bổ sung cho mẫu tổng quan `--sample-size`. Seed của mẫu phân tầng là `--seed + 1`; chạy cùng cấu hình và thứ tự đọc cho kết quả tái lập. Bộ nhớ tăng theo số lớp × giới hạn mẫu mỗi lớp × số cột; mẫu này không ghi SQLite riêng.
+
+Đầu ra bổ sung trong mỗi báo cáo:
+
+- `tables/label_quality.csv`: missing, inf, parse failure và số giá trị âm theo cột/nhãn, trên mọi dòng đã đọc. Giá trị âm là cảnh báo kiểm tra, chưa mặc định là lỗi miền.
+- `tables/feature_stats_by_label.csv`: số giá trị hữu hạn, p25, median, p75 và p95 trên mẫu phân tầng.
+- `tables/sample_support.csv`: số dòng đã quét, số mẫu tổng quan, số mẫu phân tầng và cảnh báo lớp có dưới 30 mẫu. Ngưỡng 30 chỉ cảnh báo mô tả.
+- `tables/constant_features.csv`: các cột có min=max trên giá trị hữu hạn của mọi dòng đã đọc; cần xem thêm missing/inf trước khi loại.
+- `figures/by_label_*.png`: boxplot theo nhãn gốc, boxplot nhị phân và histogram nhị phân. Trục symlog/signed-log chỉ dùng trực quan. Boxplot ẩn điểm ngoại lai để dễ đọc, không xóa dòng.
+- `quality_decisions.md`: bằng chứng, số ô/dòng/cột liên quan và đề xuất xử lý. Chưa thực hiện lọc, mapping nhãn hay fit transformer.
+
+Các lớp tấn công trong hình nhị phân được trộn từ mẫu phân tầng, **không phản ánh tỷ trọng tự nhiên giữa các loại tấn công**. Tỷ lệ nhãn thật vẫn lấy từ `tables/labels.csv`. Nhãn thiếu giữ riêng, không gộp thành ATTACK. Các cột chứa giá trị không chuyển được sang số được loại khỏi thống kê số bổ sung; cần kiểm tra schema gốc để xác minh kiểu cột.
+
+Lệnh tái tạo báo cáo final tại `reports/<dataset>/eda/all/` (ghi đè các file cùng tên). Nếu cần thử cấu hình khác, dùng `--output-dir` trỏ tới thư mục riêng và kiểm tra hoàn tất trước khi thay bản final. Xem [chỉ mục báo cáo](../reports/README.md).
+
+```powershell
+.\.venv\Scripts\python.exe src/eda-cicddos2019.py --row 0 --chunk 100000 --sample-size 200000 --plot-sample 10000 --label-sample-size 2000 --seed 42 --all
+.\.venv\Scripts\python.exe src/eda-cicids2017.py --row 0 --chunk 100000 --sample-size 200000 --plot-sample 10000 --label-sample-size 2000 --seed 42 --all --encoding utf-8-sig
+```
+
+Các báo cáo smoke trên **1.000 dòng đầu mỗi CSV** không thuộc bộ final dành cho team, không dùng để kết luận toàn dataset và có thể chưa gặp lớp hiếm. Mẫu phân tầng chỉ đại diện các dòng đã đọc, không khắc phục thiên lệch khi giới hạn `--row`.

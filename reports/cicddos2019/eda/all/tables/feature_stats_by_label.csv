@@ -1,0 +1,1054 @@
+﻿label,feature,sample_rows,finite_sample_count,p25,median,p75,p95,scope
+DrDoS_DNS,ACK Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Active Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Active Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Active Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Active Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Average Packet Size,2000,2000,2172.0,2208.0,2208.0,2208.0,stratified_sample
+DrDoS_DNS,Avg Bwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Avg Fwd Segment Size,2000,2000,1448.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_DNS,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd Header Length,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd IAT Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd IAT Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd IAT Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd IAT Total,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd Packets/s,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,CWE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Destination Port,2000,2000,16026.0,32680.5,48844.0,61608.399999999994,stratified_sample
+DrDoS_DNS,Down/Up Ratio,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Flow Bytes/s,2000,1936,1472000000.0,2944000000.0,2944000000.0,2944000000.0,stratified_sample
+DrDoS_DNS,Flow Duration,2000,2000,1.0,1.0,2.0,48.0,stratified_sample
+DrDoS_DNS,Flow IAT Max,2000,2000,1.0,1.0,2.0,48.0,stratified_sample
+DrDoS_DNS,Flow IAT Mean,2000,2000,1.0,1.0,2.0,48.0,stratified_sample
+DrDoS_DNS,Flow IAT Min,2000,2000,1.0,1.0,2.0,48.0,stratified_sample
+DrDoS_DNS,Flow IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Flow Packets/s,2000,1936,1000000.0,2000000.0,2000000.0,2000000.0,stratified_sample
+DrDoS_DNS,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Fwd Header Length,2000,2000,-2.0,0.0,28.0,2944.0,stratified_sample
+DrDoS_DNS,Fwd Header Length.1,2000,2000,-2.0,0.0,28.0,2944.0,stratified_sample
+DrDoS_DNS,Fwd IAT Max,2000,2000,1.0,1.0,2.0,48.0,stratified_sample
+DrDoS_DNS,Fwd IAT Mean,2000,2000,1.0,1.0,2.0,48.0,stratified_sample
+DrDoS_DNS,Fwd IAT Min,2000,2000,1.0,1.0,2.0,48.0,stratified_sample
+DrDoS_DNS,Fwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Fwd IAT Total,2000,2000,1.0,1.0,2.0,48.0,stratified_sample
+DrDoS_DNS,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Fwd Packet Length Max,2000,2000,1448.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_DNS,Fwd Packet Length Mean,2000,2000,1448.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_DNS,Fwd Packet Length Min,2000,2000,1448.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_DNS,Fwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Fwd Packets/s,2000,2000,1000000.0,2000000.0,2000000.0,2000000.0,stratified_sample
+DrDoS_DNS,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Idle Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Idle Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Idle Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Idle Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Inbound,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_DNS,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_DNS,Init_Win_bytes_forward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_DNS,Max Packet Length,2000,2000,1448.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_DNS,Min Packet Length,2000,2000,1448.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_DNS,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Packet Length Mean,2000,2000,1448.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_DNS,Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Packet Length Variance,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Protocol,2000,2000,17.0,17.0,17.0,17.0,stratified_sample
+DrDoS_DNS,RST Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Source Port,2000,2000,580.0,729.0,877.0,991.05,stratified_sample
+DrDoS_DNS,Subflow Bwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Subflow Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Subflow Fwd Bytes,2000,2000,2896.0,2944.0,2944.0,2944.0,stratified_sample
+DrDoS_DNS,Subflow Fwd Packets,2000,2000,2.0,2.0,2.0,2.0,stratified_sample
+DrDoS_DNS,Total Backward Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Total Fwd Packets,2000,2000,2.0,2.0,2.0,2.0,stratified_sample
+DrDoS_DNS,Total Length of Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,Total Length of Fwd Packets,2000,2000,2896.0,2944.0,2944.0,2944.0,stratified_sample
+DrDoS_DNS,URG Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_DNS,act_data_pkt_fwd,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_DNS,min_seg_size_forward,2000,2000,-1.0,0.0,14.0,1472.0,stratified_sample
+BENIGN,ACK Flag Count,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+BENIGN,Active Max,2000,2000,0.0,0.0,0.0,306109.69999999925,stratified_sample
+BENIGN,Active Mean,2000,2000,0.0,0.0,0.0,186210.4499999999,stratified_sample
+BENIGN,Active Min,2000,2000,0.0,0.0,0.0,91567.79999999996,stratified_sample
+BENIGN,Active Std,2000,2000,0.0,0.0,0.0,75685.76350524383,stratified_sample
+BENIGN,Average Packet Size,2000,2000,0.0,46.75,81.75,286.14703812316696,stratified_sample
+BENIGN,Avg Bwd Segment Size,2000,2000,0.0,43.0,98.625,390.3,stratified_sample
+BENIGN,Avg Fwd Segment Size,2000,2000,0.0,30.75,43.0,132.46333333333328,stratified_sample
+BENIGN,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,Bwd Header Length,2000,2000,40.0,40.0,64.0,604.0,stratified_sample
+BENIGN,Bwd IAT Max,2000,2000,1.0,2.0,3.0,36616158.949999005,stratified_sample
+BENIGN,Bwd IAT Mean,2000,2000,1.0,2.0,3.0,3007031.294999996,stratified_sample
+BENIGN,Bwd IAT Min,2000,2000,0.0,1.0,3.0,3.0,stratified_sample
+BENIGN,Bwd IAT Std,2000,2000,0.0,0.0,0.0,5808512.692606872,stratified_sample
+BENIGN,Bwd IAT Total,2000,2000,1.0,2.0,3.0,98883400.69999947,stratified_sample
+BENIGN,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,Bwd Packet Length Max,2000,2000,0.0,46.0,102.0,2860.0,stratified_sample
+BENIGN,Bwd Packet Length Mean,2000,2000,0.0,43.0,98.625,390.3,stratified_sample
+BENIGN,Bwd Packet Length Min,2000,2000,0.0,0.0,66.0,141.0,stratified_sample
+BENIGN,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,756.8309681766831,stratified_sample
+BENIGN,Bwd Packets/s,2000,2000,0.36509997954104734,44.49635752703438,96.58219752868044,12124.907612712488,stratified_sample
+BENIGN,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,CWE Flag Count,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+BENIGN,Destination Port,2000,2000,53.0,80.0,443.0,59208.95,stratified_sample
+BENIGN,Down/Up Ratio,2000,2000,0.0,1.0,1.0,3.0,stratified_sample
+BENIGN,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,Flow Bytes/s,2000,1984,0.0,3470.6197110618195,12735.757430362966,1405851.06382973,stratified_sample
+BENIGN,Flow Duration,2000,2000,656.5,20851.5,79171.0,115372781.14999999,stratified_sample
+BENIGN,Flow IAT Max,2000,2000,651.5,20843.5,55033.0,58017674.6,stratified_sample
+BENIGN,Flow IAT Mean,2000,2000,200.62499999999997,6941.0,21774.199999999997,1955013.8566666655,stratified_sample
+BENIGN,Flow IAT Min,2000,2000,1.0,2.0,2.0,3.0,stratified_sample
+BENIGN,Flow IAT Std,2000,2000,132.22896808188435,12006.14319057142,30354.003557232056,7391951.838796066,stratified_sample
+BENIGN,Flow Packets/s,2000,1984,61.76580755529315,191.9846412287017,4494.450419008583,1500000.0,stratified_sample
+BENIGN,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,Fwd Header Length,2000,2000,40.0,40.0,64.0,644.0,stratified_sample
+BENIGN,Fwd Header Length.1,2000,2000,40.0,40.0,64.0,644.0,stratified_sample
+BENIGN,Fwd IAT Max,2000,2000,1.0,3.0,443.25,58017579.5,stratified_sample
+BENIGN,Fwd IAT Mean,2000,2000,1.0,3.0,166.83333333333331,3531246.1681818175,stratified_sample
+BENIGN,Fwd IAT Min,2000,2000,1.0,1.0,3.0,4.0,stratified_sample
+BENIGN,Fwd IAT Std,2000,2000,0.0,0.0,243.9180761974261,10182036.540884966,stratified_sample
+BENIGN,Fwd IAT Total,2000,2000,1.0,3.0,448.0,115293148.25,stratified_sample
+BENIGN,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+BENIGN,Fwd Packet Length Max,2000,2000,0.0,32.0,46.0,613.1999999999998,stratified_sample
+BENIGN,Fwd Packet Length Mean,2000,2000,0.0,30.75,43.0,132.46333333333328,stratified_sample
+BENIGN,Fwd Packet Length Min,2000,2000,0.0,0.0,35.0,47.0,stratified_sample
+BENIGN,Fwd Packet Length Std,2000,2000,0.0,0.0,17.897858344878394,234.70396754412224,stratified_sample
+BENIGN,Fwd Packets/s,2000,2000,24.50589980641303,95.99232061435086,2949.929971988795,1024999.9999999773,stratified_sample
+BENIGN,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,Idle Max,2000,2000,0.0,0.0,0.0,57918933.05,stratified_sample
+BENIGN,Idle Mean,2000,2000,0.0,0.0,0.0,34869900.25,stratified_sample
+BENIGN,Idle Min,2000,2000,0.0,0.0,0.0,15358303.799999764,stratified_sample
+BENIGN,Idle Std,2000,2000,0.0,0.0,0.0,164132.35325681526,stratified_sample
+BENIGN,Inbound,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+BENIGN,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,256.0,29200.0,stratified_sample
+BENIGN,Init_Win_bytes_forward,2000,2000,-1.0,253.0,8192.0,64240.0,stratified_sample
+BENIGN,Max Packet Length,2000,2000,0.0,48.0,106.0,2860.0,stratified_sample
+BENIGN,Min Packet Length,2000,2000,0.0,0.0,35.0,46.049999999999955,stratified_sample
+BENIGN,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,Packet Length Mean,2000,2000,0.0,37.8,66.45,273.8016666666665,stratified_sample
+BENIGN,Packet Length Std,2000,2000,0.0,15.336231610144653,35.05424368033063,579.4468088455661,stratified_sample
+BENIGN,Packet Length Variance,2000,2000,0.0,235.2,1228.8,335758.67876878,stratified_sample
+BENIGN,Protocol,2000,2000,6.0,6.0,17.0,17.0,stratified_sample
+BENIGN,RST Flag Count,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+BENIGN,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+BENIGN,Source Port,2000,2000,50759.75,56081.0,59266.75,62997.15,stratified_sample
+BENIGN,Subflow Bwd Bytes,2000,2000,0.0,92.0,204.0,7956.2,stratified_sample
+BENIGN,Subflow Bwd Packets,2000,2000,2.0,2.0,2.0,28.0,stratified_sample
+BENIGN,Subflow Fwd Bytes,2000,2000,0.0,64.0,92.0,2792.0,stratified_sample
+BENIGN,Subflow Fwd Packets,2000,2000,2.0,2.0,4.0,32.0,stratified_sample
+BENIGN,Total Backward Packets,2000,2000,2.0,2.0,2.0,28.0,stratified_sample
+BENIGN,Total Fwd Packets,2000,2000,2.0,2.0,4.0,32.0,stratified_sample
+BENIGN,Total Length of Bwd Packets,2000,2000,0.0,92.0,204.0,7956.2,stratified_sample
+BENIGN,Total Length of Fwd Packets,2000,2000,0.0,64.0,92.0,2792.0,stratified_sample
+BENIGN,URG Flag Count,2000,2000,0.0,0.0,1.0,1.0,stratified_sample
+BENIGN,act_data_pkt_fwd,2000,2000,0.0,1.0,1.0,16.0,stratified_sample
+BENIGN,min_seg_size_forward,2000,2000,20.0,20.0,20.0,32.0,stratified_sample
+DrDoS_LDAP,ACK Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Active Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Active Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Active Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Active Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Average Packet Size,2000,2000,2208.0,2208.0,2208.0,2208.0,stratified_sample
+DrDoS_LDAP,Avg Bwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Avg Fwd Segment Size,2000,2000,1472.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_LDAP,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd Header Length,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd IAT Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd IAT Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd IAT Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd IAT Total,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd Packets/s,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,CWE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Destination Port,2000,2000,16786.5,33756.0,49475.5,63056.399999999994,stratified_sample
+DrDoS_LDAP,Down/Up Ratio,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Flow Bytes/s,2000,1968,1472000000.0,2944000000.0,2944000000.0,2944000000.0,stratified_sample
+DrDoS_LDAP,Flow Duration,2000,2000,1.0,1.0,2.0,49.0,stratified_sample
+DrDoS_LDAP,Flow IAT Max,2000,2000,1.0,1.0,2.0,49.0,stratified_sample
+DrDoS_LDAP,Flow IAT Mean,2000,2000,1.0,1.0,2.0,48.049999999999955,stratified_sample
+DrDoS_LDAP,Flow IAT Min,2000,2000,1.0,1.0,2.0,48.049999999999955,stratified_sample
+DrDoS_LDAP,Flow IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Flow Packets/s,2000,1968,1000000.0,2000000.0,2000000.0,2000000.0,stratified_sample
+DrDoS_LDAP,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Fwd Header Length,2000,2000,0.0,16.0,40.0,2944.0,stratified_sample
+DrDoS_LDAP,Fwd Header Length.1,2000,2000,0.0,16.0,40.0,2944.0,stratified_sample
+DrDoS_LDAP,Fwd IAT Max,2000,2000,1.0,1.0,2.0,49.0,stratified_sample
+DrDoS_LDAP,Fwd IAT Mean,2000,2000,1.0,1.0,2.0,48.049999999999955,stratified_sample
+DrDoS_LDAP,Fwd IAT Min,2000,2000,1.0,1.0,2.0,48.049999999999955,stratified_sample
+DrDoS_LDAP,Fwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Fwd IAT Total,2000,2000,1.0,1.0,2.0,49.0,stratified_sample
+DrDoS_LDAP,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Fwd Packet Length Max,2000,2000,1472.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_LDAP,Fwd Packet Length Mean,2000,2000,1472.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_LDAP,Fwd Packet Length Min,2000,2000,1472.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_LDAP,Fwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Fwd Packets/s,2000,2000,1000000.0,2000000.0,2000000.0,2000000.0,stratified_sample
+DrDoS_LDAP,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Idle Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Idle Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Idle Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Idle Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Inbound,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_LDAP,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_LDAP,Init_Win_bytes_forward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_LDAP,Max Packet Length,2000,2000,1472.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_LDAP,Min Packet Length,2000,2000,1472.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_LDAP,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Packet Length Mean,2000,2000,1472.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_LDAP,Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Packet Length Variance,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Protocol,2000,2000,17.0,17.0,17.0,17.0,stratified_sample
+DrDoS_LDAP,RST Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Source Port,2000,2000,661.0,806.0,900.0,997.0,stratified_sample
+DrDoS_LDAP,Subflow Bwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Subflow Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Subflow Fwd Bytes,2000,2000,2944.0,2944.0,2944.0,2944.0,stratified_sample
+DrDoS_LDAP,Subflow Fwd Packets,2000,2000,2.0,2.0,2.0,2.0,stratified_sample
+DrDoS_LDAP,Total Backward Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Total Fwd Packets,2000,2000,2.0,2.0,2.0,2.0,stratified_sample
+DrDoS_LDAP,Total Length of Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,Total Length of Fwd Packets,2000,2000,2944.0,2944.0,2944.0,2944.0,stratified_sample
+DrDoS_LDAP,URG Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_LDAP,act_data_pkt_fwd,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_LDAP,min_seg_size_forward,2000,2000,0.0,8.0,20.0,1472.0,stratified_sample
+DrDoS_MSSQL,ACK Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Active Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Active Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Active Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Active Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Average Packet Size,2000,2000,653.625,726.0,907.875,1918.5,stratified_sample
+DrDoS_MSSQL,Avg Bwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Avg Fwd Segment Size,2000,2000,436.0,484.0,605.25,1279.0,stratified_sample
+DrDoS_MSSQL,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd Header Length,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd IAT Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd IAT Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd IAT Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd IAT Total,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd Packets/s,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,CWE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Destination Port,2000,2000,17341.0,33704.5,49622.0,62780.85,stratified_sample
+DrDoS_MSSQL,Down/Up Ratio,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Flow Bytes/s,2000,1948,826000000.0,918000000.0,1170000000.0,2040299999.999997,stratified_sample
+DrDoS_MSSQL,Flow Duration,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_MSSQL,Flow IAT Max,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_MSSQL,Flow IAT Mean,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_MSSQL,Flow IAT Min,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_MSSQL,Flow IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Flow Packets/s,2000,1948,2000000.0,2000000.0,2000000.0,2000000.0,stratified_sample
+DrDoS_MSSQL,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Fwd Header Length,2000,2000,0.0,16.0,40.0,1054.1,stratified_sample
+DrDoS_MSSQL,Fwd Header Length.1,2000,2000,0.0,16.0,40.0,1054.1,stratified_sample
+DrDoS_MSSQL,Fwd IAT Max,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_MSSQL,Fwd IAT Mean,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_MSSQL,Fwd IAT Min,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_MSSQL,Fwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Fwd IAT Total,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_MSSQL,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Fwd Packet Length Max,2000,2000,436.0,484.0,605.25,1279.0,stratified_sample
+DrDoS_MSSQL,Fwd Packet Length Mean,2000,2000,436.0,484.0,605.25,1279.0,stratified_sample
+DrDoS_MSSQL,Fwd Packet Length Min,2000,2000,436.0,484.0,605.25,1279.0,stratified_sample
+DrDoS_MSSQL,Fwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Fwd Packets/s,2000,2000,2000000.0,2000000.0,2000000.0,2000000.0,stratified_sample
+DrDoS_MSSQL,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Idle Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Idle Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Idle Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Idle Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Inbound,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_MSSQL,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_MSSQL,Init_Win_bytes_forward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_MSSQL,Max Packet Length,2000,2000,436.0,484.0,605.25,1279.0,stratified_sample
+DrDoS_MSSQL,Min Packet Length,2000,2000,436.0,484.0,605.25,1279.0,stratified_sample
+DrDoS_MSSQL,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Packet Length Mean,2000,2000,436.0,484.0,605.25,1279.0,stratified_sample
+DrDoS_MSSQL,Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Packet Length Variance,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Protocol,2000,2000,17.0,17.0,17.0,17.0,stratified_sample
+DrDoS_MSSQL,RST Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Source Port,2000,2000,23224.25,42683.0,61033.0,63628.45,stratified_sample
+DrDoS_MSSQL,Subflow Bwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Subflow Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Subflow Fwd Bytes,2000,2000,872.0,970.0,1214.0,2558.0,stratified_sample
+DrDoS_MSSQL,Subflow Fwd Packets,2000,2000,2.0,2.0,2.0,2.0,stratified_sample
+DrDoS_MSSQL,Total Backward Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Total Fwd Packets,2000,2000,2.0,2.0,2.0,2.0,stratified_sample
+DrDoS_MSSQL,Total Length of Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,Total Length of Fwd Packets,2000,2000,872.0,970.0,1214.0,2558.0,stratified_sample
+DrDoS_MSSQL,URG Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_MSSQL,act_data_pkt_fwd,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_MSSQL,min_seg_size_forward,2000,2000,0.0,8.0,20.0,527.05,stratified_sample
+DrDoS_NetBIOS,ACK Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Active Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Active Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Active Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Active Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Average Packet Size,2000,2000,343.5,343.5,343.5,370.5,stratified_sample
+DrDoS_NetBIOS,Avg Bwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Avg Fwd Segment Size,2000,2000,229.0,229.0,229.0,247.0,stratified_sample
+DrDoS_NetBIOS,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd Header Length,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd IAT Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd IAT Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd IAT Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd IAT Total,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd Packets/s,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,CWE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Destination Port,2000,2000,17839.75,33923.5,50722.5,62231.799999999996,stratified_sample
+DrDoS_NetBIOS,Down/Up Ratio,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Flow Bytes/s,2000,1930,422000000.0,458000000.0,458000000.0,494000000.0,stratified_sample
+DrDoS_NetBIOS,Flow Duration,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_NetBIOS,Flow IAT Max,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_NetBIOS,Flow IAT Mean,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_NetBIOS,Flow IAT Min,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_NetBIOS,Flow IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Flow Packets/s,2000,1930,2000000.0,2000000.0,2000000.0,2000000.0,stratified_sample
+DrDoS_NetBIOS,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Fwd Header Length,2000,2000,0.0,40.0,40.0,80.0,stratified_sample
+DrDoS_NetBIOS,Fwd Header Length.1,2000,2000,0.0,40.0,40.0,80.0,stratified_sample
+DrDoS_NetBIOS,Fwd IAT Max,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_NetBIOS,Fwd IAT Mean,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_NetBIOS,Fwd IAT Min,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_NetBIOS,Fwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Fwd IAT Total,2000,2000,1.0,1.0,1.0,48.0,stratified_sample
+DrDoS_NetBIOS,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Fwd Packet Length Max,2000,2000,229.0,229.0,229.0,247.0,stratified_sample
+DrDoS_NetBIOS,Fwd Packet Length Mean,2000,2000,229.0,229.0,229.0,247.0,stratified_sample
+DrDoS_NetBIOS,Fwd Packet Length Min,2000,2000,229.0,229.0,229.0,247.0,stratified_sample
+DrDoS_NetBIOS,Fwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Fwd Packets/s,2000,2000,1000000.0,2000000.0,2000000.0,2000000.0,stratified_sample
+DrDoS_NetBIOS,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Idle Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Idle Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Idle Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Idle Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Inbound,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_NetBIOS,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_NetBIOS,Init_Win_bytes_forward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_NetBIOS,Max Packet Length,2000,2000,229.0,229.0,229.0,247.0,stratified_sample
+DrDoS_NetBIOS,Min Packet Length,2000,2000,229.0,229.0,229.0,247.0,stratified_sample
+DrDoS_NetBIOS,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Packet Length Mean,2000,2000,229.0,229.0,229.0,247.0,stratified_sample
+DrDoS_NetBIOS,Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Packet Length Variance,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Protocol,2000,2000,17.0,17.0,17.0,17.0,stratified_sample
+DrDoS_NetBIOS,RST Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Source Port,2000,2000,648.0,744.0,884.0,997.0,stratified_sample
+DrDoS_NetBIOS,Subflow Bwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Subflow Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Subflow Fwd Bytes,2000,2000,458.0,458.0,458.0,494.0,stratified_sample
+DrDoS_NetBIOS,Subflow Fwd Packets,2000,2000,2.0,2.0,2.0,2.0,stratified_sample
+DrDoS_NetBIOS,Total Backward Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Total Fwd Packets,2000,2000,2.0,2.0,2.0,2.0,stratified_sample
+DrDoS_NetBIOS,Total Length of Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,Total Length of Fwd Packets,2000,2000,458.0,458.0,458.0,494.0,stratified_sample
+DrDoS_NetBIOS,URG Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NetBIOS,act_data_pkt_fwd,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_NetBIOS,min_seg_size_forward,2000,2000,0.0,20.0,20.0,32.399999999999636,stratified_sample
+DrDoS_NTP,ACK Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Active Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Active Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Active Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Active Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Average Packet Size,2000,2000,441.528649921507,444.4897959183674,455.71428571428567,550.0,stratified_sample
+DrDoS_NTP,Avg Bwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Avg Fwd Segment Size,2000,2000,429.71428571428567,440.0,440.0,440.0,stratified_sample
+DrDoS_NTP,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd Header Length,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd IAT Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd IAT Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd IAT Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd IAT Total,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd Packets/s,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,CWE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Destination Port,2000,2000,17897.5,33904.0,49366.75,62083.85,stratified_sample
+DrDoS_NTP,Down/Up Ratio,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Flow Bytes/s,2000,1986,4559244.689221086,17894626.03102742,60512356.42185868,440000000.0,stratified_sample
+DrDoS_NTP,Flow Duration,2000,2000,320.25,999.0,4155.75,21033.05,stratified_sample
+DrDoS_NTP,Flow IAT Max,2000,2000,53.0,203.0,949.25,6611.05,stratified_sample
+DrDoS_NTP,Flow IAT Mean,2000,2000,7.085889976196775,24.468013468013467,96.96724137931034,665.2063636363637,stratified_sample
+DrDoS_NTP,Flow IAT Min,2000,2000,0.0,0.0,1.0,1.0,stratified_sample
+DrDoS_NTP,Flow IAT Std,2000,2000,15.20855232595017,47.87174570018408,209.32417777277428,1545.0469064098988,stratified_sample
+DrDoS_NTP,Flow Packets/s,2000,1986,10768.9144540234,42289.90956203638,142097.73064537888,1318181.8181818181,stratified_sample
+DrDoS_NTP,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Fwd Header Length,2000,2000,-2.0,120.0,880.0,3725.7999999999984,stratified_sample
+DrDoS_NTP,Fwd Header Length.1,2000,2000,-2.0,120.0,880.0,3725.7999999999984,stratified_sample
+DrDoS_NTP,Fwd IAT Max,2000,2000,52.0,203.0,949.25,6611.05,stratified_sample
+DrDoS_NTP,Fwd IAT Mean,2000,2000,7.032143476000693,24.191919191919187,96.96724137931034,665.2063636363637,stratified_sample
+DrDoS_NTP,Fwd IAT Min,2000,2000,0.0,0.0,1.0,1.0,stratified_sample
+DrDoS_NTP,Fwd IAT Std,2000,2000,15.16837158978807,47.69429028035122,209.32417777277428,1545.0469064098988,stratified_sample
+DrDoS_NTP,Fwd IAT Total,2000,2000,320.25,999.0,4155.75,21033.05,stratified_sample
+DrDoS_NTP,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Fwd Packet Length Max,2000,2000,440.0,440.0,440.0,440.0,stratified_sample
+DrDoS_NTP,Fwd Packet Length Mean,2000,2000,429.71428571428567,440.0,440.0,440.0,stratified_sample
+DrDoS_NTP,Fwd Packet Length Min,2000,2000,296.0,440.0,440.0,440.0,stratified_sample
+DrDoS_NTP,Fwd Packet Length Std,2000,2000,0.0,0.0,41.943724418553344,112.10384795925933,stratified_sample
+DrDoS_NTP,Fwd Packets/s,2000,2000,10403.173575129535,41384.96287653932,140809.06413612567,1275757.575757573,stratified_sample
+DrDoS_NTP,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Idle Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Idle Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Idle Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Idle Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Inbound,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_NTP,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_NTP,Init_Win_bytes_forward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_NTP,Max Packet Length,2000,2000,440.0,440.0,440.0,440.0,stratified_sample
+DrDoS_NTP,Min Packet Length,2000,2000,296.0,440.0,440.0,440.0,stratified_sample
+DrDoS_NTP,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Packet Length Mean,2000,2000,429.953488372093,440.0,440.0,440.0,stratified_sample
+DrDoS_NTP,Packet Length Std,2000,2000,0.0,0.0,41.48698543488438,108.28533735328293,stratified_sample
+DrDoS_NTP,Packet Length Variance,2000,2000,0.0,0.0,1721.1699604743087,11725.714285714284,stratified_sample
+DrDoS_NTP,Protocol,2000,2000,17.0,17.0,17.0,17.0,stratified_sample
+DrDoS_NTP,RST Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Source Port,2000,2000,634.0,709.5,866.0,992.0,stratified_sample
+DrDoS_NTP,Subflow Bwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Subflow Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Subflow Fwd Bytes,2000,2000,5692.0,17384.0,38576.0,88000.0,stratified_sample
+DrDoS_NTP,Subflow Fwd Packets,2000,2000,14.0,40.0,88.0,200.0,stratified_sample
+DrDoS_NTP,Total Backward Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Total Fwd Packets,2000,2000,14.0,40.0,88.0,200.0,stratified_sample
+DrDoS_NTP,Total Length of Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,Total Length of Fwd Packets,2000,2000,5692.0,17384.0,38576.0,88000.0,stratified_sample
+DrDoS_NTP,URG Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_NTP,act_data_pkt_fwd,2000,2000,13.0,39.0,87.0,199.0,stratified_sample
+DrDoS_NTP,min_seg_size_forward,2000,2000,-1.0,8.0,20.0,20.0,stratified_sample
+DrDoS_SNMP,ACK Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Active Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Active Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Active Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Active Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Average Packet Size,2000,2000,2112.0,2208.0,2208.0,2208.0,stratified_sample
+DrDoS_SNMP,Avg Bwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Avg Fwd Segment Size,2000,2000,1408.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_SNMP,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd Header Length,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd IAT Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd IAT Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd IAT Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd IAT Total,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd Packets/s,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,CWE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Destination Port,2000,2000,17347.75,34109.0,50339.75,62563.799999999996,stratified_sample
+DrDoS_SNMP,Down/Up Ratio,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Flow Bytes/s,2000,1996,1436750000.0,1472000000.0,1472000000.0,2944000000.0,stratified_sample
+DrDoS_SNMP,Flow Duration,2000,2000,1.0,2.0,2.0,3.0,stratified_sample
+DrDoS_SNMP,Flow IAT Max,2000,2000,1.0,2.0,2.0,3.0,stratified_sample
+DrDoS_SNMP,Flow IAT Mean,2000,2000,1.0,2.0,2.0,3.0,stratified_sample
+DrDoS_SNMP,Flow IAT Min,2000,2000,1.0,2.0,2.0,3.0,stratified_sample
+DrDoS_SNMP,Flow IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Flow Packets/s,2000,1996,1000000.0,1000000.0,2000000.0,2000000.0,stratified_sample
+DrDoS_SNMP,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Fwd Header Length,2000,2000,0.0,16.0,40.0,2944.0,stratified_sample
+DrDoS_SNMP,Fwd Header Length.1,2000,2000,0.0,16.0,40.0,2944.0,stratified_sample
+DrDoS_SNMP,Fwd IAT Max,2000,2000,1.0,2.0,2.0,3.0,stratified_sample
+DrDoS_SNMP,Fwd IAT Mean,2000,2000,1.0,2.0,2.0,3.0,stratified_sample
+DrDoS_SNMP,Fwd IAT Min,2000,2000,1.0,2.0,2.0,3.0,stratified_sample
+DrDoS_SNMP,Fwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Fwd IAT Total,2000,2000,1.0,2.0,2.0,3.0,stratified_sample
+DrDoS_SNMP,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Fwd Packet Length Max,2000,2000,1408.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_SNMP,Fwd Packet Length Mean,2000,2000,1408.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_SNMP,Fwd Packet Length Min,2000,2000,1408.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_SNMP,Fwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Fwd Packets/s,2000,2000,1000000.0,1000000.0,2000000.0,2000000.0,stratified_sample
+DrDoS_SNMP,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Idle Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Idle Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Idle Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Idle Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Inbound,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_SNMP,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_SNMP,Init_Win_bytes_forward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_SNMP,Max Packet Length,2000,2000,1408.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_SNMP,Min Packet Length,2000,2000,1408.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_SNMP,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Packet Length Mean,2000,2000,1408.0,1472.0,1472.0,1472.0,stratified_sample
+DrDoS_SNMP,Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Packet Length Variance,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Protocol,2000,2000,17.0,17.0,17.0,17.0,stratified_sample
+DrDoS_SNMP,RST Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Source Port,2000,2000,662.75,730.0,870.0,992.0,stratified_sample
+DrDoS_SNMP,Subflow Bwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Subflow Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Subflow Fwd Bytes,2000,2000,2816.0,2944.0,2944.0,2944.0,stratified_sample
+DrDoS_SNMP,Subflow Fwd Packets,2000,2000,2.0,2.0,2.0,2.0,stratified_sample
+DrDoS_SNMP,Total Backward Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Total Fwd Packets,2000,2000,2.0,2.0,2.0,2.0,stratified_sample
+DrDoS_SNMP,Total Length of Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,Total Length of Fwd Packets,2000,2000,2816.0,2944.0,2944.0,2944.0,stratified_sample
+DrDoS_SNMP,URG Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SNMP,act_data_pkt_fwd,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_SNMP,min_seg_size_forward,2000,2000,0.0,8.0,20.0,1472.0,stratified_sample
+DrDoS_SSDP,ACK Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Active Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Active Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Active Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Active Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Average Packet Size,2000,2000,432.0,559.5,574.5,601.5,stratified_sample
+DrDoS_SSDP,Avg Bwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Avg Fwd Segment Size,2000,2000,349.5,375.0,383.0,446.025,stratified_sample
+DrDoS_SSDP,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd Header Length,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd IAT Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd IAT Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd IAT Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd IAT Total,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd Packets/s,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,CWE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Destination Port,2000,2000,16546.0,33424.0,48621.5,62559.2,stratified_sample
+DrDoS_SSDP,Down/Up Ratio,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Flow Bytes/s,2000,1967,12974.959816153478,14705882.352941176,766000000.0,802000000.0,stratified_sample
+DrDoS_SSDP,Flow Duration,2000,2000,1.0,50.0,108823.25,218401.4,stratified_sample
+DrDoS_SSDP,Flow IAT Max,2000,2000,1.0,50.0,108786.5,110177.35,stratified_sample
+DrDoS_SSDP,Flow IAT Mean,2000,2000,1.0,49.0,36268.166666666664,43680.28,stratified_sample
+DrDoS_SSDP,Flow IAT Min,2000,2000,1.0,1.0,1.0,46.0,stratified_sample
+DrDoS_SSDP,Flow IAT Std,2000,2000,0.0,0.0,61210.67553948413,62924.94395876196,stratified_sample
+DrDoS_SSDP,Flow Packets/s,2000,1967,36.7498438410821,39215.68627450981,2000000.0,2000000.0,stratified_sample
+DrDoS_SSDP,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Fwd Header Length,2000,2000,0.0,40.0,80.0,676.0,stratified_sample
+DrDoS_SSDP,Fwd Header Length.1,2000,2000,0.0,40.0,80.0,676.0,stratified_sample
+DrDoS_SSDP,Fwd IAT Max,2000,2000,1.0,50.0,108785.25,110172.25,stratified_sample
+DrDoS_SSDP,Fwd IAT Mean,2000,2000,1.0,49.0,36264.583333333336,43679.82,stratified_sample
+DrDoS_SSDP,Fwd IAT Min,2000,2000,1.0,1.0,1.0,46.0,stratified_sample
+DrDoS_SSDP,Fwd IAT Std,2000,2000,0.0,0.0,61203.74733625385,62916.052764616434,stratified_sample
+DrDoS_SSDP,Fwd IAT Total,2000,2000,1.0,50.0,108818.25,218399.1,stratified_sample
+DrDoS_SSDP,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Fwd Packet Length Max,2000,2000,375.0,389.0,393.0,473.04999999999995,stratified_sample
+DrDoS_SSDP,Fwd Packet Length Mean,2000,2000,349.5,375.0,383.0,446.025,stratified_sample
+DrDoS_SSDP,Fwd Packet Length Min,2000,2000,330.0,375.0,383.0,422.04999999999995,stratified_sample
+DrDoS_SSDP,Fwd Packet Length Std,2000,2000,0.0,0.0,34.06366588218791,35.08845964131227,stratified_sample
+DrDoS_SSDP,Fwd Packets/s,2000,2000,36.727067447630176,5096.20586987018,2000000.0,2000000.0,stratified_sample
+DrDoS_SSDP,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Idle Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Idle Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Idle Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Idle Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Inbound,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_SSDP,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_SSDP,Init_Win_bytes_forward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_SSDP,Max Packet Length,2000,2000,375.0,389.0,393.0,473.04999999999995,stratified_sample
+DrDoS_SSDP,Min Packet Length,2000,2000,330.0,375.0,383.0,422.04999999999995,stratified_sample
+DrDoS_SSDP,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Packet Length Mean,2000,2000,345.6,375.0,383.0,442.16571428571433,stratified_sample
+DrDoS_SSDP,Packet Length Std,2000,2000,0.0,0.0,32.3156308928048,33.61759743263722,stratified_sample
+DrDoS_SSDP,Packet Length Variance,2000,2000,0.0,0.0,1044.3,1130.1428571428569,stratified_sample
+DrDoS_SSDP,Protocol,2000,2000,17.0,17.0,17.0,17.0,stratified_sample
+DrDoS_SSDP,RST Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Source Port,2000,2000,39200.0,46673.5,53494.5,59519.7,stratified_sample
+DrDoS_SSDP,Subflow Bwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Subflow Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Subflow Fwd Bytes,2000,2000,766.0,1398.0,1438.0,2094.1,stratified_sample
+DrDoS_SSDP,Subflow Fwd Packets,2000,2000,2.0,3.0,4.0,6.0,stratified_sample
+DrDoS_SSDP,Total Backward Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Total Fwd Packets,2000,2000,2.0,3.0,4.0,6.0,stratified_sample
+DrDoS_SSDP,Total Length of Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,Total Length of Fwd Packets,2000,2000,766.0,1398.0,1438.0,2094.1,stratified_sample
+DrDoS_SSDP,URG Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_SSDP,act_data_pkt_fwd,2000,2000,1.0,1.0,3.0,5.0,stratified_sample
+DrDoS_SSDP,min_seg_size_forward,2000,2000,0.0,20.0,20.0,32.0,stratified_sample
+DrDoS_UDP,ACK Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Active Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Active Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Active Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Active Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Average Packet Size,2000,2000,432.0,498.08333333333337,574.5,601.5,stratified_sample
+DrDoS_UDP,Avg Bwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Avg Fwd Segment Size,2000,2000,349.5,374.45,383.0,401.0,stratified_sample
+DrDoS_UDP,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd Header Length,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd IAT Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd IAT Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd IAT Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd IAT Total,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd Packets/s,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,CWE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Destination Port,2000,2000,17704.25,33909.5,48872.5,62240.09999999999,stratified_sample
+DrDoS_UDP,Down/Up Ratio,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Flow Bytes/s,2000,1985,12969.422591658007,1531966.2243667068,766000000.0,802000000.0,stratified_sample
+DrDoS_UDP,Flow Duration,2000,2000,1.0,462.5,108852.0,218384.15,stratified_sample
+DrDoS_UDP,Flow IAT Max,2000,2000,1.0,382.0,108827.25,110396.4,stratified_sample
+DrDoS_UDP,Flow IAT Mean,2000,2000,1.0,92.5,36281.83333333333,43677.42,stratified_sample
+DrDoS_UDP,Flow IAT Min,2000,2000,1.0,1.0,1.0,46.0,stratified_sample
+DrDoS_UDP,Flow IAT Std,2000,2000,0.0,169.43415982998843,61204.90321306868,62920.49836367582,stratified_sample
+DrDoS_UDP,Flow Packets/s,2000,1985,36.74241728363309,4101.161995898838,2000000.0,2000000.0,stratified_sample
+DrDoS_UDP,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Fwd Header Length,2000,2000,0.0,40.0,80.0,700.1999999999998,stratified_sample
+DrDoS_UDP,Fwd Header Length.1,2000,2000,0.0,40.0,80.0,700.1999999999998,stratified_sample
+DrDoS_UDP,Fwd IAT Max,2000,2000,1.0,382.0,108827.25,110396.4,stratified_sample
+DrDoS_UDP,Fwd IAT Mean,2000,2000,1.0,92.5,36281.83333333333,43677.42,stratified_sample
+DrDoS_UDP,Fwd IAT Min,2000,2000,1.0,1.0,1.0,46.0,stratified_sample
+DrDoS_UDP,Fwd IAT Std,2000,2000,0.0,169.43415982998843,61204.90321306868,62920.49836367582,stratified_sample
+DrDoS_UDP,Fwd IAT Total,2000,2000,1.0,462.5,108852.0,218384.15,stratified_sample
+DrDoS_UDP,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Fwd Packet Length Max,2000,2000,375.0,389.0,393.0,401.0,stratified_sample
+DrDoS_UDP,Fwd Packet Length Mean,2000,2000,349.5,374.45,383.0,401.0,stratified_sample
+DrDoS_UDP,Fwd Packet Length Min,2000,2000,330.0,366.5,383.0,401.0,stratified_sample
+DrDoS_UDP,Fwd Packet Length Std,2000,2000,0.0,22.516660498395403,34.06366588218791,35.08845964131227,stratified_sample
+DrDoS_UDP,Fwd Packets/s,2000,2000,36.73322267508086,738.7980226662216,2000000.0,2000000.0,stratified_sample
+DrDoS_UDP,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Idle Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Idle Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Idle Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Idle Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Inbound,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+DrDoS_UDP,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_UDP,Init_Win_bytes_forward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+DrDoS_UDP,Max Packet Length,2000,2000,375.0,389.0,393.0,401.0,stratified_sample
+DrDoS_UDP,Min Packet Length,2000,2000,330.0,366.5,383.0,401.0,stratified_sample
+DrDoS_UDP,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Packet Length Mean,2000,2000,345.6,373.95454545454544,383.0,401.0,stratified_sample
+DrDoS_UDP,Packet Length Std,2000,2000,0.0,21.36117974270148,32.3156308928048,33.61759743263722,stratified_sample
+DrDoS_UDP,Packet Length Variance,2000,2000,0.0,456.3,1044.3,1130.1428571428569,stratified_sample
+DrDoS_UDP,Protocol,2000,2000,17.0,17.0,17.0,17.0,stratified_sample
+DrDoS_UDP,RST Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Source Port,2000,2000,39560.25,46915.5,53833.0,59711.0,stratified_sample
+DrDoS_UDP,Subflow Bwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Subflow Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Subflow Fwd Bytes,2000,2000,766.0,1398.0,1438.0,2088.0,stratified_sample
+DrDoS_UDP,Subflow Fwd Packets,2000,2000,2.0,4.0,4.0,6.0,stratified_sample
+DrDoS_UDP,Total Backward Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Total Fwd Packets,2000,2000,2.0,4.0,4.0,6.0,stratified_sample
+DrDoS_UDP,Total Length of Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,Total Length of Fwd Packets,2000,2000,766.0,1398.0,1438.0,2088.0,stratified_sample
+DrDoS_UDP,URG Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+DrDoS_UDP,act_data_pkt_fwd,2000,2000,1.0,3.0,3.0,5.0,stratified_sample
+DrDoS_UDP,min_seg_size_forward,2000,2000,0.0,20.0,20.0,32.0,stratified_sample
+Syn,ACK Flag Count,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+Syn,Active Max,2000,2000,0.0,0.0,0.0,49.0,stratified_sample
+Syn,Active Mean,2000,2000,0.0,0.0,0.0,10.999999999999998,stratified_sample
+Syn,Active Min,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+Syn,Active Std,2000,2000,0.0,0.0,0.0,21.46625258399798,stratified_sample
+Syn,Average Packet Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Avg Bwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Avg Fwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Bwd Header Length,2000,2000,0.0,0.0,0.0,40.0,stratified_sample
+Syn,Bwd IAT Max,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+Syn,Bwd IAT Mean,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+Syn,Bwd IAT Min,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+Syn,Bwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Bwd IAT Total,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+Syn,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Bwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Bwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Bwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Bwd Packets/s,2000,2000,0.0,0.0,0.0,19417.475728155343,stratified_sample
+Syn,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,CWE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Destination Port,2000,2000,15418.5,31862.5,48042.25,61764.95,stratified_sample
+Syn,Down/Up Ratio,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+Syn,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Flow Bytes/s,2000,1729,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Flow Duration,2000,2000,1.0,1.0,48.0,96758341.89999999,stratified_sample
+Syn,Flow IAT Max,2000,2000,1.0,1.0,48.0,23007229.599999998,stratified_sample
+Syn,Flow IAT Mean,2000,2000,1.0,1.0,35.0,6781816.953333332,stratified_sample
+Syn,Flow IAT Min,2000,2000,1.0,1.0,1.0,49.0,stratified_sample
+Syn,Flow IAT Std,2000,2000,0.0,0.0,0.0,8569454.770656008,stratified_sample
+Syn,Flow Packets/s,2000,1729,40816.32653061225,2000000.0,2000000.0,2000000.0,stratified_sample
+Syn,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Fwd Header Length,2000,2000,40.0,40.0,40.0,280.0,stratified_sample
+Syn,Fwd Header Length.1,2000,2000,40.0,40.0,40.0,280.0,stratified_sample
+Syn,Fwd IAT Max,2000,2000,1.0,1.0,1.0,23007229.599999998,stratified_sample
+Syn,Fwd IAT Mean,2000,2000,1.0,1.0,1.0,7235369.706666667,stratified_sample
+Syn,Fwd IAT Min,2000,2000,1.0,1.0,1.0,49.0,stratified_sample
+Syn,Fwd IAT Std,2000,2000,0.0,0.0,0.0,8724229.894557983,stratified_sample
+Syn,Fwd IAT Total,2000,2000,1.0,1.0,1.0,96758341.89999999,stratified_sample
+Syn,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Fwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Fwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Fwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Fwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Fwd Packets/s,2000,2000,17857.14285714286,2000000.0,2000000.0,2000000.0,stratified_sample
+Syn,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Idle Max,2000,2000,0.0,0.0,0.0,23007229.599999998,stratified_sample
+Syn,Idle Mean,2000,2000,0.0,0.0,0.0,15716687.692857139,stratified_sample
+Syn,Idle Min,2000,2000,0.0,0.0,0.0,11179549.249999998,stratified_sample
+Syn,Idle Std,2000,2000,0.0,0.0,0.0,4550572.203003371,stratified_sample
+Syn,Inbound,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+Syn,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,-1.0,0.0,stratified_sample
+Syn,Init_Win_bytes_forward,2000,2000,5840.0,5840.0,5840.0,5840.0,stratified_sample
+Syn,Max Packet Length,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Min Packet Length,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Packet Length Variance,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Protocol,2000,2000,6.0,6.0,6.0,6.0,stratified_sample
+Syn,RST Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Source Port,2000,2000,20629.0,36906.5,53197.5,63825.549999999996,stratified_sample
+Syn,Subflow Bwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Subflow Bwd Packets,2000,2000,0.0,0.0,0.0,2.0,stratified_sample
+Syn,Subflow Fwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Subflow Fwd Packets,2000,2000,2.0,2.0,2.0,14.0,stratified_sample
+Syn,Total Backward Packets,2000,2000,0.0,0.0,0.0,2.0,stratified_sample
+Syn,Total Fwd Packets,2000,2000,2.0,2.0,2.0,14.0,stratified_sample
+Syn,Total Length of Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,Total Length of Fwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,URG Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,act_data_pkt_fwd,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+Syn,min_seg_size_forward,2000,2000,20.0,20.0,20.0,20.0,stratified_sample
+TFTP,ACK Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Active Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Active Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Active Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Active Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Average Packet Size,2000,2000,645.0,645.0,774.0,774.0,stratified_sample
+TFTP,Avg Bwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Avg Fwd Segment Size,2000,2000,516.0,516.0,516.0,516.0,stratified_sample
+TFTP,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd Header Length,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd IAT Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd IAT Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd IAT Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd IAT Total,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd Packets/s,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,CWE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Destination Port,2000,2000,15952.25,32999.0,49325.25,62950.45,stratified_sample
+TFTP,Down/Up Ratio,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Flow Bytes/s,2000,1943,687.864949181644,688.3864142405271,1032000000.0,1032000000.0,stratified_sample
+TFTP,Flow Duration,2000,2000,1.0,2997872.0,3000523.75,6001124.8,stratified_sample
+TFTP,Flow IAT Max,2000,2000,1.0,2996502.5,3000275.25,3007905.25,stratified_sample
+TFTP,Flow IAT Mean,2000,2000,1.0,998806.8333333334,1000144.4166666666,1200201.98,stratified_sample
+TFTP,Flow IAT Min,2000,2000,1.0,1.0,1.0,2.0,stratified_sample
+TFTP,Flow IAT Std,2000,2000,0.0,1603590.0172003894,1732047.343467262,1734872.5492745147,stratified_sample
+TFTP,Flow Packets/s,2000,1943,1.3331062609002269,1.3341845430718131,2000000.0,2000000.0,stratified_sample
+TFTP,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Fwd Header Length,2000,2000,16.0,40.0,56.0,1030.0,stratified_sample
+TFTP,Fwd Header Length.1,2000,2000,16.0,40.0,56.0,1030.0,stratified_sample
+TFTP,Fwd IAT Max,2000,2000,1.0,2996502.5,3000275.25,3007905.25,stratified_sample
+TFTP,Fwd IAT Mean,2000,2000,1.0,998806.8333333334,1000144.4166666666,1200201.98,stratified_sample
+TFTP,Fwd IAT Min,2000,2000,1.0,1.0,1.0,2.0,stratified_sample
+TFTP,Fwd IAT Std,2000,2000,0.0,1603590.0172003894,1732047.343467262,1734872.5492745147,stratified_sample
+TFTP,Fwd IAT Total,2000,2000,1.0,2997872.0,3000523.75,6001124.8,stratified_sample
+TFTP,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Fwd Packet Length Max,2000,2000,516.0,516.0,516.0,516.0,stratified_sample
+TFTP,Fwd Packet Length Mean,2000,2000,516.0,516.0,516.0,516.0,stratified_sample
+TFTP,Fwd Packet Length Min,2000,2000,516.0,516.0,516.0,516.0,stratified_sample
+TFTP,Fwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Fwd Packets/s,2000,2000,1.3329674337737618,1.3339529544851774,2000000.0,2000000.0,stratified_sample
+TFTP,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Idle Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Idle Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Idle Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Idle Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Inbound,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+TFTP,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+TFTP,Init_Win_bytes_forward,2000,2000,-1.0,-1.0,-1.0,-1.0,stratified_sample
+TFTP,Max Packet Length,2000,2000,516.0,516.0,516.0,516.0,stratified_sample
+TFTP,Min Packet Length,2000,2000,516.0,516.0,516.0,516.0,stratified_sample
+TFTP,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Packet Length Mean,2000,2000,516.0,516.0,516.0,516.0,stratified_sample
+TFTP,Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Packet Length Variance,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Protocol,2000,2000,17.0,17.0,17.0,17.0,stratified_sample
+TFTP,RST Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Source Port,2000,2000,61922.5,62510.0,62691.25,63510.15,stratified_sample
+TFTP,Subflow Bwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Subflow Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Subflow Fwd Bytes,2000,2000,1032.0,2064.0,2064.0,3096.0,stratified_sample
+TFTP,Subflow Fwd Packets,2000,2000,2.0,4.0,4.0,6.0,stratified_sample
+TFTP,Total Backward Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Total Fwd Packets,2000,2000,2.0,4.0,4.0,6.0,stratified_sample
+TFTP,Total Length of Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,Total Length of Fwd Packets,2000,2000,1032.0,2064.0,2064.0,3096.0,stratified_sample
+TFTP,URG Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+TFTP,act_data_pkt_fwd,2000,2000,1.0,3.0,3.0,5.0,stratified_sample
+TFTP,min_seg_size_forward,2000,2000,0.0,8.0,20.0,20.0,stratified_sample
+UDP-lag,ACK Flag Count,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+UDP-lag,Active Max,2000,2000,0.0,0.0,0.0,47.049999999999955,stratified_sample
+UDP-lag,Active Mean,2000,2000,0.0,0.0,0.0,24.0,stratified_sample
+UDP-lag,Active Min,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+UDP-lag,Active Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Average Packet Size,2000,2000,0.0,0.0,0.0,574.5,stratified_sample
+UDP-lag,Avg Bwd Segment Size,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Avg Fwd Segment Size,2000,2000,0.0,0.0,0.0,383.0,stratified_sample
+UDP-lag,Bwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Bwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Bwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Bwd Header Length,2000,2000,0.0,0.0,0.0,40.0,stratified_sample
+UDP-lag,Bwd IAT Max,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+UDP-lag,Bwd IAT Mean,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+UDP-lag,Bwd IAT Min,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+UDP-lag,Bwd IAT Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Bwd IAT Total,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+UDP-lag,Bwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Bwd Packet Length Max,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Bwd Packet Length Mean,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Bwd Packet Length Min,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Bwd Packet Length Std,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Bwd Packets/s,2000,2000,0.0,0.0,0.0,19417.475728155343,stratified_sample
+UDP-lag,Bwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,CWE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Destination Port,2000,2000,16558.5,32835.0,49530.75,62077.85,stratified_sample
+UDP-lag,Down/Up Ratio,2000,2000,0.0,0.0,0.0,1.0,stratified_sample
+UDP-lag,ECE Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,FIN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Flow Bytes/s,2000,1788,0.0,0.0,0.0,398000000.0,stratified_sample
+UDP-lag,Flow Duration,2000,2000,1.0,1.0,102.0,36039821.99999999,stratified_sample
+UDP-lag,Flow IAT Max,2000,2000,1.0,1.0,98.0,22050479.149999995,stratified_sample
+UDP-lag,Flow IAT Mean,2000,2000,1.0,1.0,49.0,6851118.369999998,stratified_sample
+UDP-lag,Flow IAT Min,2000,2000,1.0,1.0,1.0,49.0,stratified_sample
+UDP-lag,Flow IAT Std,2000,2000,0.0,0.0,55.788152418415066,10394360.679711415,stratified_sample
+UDP-lag,Flow Packets/s,2000,1788,32402.66393442623,2000000.0,2000000.0,2000000.0,stratified_sample
+UDP-lag,Fwd Avg Bulk Rate,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Fwd Avg Bytes/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Fwd Avg Packets/Bulk,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Fwd Header Length,2000,2000,40.0,40.0,40.0,120.0,stratified_sample
+UDP-lag,Fwd Header Length.1,2000,2000,40.0,40.0,40.0,120.0,stratified_sample
+UDP-lag,Fwd IAT Max,2000,2000,1.0,1.0,49.0,22050479.149999995,stratified_sample
+UDP-lag,Fwd IAT Mean,2000,2000,1.0,1.0,49.0,7281011.31,stratified_sample
+UDP-lag,Fwd IAT Min,2000,2000,1.0,1.0,1.0,49.0,stratified_sample
+UDP-lag,Fwd IAT Std,2000,2000,0.0,0.0,0.0,11072287.876516748,stratified_sample
+UDP-lag,Fwd IAT Total,2000,2000,1.0,1.0,49.0,36039821.99999999,stratified_sample
+UDP-lag,Fwd PSH Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Fwd Packet Length Max,2000,2000,0.0,0.0,0.0,393.0,stratified_sample
+UDP-lag,Fwd Packet Length Mean,2000,2000,0.0,0.0,0.0,383.0,stratified_sample
+UDP-lag,Fwd Packet Length Min,2000,2000,0.0,0.0,0.0,383.0,stratified_sample
+UDP-lag,Fwd Packet Length Std,2000,2000,0.0,0.0,0.0,22.516660498395403,stratified_sample
+UDP-lag,Fwd Packets/s,2000,2000,0.2749670398986537,666666.6666666665,2000000.0,2000000.0,stratified_sample
+UDP-lag,Fwd URG Flags,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Idle Max,2000,2000,0.0,0.0,0.0,22050479.149999995,stratified_sample
+UDP-lag,Idle Mean,2000,2000,0.0,0.0,0.0,19106241.899999995,stratified_sample
+UDP-lag,Idle Min,2000,2000,0.0,0.0,0.0,16482865.449999997,stratified_sample
+UDP-lag,Idle Std,2000,2000,0.0,0.0,0.0,3559699.102634646,stratified_sample
+UDP-lag,Inbound,2000,2000,1.0,1.0,1.0,1.0,stratified_sample
+UDP-lag,Init_Win_bytes_backward,2000,2000,-1.0,-1.0,-1.0,0.0,stratified_sample
+UDP-lag,Init_Win_bytes_forward,2000,2000,5840.0,5840.0,5840.0,5840.0,stratified_sample
+UDP-lag,Max Packet Length,2000,2000,0.0,0.0,0.0,393.0,stratified_sample
+UDP-lag,Min Packet Length,2000,2000,0.0,0.0,0.0,383.0,stratified_sample
+UDP-lag,PSH Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Packet Length Mean,2000,2000,0.0,0.0,0.0,383.0,stratified_sample
+UDP-lag,Packet Length Std,2000,2000,0.0,0.0,0.0,21.36117974270148,stratified_sample
+UDP-lag,Packet Length Variance,2000,2000,0.0,0.0,0.0,456.3,stratified_sample
+UDP-lag,Protocol,2000,2000,6.0,6.0,6.0,17.0,stratified_sample
+UDP-lag,RST Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,SYN Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Source Port,2000,2000,24316.5,40030.5,52984.0,63179.6,stratified_sample
+UDP-lag,Subflow Bwd Bytes,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Subflow Bwd Packets,2000,2000,0.0,0.0,0.0,2.0,stratified_sample
+UDP-lag,Subflow Fwd Bytes,2000,2000,0.0,0.0,0.0,1399.3999999999987,stratified_sample
+UDP-lag,Subflow Fwd Packets,2000,2000,2.0,2.0,2.0,6.0,stratified_sample
+UDP-lag,Total Backward Packets,2000,2000,0.0,0.0,0.0,2.0,stratified_sample
+UDP-lag,Total Fwd Packets,2000,2000,2.0,2.0,2.0,6.0,stratified_sample
+UDP-lag,Total Length of Bwd Packets,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,Total Length of Fwd Packets,2000,2000,0.0,0.0,0.0,1399.3999999999987,stratified_sample
+UDP-lag,URG Flag Count,2000,2000,0.0,0.0,0.0,0.0,stratified_sample
+UDP-lag,act_data_pkt_fwd,2000,2000,0.0,0.0,0.0,3.0,stratified_sample
+UDP-lag,min_seg_size_forward,2000,2000,20.0,20.0,20.0,20.0,stratified_sample
+WebDDoS,ACK Flag Count,439,439,0.0,0.0,1.0,1.0,stratified_sample
+WebDDoS,Active Max,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Active Mean,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Active Min,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Active Std,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Average Packet Size,439,439,0.0,0.0,195.06666666666666,291.04761904761904,stratified_sample
+WebDDoS,Avg Bwd Segment Size,439,439,0.0,0.0,306.57142857142856,476.66666666666674,stratified_sample
+WebDDoS,Avg Fwd Segment Size,439,439,0.0,0.0,91.88888888888889,155.24999999999991,stratified_sample
+WebDDoS,Bwd Avg Bulk Rate,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Bwd Avg Bytes/Bulk,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Bwd Avg Packets/Bulk,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Bwd Header Length,439,439,32.0,64.0,208.0,304.0,stratified_sample
+WebDDoS,Bwd IAT Max,439,439,0.0,2.0,510.5,5005053.1,stratified_sample
+WebDDoS,Bwd IAT Mean,439,439,0.0,2.0,181.1,834332.9,stratified_sample
+WebDDoS,Bwd IAT Min,439,439,0.0,2.0,2.0,3.0,stratified_sample
+WebDDoS,Bwd IAT Std,439,439,0.0,0.0,251.76295934504404,2036266.2297031565,stratified_sample
+WebDDoS,Bwd IAT Total,439,439,0.0,2.0,905.5,5602028.099999999,stratified_sample
+WebDDoS,Bwd PSH Flags,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Bwd Packet Length Max,439,439,0.0,0.0,1072.5,1073.0,stratified_sample
+WebDDoS,Bwd Packet Length Mean,439,439,0.0,0.0,306.57142857142856,476.66666666666674,stratified_sample
+WebDDoS,Bwd Packet Length Min,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Bwd Packet Length Std,439,439,0.0,0.0,523.570389136888,565.2572423242358,stratified_sample
+WebDDoS,Bwd Packets/s,439,439,1.6261966293460088,5813.9534883720935,17094.017094017094,24722.22222222221,stratified_sample
+WebDDoS,Bwd URG Flags,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,CWE Flag Count,439,439,0.0,1.0,1.0,1.0,stratified_sample
+WebDDoS,Destination Port,439,439,80.0,80.0,35680.5,60456.3,stratified_sample
+WebDDoS,Down/Up Ratio,439,439,0.0,1.0,2.0,2.0,stratified_sample
+WebDDoS,ECE Flag Count,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,FIN Flag Count,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Flow Bytes/s,439,439,0.0,0.0,614.859586087048,1240.738434254222,stratified_sample
+WebDDoS,Flow Duration,439,439,114.0,173.0,4819616.0,10070053.899999993,stratified_sample
+WebDDoS,Flow IAT Max,439,439,111.5,172.0,4652865.5,10020508.299999999,stratified_sample
+WebDDoS,Flow IAT Mean,439,439,57.5,166.0,266162.65,1670131.7499999995,stratified_sample
+WebDDoS,Flow IAT Min,439,439,2.0,2.0,143.0,196.09999999999997,stratified_sample
+WebDDoS,Flow IAT Std,439,439,0.0,70.71067811865477,1117569.4740488636,4090832.342072569,stratified_sample
+WebDDoS,Flow Packets/s,439,439,3.944959870392564,11904.761904761905,26086.95652173913,53496.16858237488,stratified_sample
+WebDDoS,Fwd Avg Bulk Rate,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Fwd Avg Bytes/Bulk,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Fwd Avg Packets/Bulk,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Fwd Header Length,439,439,32.0,32.0,272.0,400.0,stratified_sample
+WebDDoS,Fwd Header Length.1,439,439,32.0,32.0,272.0,400.0,stratified_sample
+WebDDoS,Fwd IAT Max,439,439,0.0,0.0,294440.5,10020508.299999999,stratified_sample
+WebDDoS,Fwd IAT Mean,439,439,0.0,0.0,27468.81818181818,2505197.6249999995,stratified_sample
+WebDDoS,Fwd IAT Min,439,439,0.0,0.0,2.0,2.0,stratified_sample
+WebDDoS,Fwd IAT Std,439,439,0.0,0.0,89429.58903289042,5010207.118353891,stratified_sample
+WebDDoS,Fwd IAT Total,439,439,0.0,0.0,295898.0,10070053.899999993,stratified_sample
+WebDDoS,Fwd PSH Flags,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Fwd Packet Length Max,439,439,0.0,0.0,389.5,590.3,stratified_sample
+WebDDoS,Fwd Packet Length Mean,439,439,0.0,0.0,91.8888888888889,155.24999999999994,stratified_sample
+WebDDoS,Fwd Packet Length Min,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Fwd Packet Length Std,439,439,0.0,0.0,176.5526511519929,263.0473183302182,stratified_sample
+WebDDoS,Fwd Packets/s,439,439,2.261321250453065,5847.953216374269,8810.743673342648,16600.170988885697,stratified_sample
+WebDDoS,Fwd URG Flags,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Idle Max,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Idle Mean,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Idle Min,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Idle Std,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Inbound,439,439,0.0,1.0,1.0,1.0,stratified_sample
+WebDDoS,Init_Win_bytes_backward,439,439,64.0,235.0,243.0,28960.0,stratified_sample
+WebDDoS,Init_Win_bytes_forward,439,439,64.0,236.0,65535.0,65535.0,stratified_sample
+WebDDoS,Max Packet Length,439,439,0.0,0.0,1072.5,1073.0,stratified_sample
+WebDDoS,Min Packet Length,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,PSH Flag Count,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Packet Length Mean,439,439,0.0,0.0,182.875,277.8181818181818,stratified_sample
+WebDDoS,Packet Length Std,439,439,0.0,0.0,370.70122740557525,421.81088278689583,stratified_sample
+WebDDoS,Packet Length Variance,439,439,0.0,0.0,137419.40000000002,177924.4225108225,stratified_sample
+WebDDoS,Protocol,439,439,6.0,6.0,6.0,6.0,stratified_sample
+WebDDoS,RST Flag Count,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,SYN Flag Count,439,439,0.0,0.0,0.0,0.0,stratified_sample
+WebDDoS,Source Port,439,439,80.0,35687.0,53386.5,62475.09999999999,stratified_sample
+WebDDoS,Subflow Bwd Bytes,439,439,0.0,0.0,2146.0,4290.0,stratified_sample
+WebDDoS,Subflow Bwd Packets,439,439,1.0,2.0,6.0,9.0,stratified_sample
+WebDDoS,Subflow Fwd Bytes,439,439,0.0,0.0,774.0,1822.1999999999998,stratified_sample
+WebDDoS,Subflow Fwd Packets,439,439,1.0,1.0,8.0,12.0,stratified_sample
+WebDDoS,Total Backward Packets,439,439,1.0,2.0,6.0,9.0,stratified_sample
+WebDDoS,Total Fwd Packets,439,439,1.0,1.0,8.0,12.0,stratified_sample
+WebDDoS,Total Length of Bwd Packets,439,439,0.0,0.0,2146.0,4290.0,stratified_sample
+WebDDoS,Total Length of Fwd Packets,439,439,0.0,0.0,774.0,1822.1999999999998,stratified_sample
+WebDDoS,URG Flag Count,439,439,0.0,1.0,1.0,1.0,stratified_sample
+WebDDoS,act_data_pkt_fwd,439,439,0.0,0.0,2.0,4.0,stratified_sample
+WebDDoS,min_seg_size_forward,439,439,32.0,32.0,32.0,32.0,stratified_sample

@@ -10,6 +10,16 @@ Mọi bảng chưa đo phải để `CHƯA ĐO`, không điền số giả đị
 
 ## 2. Thang đo thống nhất
 
+### 2.1. Đa lớp — kết quả chính
+
+Khóa K lớp gồm BENIGN và từng loại tấn công. Với mỗi lớp c, dùng one-vs-rest để định nghĩa TP_c/FP_c/FN_c, Precision_c, Recall_c và F1_c. `Macro-F1 = sum(F1_c)/K`; weighted-F1 dùng support làm trọng số; balanced accuracy đa lớp là mean recall các lớp. Báo Accuracy, bảng Precision/Recall/F1/support từng lớp và confusion matrix K×K có hàng thật, cột dự đoán, thứ tự theo mapping cố định.
+
+Dự đoán bằng argmax score lớp. SVM decision scores có thể dùng argmax nếu API trả score phù hợp từng lớp; không đưa pairwise one-vs-one scores trực tiếp vào argmax lớp. Nếu báo ROC-AUC đa lớp, dùng xác suất hợp lệ và ghi OvR/OvO, macro/weighted; AP từng lớp dùng OvR score và nhãn nhị phân tương ứng. Các metric này là bổ sung.
+
+Tính FPR vận hành trên BENIGN bằng số benign bị dự đoán thành bất kỳ attack / số benign. Có thể gộp mọi attack để tính Recall_ATTACK và AP tổng, nhưng phải giữ bảng đa lớp. Lớp không có support phải ghi rõ; không bỏ lớp khỏi macro một cách âm thầm. Train thiếu một lớp test cần báo open-set riêng.
+
+### 2.2. Nhị phân — bước khởi đầu và anomaly detection
+
 Quy ước binary: positive = ATTACK (1), negative = BENIGN (0). TP: attack đúng; TN: benign đúng; FP: benign bị báo attack; FN: attack bị bỏ sót. Confusion matrix có hàng là nhãn thật, cột là dự đoán, thứ tự `[BENIGN, ATTACK]`.
 
 | Metric | Công thức/định nghĩa | Miền, hướng tốt | Vai trò |
@@ -38,6 +48,8 @@ Tham khảo định nghĩa trong [scikit-learn — Metrics and scoring](https://
 
 ## 3. Score và threshold
 
+Phần threshold dưới đây dành cho **binary/anomaly**. Bài toán chính đa lớp dùng argmax; không áp threshold 0,5 độc lập cho từng lớp để thay dự đoán single-label.
+
 - Xác suất attack: dùng score `p(y=1)`. AP_BENIGN dùng `1-p(y=1)` và nhãn đảo.
 - SVM decision score: kiểm tra chiều `classes_` và dấu score; score lớn phải tương ứng ATTACK. AP_BENIGN dùng âm score, không dùng `1-score` như xác suất.
 - KNN/RF/XGBoost dùng score liên tục khi API hỗ trợ; AP/AUC không tính từ nhãn hard predictions.
@@ -52,7 +64,7 @@ Không áp ngưỡng probability 0,5 cho decision_function chưa calibration. Kh
 1. Hoàn thành tuning tất cả baseline và TCN trên train/validation.
 2. Chọn cấu hình mỗi model và baseline mạnh nhất theo validation, gồm cả history track. Chọn biến thể TCN bằng cùng tiêu chí và quy tắc hòa đã công bố.
 3. Khóa dataset/split/window/features hash, siêu tham số, seeds, checkpoint rule, threshold rule, metric chính, biên cải thiện và phương pháp CI.
-4. Chạy 5 seed trên cùng split; tính threshold bằng validation của từng run. Không chọn seed tốt nhất.
+4. Khóa số seed theo ngân sách; khuyến nghị 5 seed trên cùng split. Chọn threshold bằng validation cho binary, argmax cho đa lớp. Không chọn seed tốt nhất.
 5. Tạo test predictions cho mọi model trong cùng một giai đoạn đánh giá cuối. Kiểm tra join target IDs một-một trước tính metrics.
 6. Chỉ sửa lỗi triển khai nếu phát hiện sai; khi sửa phải ghi lý do, ảnh hưởng và chạy lại các model liên quan. Không coi nhiều vòng tối ưu theo test là một phép thử giữ kín.
 
@@ -64,7 +76,9 @@ Nếu tiếp tục nghiên cứu sau khi đã xem test, cần test mới độc 
 
 `Delta = mean_seed(MacroF1_TCN_ext - MacroF1_baseline_selected)`.
 
-Điều kiện đạt chính:
+**Yêu cầu trực tiếp của thầy:** TCN mở rộng có metrics cao hơn baseline trên cùng dataset. Thầy chưa quy định metric ưu tiên, biên tăng, số seed hoặc mức ý nghĩa thống kê. Đề tài chọn trước Macro-F1 đa lớp làm metric ưu tiên để cụ thể hóa yêu cầu, đồng thời công bố đầy đủ các metric thầy yêu cầu và các đánh đổi. So sánh riêng cả hai dataset, không lấy trung bình che kết quả.
+
+**Khuyến nghị kiểm chứng mạnh hơn, không phải điều kiện thầy đã quy định:**
 
 1. Delta ≥ **0,005** so với baseline mạnh nhất chọn bằng validation; CI 95% của Delta có cận dưới > 0.
 2. So với baseline đó, FPR trung bình không tăng quá **0,001** (0,1 điểm phần trăm), Recall_ATTACK và Recall_BENIGN không giảm quá **0,005**. Đây là biên đề xuất phải khóa trước test; báo riêng độ bất định của các chênh lệch.
@@ -72,13 +86,15 @@ Nếu tiếp tục nghiên cứu sau khi đã xem test, cần test mới độc 
 
 Đây là yêu cầu cải thiện **metric chính kèm chỉ số bảo vệ**, không có nghĩa mọi metric đồng thời cao hơn: FPR/latency càng thấp càng tốt, các metric có thể đánh đổi nhau.
 
-Để tuyên bố **“vượt tất cả baseline”** theo yêu cầu của đề tài, ngoài điều kiện trên phải kiểm tra Macro-F1 trên test với **từng baseline và cả history track**, không chỉ đối thủ được chọn bằng validation. Nếu một baseline khác có test Macro-F1 cao hơn TCN, không tuyên bố vượt tất cả. Đề xuất yêu cầu biên 0,005 với từng đối thủ; nếu chỉ cao hơn về số học thì mô tả mức tăng thực tế và độ bất định, không gọi đạt biên đề xuất.
+Để tuyên bố **“vượt tất cả baseline”**, kiểm tra Macro-F1 test với từng baseline và history track, không chỉ đối thủ chọn bằng validation. Nếu đối thủ khác có test Macro-F1 cao hơn TCN, không tuyên bố vượt tất cả. Biên 0,005 là mục tiêu nghiên cứu bổ sung; nếu chỉ tăng nhỏ hơn, báo “cao hơn về số học, chưa đạt biên khuyến nghị”, không đánh đồng với chưa đáp ứng một ngưỡng thầy đã giao.
 
-Kết luận tổng thể yêu cầu các điều kiện được đáp ứng **riêng trên cả hai dataset**. Đạt một bộ, chưa đạt bộ kia phải ghi đúng như vậy, không lấy trung bình hai bộ để che kết quả.
+Kết luận riêng cho từng dataset: mức cải thiện quan sát được, so với những model nào, metric nào giảm và có đủ bằng chứng thống kê hay chưa. Muốn tuyên bố vượt baseline trên cả hai dataset phải có kết quả tương ứng ở cả hai. Không diễn giải “trên cùng 1 bộ dữ liệu” thành được so model ở hai dataset khác nhau.
 
 ## 6. Độ ổn định và kiểm định chênh lệch
 
 ### 6.1. Biến thiên do huấn luyện
+
+Năm seed, 2.000 bootstrap replicate và CI 95% là khuyến nghị tăng độ tin cậy. Có thể điều chỉnh theo tài nguyên trước test và công bố lý do; không coi đây là yêu cầu nguyên văn của thầy.
 
 Báo mean ± sample standard deviation theo 5 seed cho mỗi metric. Đây là biến thiên do huấn luyện trên cùng dữ liệu, không đại diện đầy đủ cho bất định lấy mẫu của test. Không chọn seed tốt nhất và không gộp 5 bản sao cùng test thành số mẫu gấp 5 lần.
 
@@ -98,6 +114,8 @@ Nếu chỉ có một đợt attack và một đợt benign, hàng triệu flow 
 Với tuyên bố thắng nhiều baseline, cần xử lý multiple comparisons: có thể báo simultaneous bootstrap intervals hoặc dùng Bonferroni với M phép so sánh đã đăng ký (mức mỗi CI là `1 - 0,05/M`). M bao gồm cả hai dataset nếu tuyên bố đồng thời trên cả hai; không chỉ chọn các đối thủ thuận lợi sau test. Giữ CI 95% của đối thủ validation-selected làm kiểm chứng chính và ghi các phép so sánh khác đúng vai trò.
 
 ## 7. Mẫu bảng kết quả
+
+Bảng binary bên dưới là bảng phụ. Bảng chính đa lớp phải có một dòng/model/track với Accuracy, Macro-Precision, Macro-Recall, Macro-F1, weighted-F1, FPR_BENIGN và thời gian suy luận; đính kèm bảng từng lớp và confusion matrix K×K. Với báo cáo đa seed, ghi mean/std cùng số seed thực tế.
 
 Mỗi dataset/protocol có bảng riêng, cùng định nghĩa target flow và cùng train budget. Mọi ô dưới đây là placeholder.
 
@@ -153,3 +171,11 @@ Nếu TCN chưa vượt baseline:
 7. Kết luận đạt/chưa đạt từng dataset và từng điều kiện; đường dẫn artifacts để tái lập.
 
 Chỉ kết luận sau khi có bằng chứng thực nghiệm. Bộ tài liệu hiện tại hoàn thiện quy trình và tiêu chí, chưa chứng minh TCN đạt metrics cao hơn baseline.
+
+## 11. So sánh các module và toàn pipeline
+
+Gaussian cho nhãn bất thường, classifier cho loại tấn công, graph/beaconing cho host/window botnet: không xếp điểm của các đơn vị khác nhau chung một bảng rồi kết luận model tốt nhất. Báo bảng riêng mỗi nhiệm vụ. Khi so cùng nhiệm vụ binary, phải quy đổi về cùng target IDs/window, ground truth và phạm vi coverage.
+
+Nếu Gaussian làm tầng lọc, đánh giá classifier độc lập trên toàn test và cả cascade end-to-end. Mẫu attack bị Gaussian bỏ qua vẫn là FN của pipeline, không loại khỏi mẫu số. Log tỷ lệ chuyển tầng, recall qua mỗi tầng, latency toàn pipeline và số cảnh báo sau gộp. Module graph chạy song song nếu cần đánh giá botnet không phụ thuộc gate.
+
+Realtime báo riêng detection rate theo sự kiện, FP trên benign windows, false alerts/giờ benign, time-to-first-alert và packet drop. So offline với replay/live chỉ khi cùng extractor, schema, timing policy và đơn vị nhãn; xem tài liệu 11.

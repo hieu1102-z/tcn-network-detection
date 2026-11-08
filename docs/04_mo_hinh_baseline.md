@@ -23,6 +23,8 @@ Triển khai cả flow-only và history track cho năm model để so với TCN.
 
 ## 3. Không gian tuning khởi đầu
 
+Phạm vi huấn luyện chính là đa lớp gồm BENIGN và các loại tấn công; chạy binary như đối chứng khởi đầu. DT/RF/KNN dùng trực tiếp y đa lớp; SVM ghi rõ one-vs-rest/one-vs-one và API score; XGBoost dùng objective đa lớp như `multi:softprob`, `num_class=K`, sample weight theo lớp train. `scale_pos_weight` ở phần dưới chỉ dành cho binary, không thay class weighting đa lớp. Nếu thử LightGBM/CNN 1D/MLP, ghi là baseline bổ sung, không thay năm mô hình trong mục 2.9.
+
 | Model | Các tham số đề xuất |
 | --- | --- |
 | DT | max_depth ∈ {5, 10, 20, None}; min_samples_leaf ∈ {1, 5, 20, 100}; criterion ∈ {gini, entropy} |
@@ -31,7 +33,7 @@ Triển khai cả flow-only và history track cho năm model để so với TCN.
 | SVM-RBF | C ∈ {0.1, 1, 10, 100}; gamma ∈ {scale, 0.001, 0.01, 0.1}; class_weight ∈ {None, balanced} |
 | KNN | n_neighbors ∈ {3, 5, 11, 21, 51}; weights ∈ {uniform, distance}; p ∈ {1, 2} |
 
-Đây là miền khảo sát, không phải yêu cầu chạy toàn bộ tích Descartes. Random search tối đa **30 cấu hình/model/track/dataset**, giới hạn thời gian đề xuất **4 giờ** trên phần cứng được ghi rõ; dừng theo giới hạn nào đến trước. Có thể điều chỉnh sau smoke run nhưng phải khóa lại trước thực nghiệm chính và áp dụng nhất quán.
+Đây là miền khảo sát, không phải yêu cầu chạy toàn bộ tích Descartes. Mốc **30 cấu hình/model/track/dataset**, **4 giờ** và **5 seed** là khuyến nghị nghiên cứu, không phải yêu cầu thầy quy định. Chốt ngân sách thực tế sau smoke run, trước thực nghiệm chính; ghi trials hoàn thành, thời gian và phần cứng. Áp dụng nhất quán giữa các đối thủ.
 
 Với binary XGBoost, thử `scale_pos_weight` quanh 1 và `n_negative/n_positive` trên train. ATTACK có thể là lớp đa số nên tỷ lệ này nhỏ hơn 1 là hợp lệ. Không mặc nhiên giả định positive luôn là lớp thiểu số, không nhân thêm sample weight cùng ý nghĩa mà không kiểm tra.
 
@@ -42,7 +44,7 @@ Với binary XGBoost, thử `scale_pos_weight` quanh 1 và `n_negative/n_positiv
 3. Tuning trên train/validation. Khi cần CV, dùng các fold temporal/group bên trong train, không StratifiedKFold theo row cho chuỗi tương quan. Fit imputer/scaler lại trong từng fold bằng Pipeline.
 4. Early stopping XGBoost dùng validation; ghi `best_iteration` và API/version thực tế. Không early stopping bằng test.
 5. SVM có thể xuất `decision_function` để tính AP/ROC-AUC; không bắt buộc probability calibration. Nếu cần xác suất chuẩn, calibration chỉ dùng fold train, giữ validation cho chọn ngưỡng/mô hình.
-6. Chọn threshold theo Macro-F1 trên validation theo quy tắc ở tài liệu 06. Ghi rõ score type và threshold; SVM score không mặc định ngưỡng 0,5.
+6. Đa lớp dự đoán bằng argmax theo mapping score columns; không tuning một binary threshold thay cho phân loại đa lớp. Binary chọn threshold bằng validation theo tài liệu 06; ghi score type, SVM score không mặc định ngưỡng 0,5.
 7. Chọn cấu hình mỗi model/track bằng validation Macro-F1. Khi điểm hòa trong 0,001, ưu tiên FPR thấp hơn, sau đó thời gian suy luận thấp hơn; quy tắc khóa trước.
 8. Chọn baseline mạnh nhất **bằng validation** trong tất cả model/track. Đồng thời vẫn công bố kết quả từng baseline để người đọc kiểm tra.
 9. Huấn luyện lại với 5 seed cố định `{13, 42, 2026, 3407, 9999}` trên cùng split; không chọn seed có test tốt nhất. KNN/SVM có thể không thay đổi theo seed; ghi đúng tính xác định thay vì tạo biến thiên giả.
@@ -71,6 +73,8 @@ resource_usage.json        # fit time, inference time, RAM/VRAM, model bytes
 ```
 
 Metadata nhóm/block phục vụ bootstrap có thể lưu trong manifest và join bằng target_row_id. Hash model/config phải gắn với dự đoán; không chỉ giữ ảnh confusion matrix.
+
+Với đa lớp, thay `score_attack` bằng K score columns có tên/thứ tự lớp rõ ràng, kèm `task=multiclass`, mapping hash. Lưu Precision/Recall/F1/support từng lớp và confusion matrix K×K. Có thể suy ra attack-vs-benign từ đa lớp để đo FPR vận hành, nhưng không dùng bảng nhị phân đó thay bảng đa lớp.
 
 ## 7. Thang đo và nghiệm thu
 

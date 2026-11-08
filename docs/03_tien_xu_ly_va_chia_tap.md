@@ -30,7 +30,7 @@ Tách dữ liệu thành hai phần:
 3. Các block là đơn vị chia; không chia ngẫu nhiên flow trong cùng sự kiện ngắn. Một host có thể xuất hiện ở nhiều thời điểm: protocol này đo tổng quát hóa theo thời gian, không mặc nhiên đo tới host mới.
 4. Có thể tách một chuỗi host tại biên split để tạo các `segment_id` riêng; không cửa sổ nào dùng flow ngoài segment của nó. Nếu tuyên bố session/group holdout, toàn session/group phải nằm trong đúng một split.
 5. Purge các flow có khoảng tồn tại cắt qua mốc chia; thêm khoảng cách thời gian (embargo) tối thiểu bằng horizon lịch sử tối đa H giữa hai tập. Mọi cửa sổ phải có độ dài thời gian không quá H. Chọn và lưu H, G cùng đơn vị từ train trước tuning.
-6. Kiểm tra support hai lớp trong mỗi split và khả năng tạo cửa sổ. Nếu một ngày chỉ có benign hoặc tấn công chỉ xuất hiện trong một block, không mặc nhiên dùng ngày đó làm test nhị phân đầy đủ.
+6. Kiểm tra support của từng lớp trong mỗi split và khả năng tạo cửa sổ. Nếu một lớp chỉ nằm ở một block, chưa đủ điều kiện closed-set đa lớp; sửa protocol trước huấn luyện hoặc báo riêng open-set. Không chuyển sang binary để thay thế kết quả đa lớp còn thiếu.
 7. Nếu temporal split không đủ support, thiết kế **group holdout theo các phiên độc lập** có hỗ trợ lớp, công bố đó là protocol khác và giới hạn suy luận. Không chuyển sang random row split rồi giữ tên temporal.
 
 Mọi mốc chia và file inclusion được khóa trước huấn luyện. Chỉ dùng thông tin nhãn tổng quan để xác minh protocol có thể đánh giá; không thử nhiều split rồi chọn split có TCN tốt nhất.
@@ -71,6 +71,10 @@ Nguồn nguyên tắc tránh leakage: [scikit-learn — Common pitfalls](https:/
 
 Tensor NumPy thường ở dạng `[N, L, F]`; với `Conv1d` PyTorch chuyển thành `[N, F, L]`. `y` dạng `[N]`; logits nhị phân `[N]` hoặc `[N, 1]` phải thống nhất trong loss.
 
+Với bài toán chính đa lớp, `y` là integer ID trong `[0,K-1]`, logits `[N,K]`, không one-hot y khi dùng cross-entropy chuẩn. Cố định mapping gồm BENIGN và các loại tấn công, thứ tự score columns, K và hash mapping trong mọi model bundle. Không dùng quy tắc tên file thay nhãn gốc.
+
+Với realtime, lưu thêm `feature_mode=completed_flow|timeout_flow|snapshot`, timeout, window duration, stride, hướng flow và extractor version. Track snapshot phải trích feature tại từng thời điểm có sẵn và có nhãn tương ứng; không tái sử dụng full-flow features làm dữ liệu phát hiện sớm. Chi tiết tại [tài liệu PCAP](07_pcap_va_trich_xuat_dac_trung.md).
+
 ### 5.2. Đối chứng công bằng
 
 | Track | Input mô hình | y và test IDs |
@@ -106,7 +110,7 @@ Cần bổ sung mapping có kiểm tra nhãn, giữ metadata, split block/group,
 Lệnh sau chỉ dùng tái hiện pipeline khảo sát cũ, không đáp ứng protocol TCN chính thức và ghi vào output riêng:
 
 ```powershell
-python src/stage2_preprocess.py --input data/raw/DrDoS_DNS.csv --nrows 100000 --output data/processed/exploratory_row_split_dns
+python src/preprocess.py --input data/raw/cicddos2019/DrDoS_DNS.csv --nrows 100000 --output data/processed/exploratory_row_split_dns
 ```
 
 Script có thể ghi đè các split trong output được chỉ định; dùng thư mục mới cho mỗi cấu hình.
