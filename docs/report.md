@@ -1,14 +1,14 @@
 # Báo cáo đề tài: Phát hiện tấn công mạng bằng TCN mở rộng
 
-**Phiên bản:** tổng hợp kết quả EDA, ngày 08/11/2026.  
+**Phiên bản:** tổng hợp kết quả EDA và preprocess, cập nhật ngày 10/11/2026.
 **Dữ liệu thực nghiệm:** CICDDoS2019 và CICIDS2017, theo các CSV hiện có của dự án.  
-**Trạng thái:** đã hoàn thành quét EDA mô tả toàn bộ dữ liệu trong phạm vi tải; chưa hoàn thành kiểm toán thời gian, tiền xử lý chính thức, huấn luyện và đánh giá mô hình.
+**Trạng thái:** đã hoàn thành EDA và preprocess benchmark dạng bảng cho cả hai dataset, xuất train/validation/test và kiểm tra tính nhất quán; chưa hoàn thành xác minh temporal, huấn luyện và đánh giá mô hình.
 
 ## Tóm tắt
 
 Đề tài hướng tới phân loại lưu lượng bình thường và các loại tấn công, đồng thời nghiên cứu khả năng khai thác lịch sử luồng bằng TCN mở rộng. Giai đoạn hiện tại đã khảo sát 50.063.112 bản ghi CICDDoS2019 và 2.830.743 bản ghi CICIDS2017 bằng phương pháp đọc theo chunk, kết hợp thống kê toàn tập và lấy mẫu ngẫu nhiên cho các phép phân tích tốn bộ nhớ.
 
-EDA phát hiện mất cân bằng mạnh, giá trị thiếu/vô cực, giá trị âm cần xác minh, cột hằng và các lớp rất hiếm. CICDDoS2019 có BENIGN chỉ chiếm 0,113583%; CICIDS2017 có 308.381 bản ghi lặp theo phép so sánh hiện tại. Những phát hiện này là cơ sở thiết kế quy trình tiền xử lý và đánh giá. Chưa có kết quả Accuracy, F1 hay bằng chứng TCN vượt baseline; các phần sau EDA dưới đây là đề cương thực hiện, không phải kết quả thực nghiệm.
+EDA phát hiện mất cân bằng mạnh, giá trị thiếu/vô cực, giá trị âm cần xác minh, cột hằng và các lớp rất hiếm. CICDDoS2019 có BENIGN chỉ chiếm 0,113583%; CICIDS2017 có 308.381 bản ghi lặp theo phép so sánh EDA. Những phát hiện này là cơ sở thiết kế preprocess. Quy trình đã tạo benchmark 199.616 dòng CICIDS2017 và 199.999 dòng CICDDoS2019, chia nguyên nhóm predictor để hạn chế rò rỉ do dòng trùng, fit transformer chỉ trên train và xuất CSV cho thực nghiệm bảng. Chưa có kết quả Accuracy, F1 hay bằng chứng TCN vượt baseline; các phần mô hình và đánh giá vẫn là kế hoạch.
 
 ## 1. Bài toán và mục tiêu nghiên cứu
 
@@ -26,7 +26,7 @@ EDA phát hiện mất cân bằng mạnh, giá trị thiếu/vô cực, giá tr
 4. Kiểm chứng đóng góp của mô hình mở rộng bằng thực nghiệm đối chứng.
 5. Chuẩn bị hướng triển khai offline/realtime và kiểm thử lab theo phạm vi đề tài.
 
-Hiện mục tiêu 1 đã có kết quả EDA mô tả; phần kiểm toán thời gian/nhóm và các mục tiêu sau chưa hoàn thành. Tính phù hợp của TCN phụ thuộc khả năng dựng chuỗi có ý nghĩa; không mặc định thứ tự dòng CSV là thứ tự hành vi.
+Hiện đã có EDA mô tả, benchmark và phép chia theo nhóm predictor cho track bảng. Xác minh thời gian/host/session và các mục tiêu mô hình chưa hoàn thành. Tính phù hợp của TCN phụ thuộc khả năng dựng chuỗi có ý nghĩa; không mặc định thứ tự dòng CSV là thứ tự hành vi.
 
 ## 2. Dữ liệu và phương pháp EDA đã thực hiện
 
@@ -144,7 +144,7 @@ Mẫu tổng quan có 204 BENIGN và chỉ 3 WebDDoS. Mẫu phân tầng tăng l
 | Web Attack — Sql Injection | 21 | 0,000742 |
 | Heartbleed | 11 | 0,000389 |
 
-Nguồn: [labels.csv](../reports/cicids2017/eda/all/tables/labels.csv). Ba nhãn Web Attack trong dữ liệu hiện chứa ký tự thay thế `�`; dấu gạch trong bảng là cách trình bày dễ đọc, chưa phải mapping đã áp dụng. Phải giữ `label_raw` và khai báo mapping tường minh khi tiền xử lý.
+Nguồn: [labels.csv](../reports/cicids2017/eda/all/tables/labels.csv). Ba nhãn Web Attack trong raw chứa ký tự thay thế `�`; dấu gạch trong bảng EDA là cách trình bày dễ đọc. Bước preprocess tại mục 6 đã áp dụng mapping tường minh sang nhãn canonical và giữ `label_raw` trong metadata.
 
 Tổng tấn công là 557.646 dòng (19,699634%). Dự đoán toàn BENIGN đạt Accuracy 80,3004% nhưng bỏ sót mọi tấn công. Khác CICDDoS2019, BENIGN là lớp đa số; không thể dùng chung giả định lớp thiểu số cho hai dataset.
 
@@ -199,13 +199,134 @@ Các hạn chế còn lại:
 - Tính hằng được xét trên giá trị hữu hạn; cần kiểm tra missing/inf và xác nhận lại trên train.
 - Báo cáo EDA toàn tập chỉ phục vụ kiểm kê và thiết kế protocol; mọi lựa chọn học được từ dữ liệu phải fit/tuning trên train/validation.
 
-## 6. Tiền xử lý và chia tập — CHƯA THỰC HIỆN CHÍNH THỨC
+## 6. Quy trình preprocess và kết quả đã thực hiện
 
-Đã có mã `preprocess.py` phiên bản khảo sát, nhưng chưa được xem là pipeline đáp ứng protocol đề tài. Cần sửa bảo toàn nhãn, ID ổn định, metadata, nhóm duplicate và cách chia tập trước khi sử dụng đầu ra làm kết quả chính thức.
+### 6.1. Phạm vi và căn cứ thiết kế
 
-Hướng triển khai: khóa manifest → chuẩn hóa schema/nhãn có log → kiểm toán miền/duplicate/thời gian → khóa split → fit imputer/scaler và feature selection trên train → transform từng split → tạo cửa sổ nếu đủ metadata. Class weighting là hướng thử đầu tiên; không cân bằng validation/test. Quyết định cụ thể và tiêu chí nghiệm thu nằm trong [kế hoạch tiền xử lý và chia tập](03_tien_xu_ly_va_chia_tap.md).
+Preprocess phục vụ track phân loại đa lớp dạng bảng, xử lý độc lập hai dataset. Do dung lượng và thời gian môn học, nhóm chọn benchmark khoảng 200.000 dòng mỗi dataset thay vì materialize toàn bộ CICDDoS2019. Ngưỡng được chọn từ counts EDA và giới hạn tài nguyên, chưa phải cỡ mẫu tối ưu được chứng minh qua đường học. EDA được dùng để thiết kế policy; pipeline không đọc kết quả hoặc SQLite của audit độc lập cũ.
 
-Với CICDDoS2019, temporal/group split chỉ được chọn sau kiểm toán. Với CICIDS2017 hiện có, track dạng bảng có thể thiết kế phép chia theo nhóm feature trùng và hỗ trợ lớp, công bố giới hạn thiếu metadata; track temporal cần bản dữ liệu có metadata hoặc trích lại từ nguồn phù hợp. Không tạo chuỗi giả từ vị trí dòng.
+```text
+CSV raw bất biến → kiểm kê nguồn/hash/schema/nhãn
+ → cleaning và kiểm tra miền theo chunk
+ → chọn benchmark tối đa K dòng hợp lệ mỗi lớp, seed 42
+ → nhóm predictor float32 trong benchmark
+ → chia nguyên nhóm train/validation/test, mục tiêu 70/15/15
+ → fit imputer/encoder/constant filter/scaler chỉ trên toàn bộ train
+ → transform và xuất shard + metadata + manifest
+ → kiểm tra, export train.csv / validate.csv / tests.csv
+```
+
+Mã thực thi gồm [CLI preprocess](../src/preprocess.py), [pipeline](../src/preprocessing/pipeline.py), [bộ chọn benchmark](../src/preprocessing/benchmark.py), [chia nhóm](../src/preprocessing/splitting.py) và [export CSV](../src/export_processed_csv.py). Lệnh tái lập ở [notes/run.md](../notes/run.md).
+
+### 6.2. Kiểm kê nguồn và cleaning
+
+Raw không bị ghi đè. Pipeline lưu tên nguồn, SHA-256, header và schema; mỗi dòng có định danh `source_sha256:record_index`, trong đó chỉ số bản ghi tính trước lọc. Nhãn được ánh xạ tường minh theo adapter dataset, gồm các alias Web Attack chứa ký tự thay thế của CICIDS2017; giữ nhãn gốc trong metadata. Nhãn thiếu hoặc lạ làm dừng để sửa mapping, không tự đoán hoặc gộp thành ATTACK.
+
+Các quy tắc được khóa trước huấn luyện:
+
+| Thành phần | Cách xử lý |
+|---|---|
+| IP, Flow ID, Timestamp, index nguồn | Không đưa vào X; giữ metadata nguồn khi hiện diện |
+| Source Port, Destination Port | Giữ trong X nếu có; quan sát không missing phải hữu hạn, nguyên và thuộc 0–65535; sai miền cách ly |
+| Inbound, SimillarHTTP | Loại khỏi X theo policy cố định |
+| Các trường có sentinel/âm khó diễn giải | Loại `Init_Win_bytes_forward`, `Init_Win_bytes_backward`, `min_seg_size_forward`, `Fwd Header Length`, `Fwd Header Length.1`, `Bwd Header Length` nếu hiện diện |
+| Missing và ±inf ở feature số thông thường | Chuẩn hóa thành NaN; impute median học từ train |
+| Parse số thất bại | Cách ly với lý do `numeric_parse_failure` |
+| Flow Duration âm | Cách ly `negative_duration` |
+| Âm hữu hạn ở các cột còn giữ khác | Giữ và đếm; không abs/clip, chưa chứng nhận hợp lệ về miền |
+| Độ chính xác số | Kiểm tra miền rồi chuyển float32 trước grouping; overflow hữu hạn cách ly `float32_overflow`; thống nhất NaN và signed zero |
+
+Không áp dụng SMOTE/ADASYN, clipping phân vị, log transform hoặc chọn feature theo điểm test. Missing/inf không đồng nghĩa phải bỏ toàn dòng: đây là khác biệt giữa policy hiện tại và cách drop mọi dòng không đầy đủ. Quy tắc giữ port có nguy cơ mô hình học dấu vết testbed; kết quả offline không tự chứng minh tổng quát hóa sang mọi mạng.
+
+### 6.3. Chọn benchmark trước grouping
+
+Pipeline quét toàn bộ CSV bằng chunk 10.000 dòng. Sau cleaning, mỗi dòng hợp lệ có priority SHA-256 từ seed 42 và row ID; mỗi lớp giữ tối đa K dòng có priority nhỏ nhất trên toàn bộ nguồn. Đây là lấy mẫu theo dòng, giới hạn theo lớp, không phải lấy đầu file. Lớp dưới K giữ toàn bộ dòng hợp lệ. Với cùng nguồn và seed, phép chọn ổn định; chỉ ứng viên được giữ trong SQLite, không tạo kho nhóm cho toàn bộ raw.
+
+| Nội dung | CICIDS2017 | CICDDoS2019 |
+|---|---:|---:|
+| CSV đã quét | 8 | 11 |
+| Dòng raw đã quét | 2.830.743 | 50.063.112 |
+| Dòng qua cleaning theo policy | 2.830.628 | 50.063.112 |
+| Dòng bị loại trước sampling | 115 | 0 |
+| Cap mỗi lớp | 40.000 | 16.630 |
+| Số lớp | 15 | 13 |
+| Benchmark thực chọn | **199.616** | **199.999** |
+
+115 dòng CICIDS2017 bị loại là BENIGN có duration âm. Không có dòng bị loại trong CICDDoS2019 theo policy hiện tại không có nghĩa raw không còn missing/inf hoặc mọi giá trị đều đã xác minh đúng miền: nhiều ô được giữ để impute và một số cột đã loại khỏi X. Trong benchmark sau sampling, cả hai run có `quarantine_rows=0`; cần phân biệt con số này với 115 dòng loại ở population trước chọn mẫu.
+
+Nguồn số liệu: [sampling CICIDS2017](../data/processed/cicids2017/benchmark-20261109T052239Z-7fbf6e21/sampling_report.json), [lý do loại CICIDS2017](../data/processed/cicids2017/benchmark-20261109T052239Z-7fbf6e21/population_exclusions.csv), [sampling CICDDoS2019](../data/processed/cicddos2019/benchmark-20261109T161336Z-871e8e08/sampling_report.json).
+
+Cache `benchmark-*` lưu dòng raw đã chọn, row ID, metadata nguồn, cấu hình, schema và artifact hashes; có thể tái sử dụng mà không quét raw lại. Báo cáo population lưu counts chất lượng/lý do loại, không phải full manifest ID của mọi dòng bị loại. Phân bố benchmark khác raw; các metric sau này phải diễn giải trên benchmark này.
+
+### 6.4. Duplicate, nhóm nhiều nhãn và chia tập
+
+Nhóm được định nghĩa bằng predictor sau cleaning float32, trước imputation/scaling, không gồm nhãn và metadata; Protocol dùng token categorical riêng. Hash được kiểm tra bằng equality. Kiểm tra diễn ra trong và giữa các CSV của benchmark.
+
+Không xóa duplicate: cùng predictor/cùng nhãn vẫn giữ các dòng nhưng khóa nguyên nhóm trong một split. Cùng predictor/khác nhãn được đánh dấu `ambiguous_group`, giữ nguyên nhãn gốc, không majority-vote hoặc tự cách ly. Split dùng histogram nhãn thực của mỗi nhóm, ưu tiên lớp ít nhóm rồi nhóm lớn và giảm sai lệch so với mục tiêu 70/15/15. Đây là heuristic, không bảo đảm tỷ lệ chính xác. Cấu hình `rare-class-policy=error` không cho âm thầm bỏ coverage khi không đủ nhóm.
+
+| Nội dung | CICIDS2017 | CICDDoS2019 |
+|---|---:|---:|
+| Nhóm predictor | 175.910 | 199.714 |
+| Nhóm nhiều nhãn | 106 | 6 |
+| Dòng thuộc nhóm nhiều nhãn | 6.881 | 12 |
+| Train thực dùng | **144.205** | **140.040** |
+| Validation | **27.709** | **29.984** |
+| Test | **27.702** | **29.975** |
+| Tỷ lệ thực tế, xấp xỉ (%) | 72,24 / 13,88 / 13,88 | 70,02 / 14,99 / 14,99 |
+
+Sai lệch CICIDS2017 được chấp nhận để giữ nguyên nhóm. Counts duplicate ở EDA dùng phạm vi/schema khác nên không so sánh trực tiếp với số nhóm benchmark. Group isolation chỉ chứng minh cô lập theo predictor đã định nghĩa, không chứng minh host/session độc lập. Dòng ngoài benchmark không được grouping toàn diện.
+
+Hai run dùng `--train-budget all`: toàn bộ train sau split được fit và xuất, không cắt thêm về 50.000 dòng. Việc chọn benchmark dùng nhãn để phân tầng và kiểm tra miền cố định trên phạm vi quét; mọi thống kê biến đổi học được ở bước sau chỉ lấy từ train.
+
+### 6.5. Fit transformer và xuất dữ liệu
+
+Trên toàn bộ train của mỗi dataset, pipeline bỏ cột numeric all-missing, fit median imputer, fit one-hot Protocol nếu có, bỏ cột hằng sau impute/encode và fit StandardScaler. Cả hai run còn **64 feature**, nhưng danh sách feature/transformer là riêng cho từng dataset. Category chưa thấy ở train được encode all-zero. Class weights tính từ nhãn train thực dùng, chưa đồng nghĩa mọi model sẽ sử dụng weighting.
+
+Feature shard `.npy` lưu float32 đã impute/encode nhưng **chưa scale**; scaler lưu trong `preprocessing_artifacts.pkl` để áp dụng theo model. Validation/test chỉ transform, không fit lại. Các kiểm tra xác nhận fit lần lượt dùng đúng 144.205 và 140.040 dòng, counts xuất bằng counts split và feature hữu hạn. Kiểm tra sau learned transform không ghi nhận vector khớp giữa các split trong cả hai run; đây là diagnostic riêng, không phải bảo đảm loại mọi hình thức rò rỉ.
+
+Script export đọc shard theo batch, tạo `train.csv`, `validate.csv`, `tests.csv` trong `data/processed/<dataset>/`, chứa feature và cột canonical `label`; không đưa row ID/metadata vào feature CSV. Chín chữ số có nghĩa được dùng để bảo toàn khả năng round-trip float32. CSV được đọc lại kiểm tra schema, hữu hạn, counts và nhãn trước khi thay file cũ; `export_manifest.json` ghi nguồn run, feature, counts và SHA-256. Manifest được ghi cuối; thay toàn bộ bộ file không phải một transaction nên nhóm không export trong lúc thành viên khác đang train.
+
+| Artifact | Vai trò |
+|---|---|
+| `benchmark-*/` | Cache dòng gốc đã chọn, config, population/sampling support, hashes |
+| `preprocess-*/split_manifest.sqlite` | Tham chiếu dòng, nhóm, split và trạng thái chọn train |
+| `features/`, `labels_metadata/`, `shards.csv` | Feature shard, nhãn/metadata và thứ tự ghép |
+| `preprocessing_artifacts.pkl`, `feature_schema.json` | Transformer train-only và schema |
+| `preprocessing_report.json`, `split_support.csv` | Kết quả kiểm tra và support thực tế |
+| Ba CSV và `export_manifest.json` | Bản cố định dùng chung cho baseline/nộp bài |
+
+Kho vector tạm `preprocess_work.sqlite` đã được đóng/xóa sau thành công; manifest cuối và cache được giữ. Dữ liệu dưới `data/` được Git ignore, cần chia sẻ riêng cùng manifest cho các thành viên.
+
+### 6.6. Run đã chốt và khả năng tái lập
+
+Hai cấu hình thực thi:
+
+```powershell
+.\.venv\Scripts\python.exe src/preprocess.py --dataset cicids2017 --all-rows --max-rows-per-class 40000 --train-budget all --chunk 10000 --seed 42
+.\.venv\Scripts\python.exe src/preprocess.py --dataset cicddos2019 --all-rows --max-rows-per-class 16630 --train-budget all --chunk 10000 --seed 42
+```
+
+| Dataset | Run nguồn đã chốt | Thời gian pipeline báo cáo |
+|---|---|---:|
+| CICIDS2017 | `preprocess-20261109T052239Z-9b59e86b` | 592,85 giây |
+| CICDDoS2019 | `preprocess-20261109T161314Z-263346fa` | 3.851,90 giây |
+
+Thời gian trên gồm pipeline preprocess/sampling, không gồm lần export CSV riêng và không phải cam kết cho máy khác. Các ID chứa thời gian UTC. Nguồn kết quả: [report CICIDS2017](../data/processed/cicids2017/preprocess-20261109T052239Z-9b59e86b/preprocessing_report.json), [report CICDDoS2019](../data/processed/cicddos2019/preprocess-20261109T161314Z-263346fa/preprocessing_report.json). Support đầy đủ và hash CSV ở [manifest CICIDS2017](../data/processed/cicids2017/export_manifest.json), [manifest CICDDoS2019](../data/processed/cicddos2019/export_manifest.json); các liên kết dữ liệu chỉ hoạt động khi có artifact cục bộ tương ứng.
+
+Ngày 10/11/2026, kiểm tra chỉ đọc xác nhận hai run có `COMPLETED`/`passed=true`, hash CSV và source artifacts khớp export manifest, cache khớp artifact hashes, counts/nhãn/header hợp lệ, feature CSV không có NaN/inf và các shard được tham chiếu tồn tại. Không chạy lại preprocess hoặc thay CSV trong lần kiểm tra. Bộ kiểm thử tổng hợp gần nhất có 26 test đạt, gồm pipeline, sampling, chế độ toàn train và export.
+
+### 6.7. Support lớp hiếm và giới hạn
+
+| Dataset / lớp | Train | Validation | Test |
+|---|---:|---:|---:|
+| CICIDS2017 — Heartbleed | 8 | 2 | 1 |
+| CICIDS2017 — Sql Injection | 15 | 3 | 3 |
+| CICIDS2017 — Infiltration | 25 | 6 | 5 |
+| CICDDoS2019 — WebDDoS | 307 | 66 | 66 |
+
+Cả 15 lớp CICIDS2017 và 13 lớp CICDDoS2019 hiện diện ở ba tập. Tuy nhiên, một mẫu Heartbleed test không đủ cho kết luận recall ổn định; báo cáo model phải trình bày support và giới hạn thay vì chỉ nhìn Macro-F1 tổng. Nhiều dòng duplicate cũng không tương đương nhiều quan sát độc lập.
+
+Benchmark này thích hợp cho so sánh flow-only với cùng dữ liệu, không đại diện tự động cho tần suất lưu lượng thực tế, đợt capture mới hoặc host mới. Chưa xác minh đầy đủ trục thời gian/session và chưa tạo cửa sổ TCN. Không dùng thứ tự row sampling hoặc thứ tự CSV export để ghép chuỗi giả. Khi triển khai TCN cần protocol temporal và target IDs phù hợp, có thể phải chuẩn bị lại dữ liệu riêng.
 
 ## 7. Mô hình baseline — CHƯA THỰC HIỆN
 
@@ -241,4 +362,4 @@ Các mục này được phác thảo theo [ma trận phạm vi](00_doi_chieu_ye
 
 EDA đã cung cấp bằng chứng cụ thể về phân bố nhãn, chất lượng và khác biệt đặc trưng của hai dataset. Mẫu phân tầng cải thiện khả năng quan sát lớp hiếm, trong khi thống kê toàn tập giữ được tỷ lệ tự nhiên. Kết quả chưa đủ để kết luận hiệu quả mô hình hay tính phù hợp temporal của mọi CSV.
 
-Ưu tiên tiếp theo là sửa hợp đồng nhãn/ID, kiểm toán duplicate và thời gian, sau đó khóa phép chia tập và thực hiện tiền xử lý có log. Chỉ chuyển sang huấn luyện khi chứng minh transformer fit đúng train, các tập không rò rỉ theo protocol đã công bố và nhãn hiếm còn đủ support để đánh giá minh bạch.
+Preprocess track bảng đã hoàn tất và chốt hai benchmark cùng train/validation/test. Bước tiếp theo là triển khai loader/metrics và năm baseline trên toàn bộ train hiện có, chọn cấu hình bằng validation và giữ test cho đánh giá cuối. Các thành viên dùng cùng CSV/hash manifest, không chia lại dữ liệu theo model. Xác minh thời gian/session và dữ liệu chuỗi là công việc riêng trước TCN; chưa có kết quả model để kết luận hiệu quả phát hiện hoặc ưu thế kiến trúc.

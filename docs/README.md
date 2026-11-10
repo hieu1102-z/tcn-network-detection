@@ -44,11 +44,11 @@ Cập nhật ngày 08/11/2026 theo mục 2.9 và quy trình tham chiếu mục 2
 | --- | --- | --- |
 | `data/raw/cicddos2019/`, `data/raw/cicids2017/` | Hai thư mục dữ liệu đã tách riêng | Cần manifest xác nhận phạm vi và phiên bản |
 | `src/eda-cicddos2019.py`, `src/eda-cicids2017.py` | EDA theo dataset, có `--all`, `--file`, `--row 0`, `--chunk` | Báo cáo hiện có cần kiểm tra số dòng/cấu hình trước khi gọi là toàn bộ; chưa thay thế kiểm toán thời gian và nhãn |
-| `src/preprocess.py` | Chạy trực tiếp tiền xử lý CSV theo chunk, lưu artifacts | Chia deterministic theo row; bỏ timestamp/IP; không tạo chuỗi |
+| `src/preprocess.py`, `src/preprocessing/` | Pipeline đọc raw theo EDA, grouping/output float32, giữ port hợp lệ, chia nhóm bằng histogram và giữ nguyên nhãn; train budget và fit toàn subset | Track bảng group split; chưa chạy lại pilot sau sửa precision/port/mixed labels; chưa tạo chuỗi hoặc kiểm chứng full-run |
 | [Báo cáo EDA final](../reports/README.md) và [báo cáo tổng hợp](report.md) | Kết quả quét 50.063.112 dòng CICDDoS2019 và 2.830.743 dòng CICIDS2017; thống kê toàn tập kết hợp mẫu | Chưa hoàn thành kiểm toán thời gian, tiền xử lý chính thức hoặc huấn luyện |
 | `requirements.txt` | Thư viện EDA và scikit-learn | Chưa khai báo XGBoost và framework deep learning |
 
-**Giới hạn tiền xử lý hiện tại:** `src/preprocess.py` dùng `split_ids()` theo row, ghi CSV và không tạo NPZ. Mã còn đổi mọi nhãn không phải BENIGN thành tên file. Chưa có báo cáo tiền xử lý chính thức kèm trong bộ báo cáo final; cần kiểm toán và sửa pipeline trước khi sử dụng cho thực nghiệm.
+**Tiền xử lý hiện tại:** một pipeline duy nhất tại `src/preprocessing/pipeline.py`, đọc CSV raw và chia phân tầng theo nhóm predictor. Feature xuất shard NumPy đã impute/encode, chưa scale; metadata và transformer riêng. Đã kiểm thử fixture và CLI/loader, chưa xác nhận full-run hay temporal protocol. Xem [cấu trúc và cách chạy](../notes/preprocessing.md).
 
 Tài liệu này không sửa code và không chạy huấn luyện. Các đầu ra và script chưa tồn tại bên dưới là hợp đồng triển khai, không phải kết quả đã tạo.
 

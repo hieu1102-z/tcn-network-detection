@@ -45,7 +45,7 @@ Các protocol có bảng kết quả riêng. Không so baseline của protocol A
 
 ## 4. Làm sạch và biến đổi
 
-1. Chuẩn hóa schema, nhãn theo mapping tường minh; loại/quarantine nhãn trống, lạ hoặc mâu thuẫn. Giữ dấu vết nguồn.
+1. Chuẩn hóa schema, nhãn theo mapping tường minh; nhãn trống/lạ làm fail hoặc cách ly có lý do. Cùng predictor nhưng khác nhãn chưa chứng minh nhãn nguồn sai: giữ từng nhãn, đánh dấu nhóm nhiều nhãn và giữ nhóm cùng split. Chỉ sửa/cách ly mâu thuẫn nguồn khi có bằng chứng độc lập, không chọn majority label.
 2. Nhận diện duplicate thu thập bằng metadata và dấu vết nguồn trước split; cố định quy tắc giữ bản xuất hiện sớm nhất hoặc cô lập cả nhóm duplicate. Kiểm tra giao cắt split sau chia. Không xóa flow hợp lệ chỉ vì feature giống nhau.
 3. Loại label/ID khỏi X, inf → NaN; ép kiểu có log lỗi. Cột hằng, all-missing hoặc near-constant được quyết định trên train; giữ schema cố định ở validation/test.
 4. Fit median imputer trên train. Nếu lấy mẫu train để fit do dữ liệu lớn, dùng reservoir/mẫu có seed và ghi kích thước, phân bố; không dùng mặc định các dòng đầu như đại diện toàn train.
@@ -101,20 +101,24 @@ Các assertion cần triển khai trước train:
 - Mọi model có đúng cùng danh sách target_row_id cho bảng chính.
 - Đối soát số dòng trước/sau và coverage từng lớp sau windowing.
 
-## 7. Khoảng cách so với script hiện tại
+## 7. Pipeline hiện có và phần temporal cần bổ sung
 
-`src/preprocess.py` hiện có fit imputer/scaler trên mẫu train, nhưng `split_ids()` chia theo row, schema được dò từ mẫu các file và metadata bị bỏ khỏi output. `canonical_labels()` coi mọi giá trị không phải BENIGN là tên file, có thể biến cả nhãn thiếu thành attack và làm sai file đa nhãn.
+`src/preprocess.py` gọi pipeline chính trong `src/preprocessing/pipeline.py`: đọc CSV raw theo chunk, mapping nhãn có kiểm tra, cleaning theo EDA, chuẩn hóa float32 trước nhóm, giữ port có kiểm tra miền, chia nguyên nhóm theo histogram nhãn qua `splitting.py`, chọn training subset và fit transformer trên toàn subset. Metadata giữ riêng khỏi X. Nhóm nhiều nhãn được giữ nguyên và báo cáo; không quarantine mặc định. Trùng sau các phép chiếu train-only được ghi chẩn đoán riêng, không đồng nhất với raw duplicate.
 
-Cần bổ sung mapping có kiểm tra nhãn, giữ metadata, split block/group, kiểm tra duplicate liên file, window builder và aligned target IDs. Các hàm này **chưa được triển khai bằng tài liệu này**.
+Đầu ra là feature shard NumPy đã impute/encode chưa scale, metadata CSV, manifest SQLite và transformer dùng chung cho loader. Đây là track bảng theo nhóm predictor, chưa phải temporal/capture holdout. Các mục temporal/windowing phía trên là thiết kế cần bổ sung sau khi xác minh metadata, không phải tính năng đã triển khai.
 
-Lệnh sau chỉ dùng tái hiện pipeline khảo sát cũ, không đáp ứng protocol TCN chính thức và ghi vào output riêng:
+Pilot track bảng từ thư mục gốc dự án:
 
 ```powershell
-python src/preprocess.py --input data/raw/cicddos2019/DrDoS_DNS.csv --nrows 100000 --output data/processed/exploratory_row_split_dns
+python src/preprocess.py --dataset cicddos2019 --nrows 10000 --chunk 1000 --train-budget 5000 --rare-class-policy train-only
 ```
 
-Script có thể ghi đè các split trong output được chỉ định; dùng thư mục mới cho mỗi cấu hình.
+Mỗi lần chạy tạo thư mục run mới, không ghi đè run trước. Pilot head/file không đại diện toàn dataset; `train-only` cho lớp ít nhóm phải được báo là thiếu heldout support. Hướng dẫn chạy/loader và cấu trúc thực tế tại [notes/preprocessing.md](../notes/preprocessing.md); phạm vi môn học tại [private/plan](../private/plan/README.md).
 
 ## 8. Điều kiện nghiệm thu
 
 Có báo cáo tất cả assertion, hash split/windows/schema/transformers, counts mỗi lớp trước/sau tạo chuỗi và cấu hình H/G/L. Không dùng processed CSV cũ đã mất metadata để dựng lại trục thời gian bằng vị trí dòng.
+
+## 9. Cấu hình thực thi benchmark hiện tại
+
+Track bảng môn học dùng benchmark trước grouping: CICIDS2017 tối đa 10.000 dòng hợp lệ/lớp; CICDDoS2019 tối đa 8.000/lớp. Lớp dưới cap giữ toàn bộ dòng hợp lệ. Seed 42, split nguyên nhóm khoảng 70/15/15 và `--train-budget all` để fit/xuất toàn bộ train, không lấy train subset lần hai. Counts dự kiến tối đa theo EDA là 79.323 và 96.439; counts/split thực tế ghi trong report. Phân bố benchmark khác raw; không suy thành temporal holdout hoặc chuỗi TCN. Cấu hình mới chưa chạy dữ liệu thật. Lệnh thực thi tại [hướng dẫn](../notes/preprocessing.md), mục 8–9; các ngân sách khác trong tài liệu là tùy chọn.

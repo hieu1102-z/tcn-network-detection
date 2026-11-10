@@ -4,3 +4,18 @@ __pycache__/
 *.py[cod]
 /reports/**/eda-chunks-*/
 /reports/**/eda_labels_smoke/
+
+# Duplicate-audit runs and SQLite sidecars, including custom output directories.
+/data/audits/
+**/audit.sqlite
+**/audit.sqlite-*
+
+# Independent split/quarantine manifests, including custom output directories.
+**/split_manifest.sqlite
+**/split_manifest.sqlite-*
+
+# EDA-based preprocessing output, including custom output directories.
+**/preprocess-*/
+**/benchmark-*/
+**/preprocess_work.sqlite
+**/preprocess_work.sqlite-*
