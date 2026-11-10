@@ -2,6 +2,9 @@ data
 private
 __pycache__/
 *.py[cod]
+.venv/
+/artifacts/baseline/
+/reports/baseline/
 /reports/**/eda-chunks-*/
 /reports/**/eda_labels_smoke/
 
