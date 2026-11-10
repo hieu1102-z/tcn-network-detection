@@ -294,7 +294,7 @@ def report(frame: pd.DataFrame, inventory: pd.DataFrame, target: Path,
         path.write_text("\n".join(sections), encoding="utf-8")
         return path
 
-    # IDs/indexes stay in overview and duplicate audit, never in feature statistics.
+    # IDs/indexes stay in overview and duplicate checks, never in feature statistics.
     metadata = {"Flow ID", "Source IP", "Destination IP", "Timestamp", "Label"}
     numeric_columns = [c for c in frame.select_dtypes(include="number").columns
                        if c not in metadata and not c.lower().startswith("unnamed:")]
