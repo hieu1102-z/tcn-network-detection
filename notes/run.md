@@ -142,7 +142,23 @@ Các thư mục `preprocess-*` và `benchmark-*` vẫn được giữ để truy
 
 ## 7. Huấn luyện, đánh giá và báo cáo
 
-Hiện `src/` chưa có script train/evaluate baseline hoặc TCN, nên chưa có lệnh chạy cho các bước này. Sau khi triển khai, bổ sung lệnh thực tế vào mục này theo thứ tự:
+Đã chuẩn bị môi trường, helper baseline trong `src/baseline/` và notebook Decision Tree mẫu. Hướng dẫn kernel, phiên bản đã khóa và API helper: [baseline helpers](baseline-helpers.md). Cách chạy notebook và smoke test: [Decision Tree](decision-tree-notebook.md). Chưa chạy baseline trên dữ liệu thật.
+
+Mở notebook từ thư mục gốc repo:
+
+```powershell
+.\.venv\Scripts\python.exe -m jupyter notebook notebooks/baseline/01_decision_tree.ipynb
+```
+
+Chọn kernel **Python (TCN baseline)**, chỉnh `DATASET`, giữ `RUN_TEST=False` rồi **Restart Kernel → Run All** khi thực sự muốn huấn luyện dataset đó. CSV phải có sẵn ở `data/processed/<dataset>/`; notebook dùng toàn bộ train/validation và tạo run mới dưới `artifacts/baseline/<dataset>/decision_tree/`.
+
+Kiểm tra notebook bằng fixture tổng hợp trước khi train thật:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/smoke_decision_tree_notebook.py
+```
+
+Chưa có notebook RF/XGBoost/SVM/KNN/compare hoặc script train/evaluate TCN. Các bước còn lại:
 
 1. Train DT, RF, XGBoost, SVM và KNN trên cùng train IDs; chọn cấu hình bằng validation.
 2. Xác minh metadata và tạo chuỗi hợp lệ trước khi train TCN; không ghép flow từ thứ tự CSV benchmark ngẫu nhiên.
