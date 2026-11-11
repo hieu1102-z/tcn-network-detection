@@ -60,6 +60,21 @@ Kiểm tra thay đổi cấu trúc notebook dùng dữ liệu synthetic; kết q
 
 ## Artifact cũ và helper dữ liệu
 
+### Chia sẻ kết quả cuối với team
+
+Đặt `RUN_ID = "FINAL"` (chuỗi có dấu ngoặc kép) trước khi chạy. Artifact được lưu riêng tại `ARTIFACTS_DIR/<dataset>/decision_tree/FINAL/`, gồm model, metadata, metrics, predictions và hình như run thường. Với `ARTIFACTS_DIR` mặc định trong repo là `artifacts/baseline`, Git bỏ qua các run thử nghiệm nhưng cho phép commit toàn bộ thư mục `FINAL`. Nếu dùng đường dẫn ngoài repo, cần chép kết quả vào đường dẫn FINAL trong repo để chia sẻ bằng Git.
+
+`FINAL` là tên run đã chốt, không tự bật test và không tự commit/push. Nếu thư mục đã tồn tại, notebook dừng để tránh ghi đè; giữ hoặc chuyển bản cũ ra nơi lưu trữ trước khi tạo FINAL mới. Chỉ đưa kết quả của run hoàn tất vào commit; kiểm tra `run_status.json` và các metrics cần dùng. Khi đã chốt lựa chọn chung, có thể bật test và chạy riêng cell test với run FINAL hiện tại.
+
+Ví dụ sau khi chạy hoàn tất từ thư mục gốc repo:
+
+```powershell
+git add -- artifacts/baseline/cicddos2019/decision_tree/FINAL
+git diff --cached --stat
+git commit -m "results(baseline): add final CICDDoS2019 Decision Tree results"
+git push origin model
+```
+
 Không cần xóa artifact cũ để chạy notebook mới. Giữ `RUN_ID=None` hoặc đặt ID mới, rồi Restart Kernel → Run All. Có thể giữ run cũ để đối chiếu; notebook mới không dùng lại cache Dummy. Chỉ dọn các run không cần sau khi đã lưu kết quả muốn giữ. Không xóa thư mục dữ liệu processed để chạy lại model.
 
 Run mới dùng `single_model_v1`; metadata run cũ tham chiếu snapshot vẫn được nạp bằng helper `load_best_checkpoint` cũ. Không áp dụng `load_selected_model` của notebook mới cho run cũ. Các hàm checkpoint cũ trong helper được giữ để tương thích, nhưng notebook Decision Tree không gọi chúng nữa.
