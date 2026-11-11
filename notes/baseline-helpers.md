@@ -30,10 +30,10 @@ Kiểm tra lại bằng dữ liệu tổng hợp:
 
 Script smoke kiểm tra fit/predict/save/load cho DT, RF, LinearSVC, KNN và XGBoost. Đây chỉ là kiểm tra kỹ thuật, không phải kết quả baseline để nộp.
 
-## `src/baseline/data.py`
+## Đọc và kiểm tra dữ liệu trong notebook
 
-- `find_project_root(start=None)`: tìm thư mục cha có `src/` và `data/`.
-- `BaselineData(root, dataset)`: đọc manifest; yêu cầu đúng dataset, target `label`, export chưa scale và `training_scope=all_train`.
+- `src/baseline/data.py` đã được xóa. Phần đọc manifest và CSV nằm trực tiếp trong mục 2 của notebook Decision Tree, dùng `DATA_DIR` thay vì tự tìm thư mục dự án.
+- Manifest phải đúng dataset, target `label`, export chưa scale và `training_scope=all_train`.
 - `load_split("train" | "validation")`: đối chiếu kích thước/SHA-256, header gốc, tên/thứ tự feature, dtype số, NaN/inf, số dòng và support từng lớp. Có lỗi thì dừng, không tự sửa dữ liệu.
 - `load_split("test", run_test=True)`: chỉ dùng sau khi khóa lựa chọn bằng validation. Mặc định bị chặn trước khi mở file test.
 - `support_table(split_data)`: counts/tỷ lệ theo thứ tự mapping. Notebook vẫn cần `display(frame.head())`, thống kê và vẽ biểu đồ.
@@ -41,20 +41,17 @@ Script smoke kiểm tra fit/predict/save/load cho DT, RF, LinearSVC, KNN và XGB
 
 Mapping là tên nhãn canonical trong manifest train sắp xếp theo tên rồi gán ID từ 0. Train/validation/test dùng cùng mapping **trong mỗi dataset**; hai dataset có hệ lớp riêng. Không chuẩn hóa lại tên nhãn hoặc tự trộn mapping giữa hai bộ.
 
-Ví dụ sau khi thêm PROJECT_ROOT vào `sys.path` trong notebook:
+Sau khi chạy các cell định nghĩa loader trong mục 2:
 
 ```python
-from src.baseline.data import BaselineData
-
-data = BaselineData(PROJECT_ROOT, DATASET)
-train = data.load_split("train")
-validation = data.load_split("validation")
+train = load_split("train")
+validation = load_split("validation")
 display(train.frame.head())
-display(data.support_table(train))
+display(support_table(train))
 # train.X và train.y được truyền trực tiếp cho estimator/Pipeline trong notebook.
 ```
 
-Không có thao tác scale trong loader. SVM/KNN phải dùng Pipeline chứa StandardScaler fit chỉ trên train. Số feature/lớp lấy từ manifest; helper không hardcode 64 feature để có thể kiểm thử fixture nhỏ.
+Không có thao tác scale trong loader. SVM/KNN phải dùng Pipeline chứa StandardScaler fit chỉ trên train. Số feature/lớp lấy từ manifest, không hardcode 64 feature. Unit test chạy chính code đọc dữ liệu trong notebook trên fixture nhỏ; smoke dùng pandas đọc CSV fixture độc lập để đối chiếu kết quả.
 
 ## `src/baseline/metrics.py`
 
@@ -70,8 +67,7 @@ Thời gian fit do notebook đo quanh `fit`. `environment_info(n_jobs=...)` ghi 
 
 - `create_run_directory(...)`: tạo run mới, không ghi đè run đã tồn tại; tên model/run chỉ dùng chữ, số, `_`, `-`.
 - `initialize_run(...)`: ghi config, environment, data reference, label mapping và feature schema.
-- `save_best_checkpoint(...)`: notebook truyền validation Macro-F1; chỉ lưu khi cải thiện, giữ checkpoint đầu nếu bằng điểm. Lưu snapshot riêng, nạp lại và so predictions trên batch cố định trước khi công bố best metadata. RF tiếp tục warm_start không làm thay đổi snapshot cũ.
-- `load_best_checkpoint(run_dir)`: nạp snapshot theo `best_metadata.json` và đối chiếu metadata. Dùng hàm này khi đánh giá checkpoint đã chọn; `best_model.joblib` là bản sao tiện xuất/chia sẻ.
+- `save_best_checkpoint(...)` và `load_best_checkpoint(run_dir)`: cơ chế snapshot cũ được giữ để tương thích các run cũ. Notebook Decision Tree mới không gọi hai hàm này; chỉ lưu một bundle cuối bằng `save_bundle` và nạp qua `load_selected_model` được định nghĩa trong notebook.
 - `save_bundle/load_bundle/predict_bundle/verify_reload`: bundle chứa estimator hoặc Pipeline hoàn chỉnh, feature order, mapping và phiên bản môi trường. `predict_bundle` kiểm tra tên/thứ tự cột. Chỉ nạp joblib từ nguồn nhóm tin cậy.
 - `append_trial(...)`: ghi trial log; timeout/failed để thiếu score, không gán score giả bằng 0. Một tiến trình ghi mỗi run.
 - `save_evaluation(...)`: lưu metrics, per-class, hai confusion matrix dạng CSV và predictions. Notebook tự lưu hình dưới `figures/`. Test output cũng yêu cầu `run_test=True`.
