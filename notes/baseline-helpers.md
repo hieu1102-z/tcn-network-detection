@@ -94,4 +94,4 @@ Tạo callback mới cho mỗi trial. `save_best=True` giữ booster ở round l
 
 ## Phạm vi còn lại
 
-Đã có notebook Decision Tree mẫu, chưa tạo bốn notebook model còn lại hoặc notebook compare. Chưa chạy train thật, chưa mở nội dung test thật và chưa sinh artifact benchmark. Smoke notebook chỉ dùng fixture cô lập trong `reports/baseline/smoke/`. Các thư mục `artifacts/baseline/`, `reports/baseline/` và `.venv/` đã được ignore; vẫn dùng `git check-ignore` khi chọn đường dẫn output mới.
+Đã có notebook Decision Tree, Linear SVM và KNN; xem [hướng dẫn SVM/KNN](svm-knn-notebooks.md). Chưa tạo Random Forest, XGBoost hoặc notebook compare. Việc tạo và kiểm tra notebook chỉ dùng fixture tổng hợp, không chạy train/test thật. Smoke notebook lưu fixture cô lập trong `reports/baseline/smoke/`. Run thử trong `artifacts/baseline/`, `reports/baseline/` và `.venv/` được ignore; riêng `artifacts/baseline/<dataset>/<model>/FINAL/` được phép commit/share. Dùng `git check-ignore` khi chọn đường dẫn output mới.

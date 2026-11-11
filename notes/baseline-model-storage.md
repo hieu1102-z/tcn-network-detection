@@ -4,7 +4,7 @@
 
 Decision Tree, Random Forest, XGBoost, Linear SVM và KNN là các model tham chiếu để so sánh với TCN. TCN là mô hình chính cần phát triển. Vì vậy, cơ chế lưu của baseline nên đơn giản, đủ để kiểm tra kết quả và đánh giá lại mà không phải huấn luyện lại.
 
-Chính sách này đã được áp dụng cho notebook Decision Tree: không chạy Dummy, chỉ lưu một model sau khi tất cả trial hoàn tất. Các notebook model khác cần áp dụng khi triển khai. Helper checkpoint cũ vẫn được giữ để đọc các run cũ và phục vụ kiểm tra tương thích; Decision Tree không dùng cơ chế đó nữa.
+Chính sách này đã được áp dụng cho notebook Decision Tree, Linear SVM và KNN: không chạy Dummy, chỉ lưu một model sau khi tất cả trial hoàn tất. SVM/KNN lưu toàn bộ Pipeline có scaler fit trên train; xem [hướng dẫn](svm-knn-notebooks.md). Các notebook model khác cần áp dụng khi triển khai. Helper checkpoint cũ vẫn được giữ để đọc các run cũ và phục vụ kiểm tra tương thích; ba notebook mới không dùng cơ chế đó nữa.
 
 ## 2. Chính sách đề xuất cho baseline
 
