@@ -1,10 +1,13 @@
 """Synthetic regression tests; never read the project's dataset CSVs."""
 
+import csv
+import hashlib
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -17,7 +20,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.baseline.artifacts import (append_trial, create_run_directory, initialize_run,
                                     load_best_checkpoint, load_bundle, predict_bundle, save_best_checkpoint,
                                     save_evaluation, write_json)
-from src.baseline.data import BaselineData, file_sha256, find_project_root
 from src.baseline.metrics import evaluate_predictions, predict_batches
 
 
@@ -43,16 +45,33 @@ class BaselineTests(unittest.TestCase):
 
     def refresh(self, name):
         path = self.directory / name
-        self.manifest["files"][name].update(size_bytes=path.stat().st_size, sha256=file_sha256(path))
+        self.manifest["files"][name].update(size_bytes=path.stat().st_size,
+            sha256=hashlib.sha256(path.read_bytes()).hexdigest())
         write_json(self.directory / "export_manifest.json", self.manifest)
 
+    def notebook_data(self):
+        """Exercise the actual notebook's manifest/CSV cells, without fitting models."""
+        notebook = json.loads((Path(__file__).resolve().parents[1]
+            / "notebooks/baseline/01_decision_tree.ipynb").read_text(encoding="utf-8"))
+        scope = {"DATA_DIR": self.directory, "DATASET": "cicids2017", "Path": Path,
+                 "SimpleNamespace": SimpleNamespace, "csv": csv, "hashlib": hashlib,
+                 "json": json, "np": np, "pd": pd}
+        sources = ["".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code"]
+        manifest_code = next(s for s in sources if s.startswith("# Đọc manifest tại đây;"))
+        loader_code = next(s for s in sources if s.startswith("def file_sha256("))
+        exec(compile(manifest_code, "notebook_manifest", "exec"), scope)
+        exec(compile(loader_code, "notebook_csv_loader", "exec"), scope)
+        data = scope["data"]
+        data.load_split = scope["load_split"]
+        data.support_table = scope["support_table"]
+        return data
+
     def test_loading_mapping_support_and_test_gate(self):
-        data = BaselineData(self.root, "cicids2017")
+        data = self.notebook_data()
         train = data.load_split("train")
         self.assertEqual(data.label_mapping, {"BENIGN": 0, "attack": 1, "rare": 2})
         self.assertEqual(list(train.X), ["x", "z"])
         self.assertEqual(data.support_table(train)["count"].tolist(), [2, 2, 2])
-        self.assertEqual(find_project_root(self.directory), self.root)
         # Removing test still permits metadata, train and validation access.
         (self.directory / "tests.csv").unlink()
         data.data_reference()
@@ -66,15 +85,15 @@ class BaselineTests(unittest.TestCase):
         path = self.directory / "train.csv"
         path.write_text("tampered", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "hash"):
-            BaselineData(self.root, "cicids2017").load_split("train")
+            self.notebook_data().load_split("train")
         self.frame[["z", "x", "label"]].to_csv(path, index=False)
         self.refresh("train.csv")
         with self.assertRaisesRegex(ValueError, "schema"):
-            BaselineData(self.root, "cicids2017").load_split("train")
+            self.notebook_data().load_split("train")
         path.write_text("x,x,label\n1,2,BENIGN\n", encoding="utf-8")
         self.refresh("train.csv")
         with self.assertRaisesRegex(ValueError, "Duplicate"):
-            BaselineData(self.root, "cicids2017").load_split("train")
+            self.notebook_data().load_split("train")
 
     def test_nonfinite_unknown_labels_and_scaled_exports_rejected(self):
         for value in (np.nan, np.inf):
@@ -83,17 +102,17 @@ class BaselineTests(unittest.TestCase):
             changed.to_csv(self.directory / "train.csv", index=False)
             self.refresh("train.csv")
             with self.assertRaisesRegex(ValueError, "NaN/inf"):
-                BaselineData(self.root, "cicids2017").load_split("train")
+                self.notebook_data().load_split("train")
         changed = self.frame.copy()
         changed.loc[0, "label"] = "unknown"
         changed.to_csv(self.directory / "validate.csv", index=False)
         self.refresh("validate.csv")
         with self.assertRaisesRegex(ValueError, "support"):
-            BaselineData(self.root, "cicids2017").load_split("validation")
+            self.notebook_data().load_split("validation")
         self.manifest["scaled"] = True
         write_json(self.directory / "export_manifest.json", self.manifest)
         with self.assertRaisesRegex(ValueError, "unscaled"):
-            BaselineData(self.root, "cicids2017")
+            self.notebook_data()
 
     def test_metrics_include_missing_class_and_benign_fpr(self):
         mapping = {"BENIGN": 0, "attack": 1, "rare": 2}
@@ -108,7 +127,7 @@ class BaselineTests(unittest.TestCase):
             evaluate_predictions([0], [8], mapping)
 
     def test_pipeline_snapshot_tie_reload_and_export(self):
-        data = BaselineData(self.root, "cicids2017")
+        data = self.notebook_data()
         train = data.load_split("train")
         run = create_run_directory(self.root, "cicids2017", "dt", "fixture")
         initialize_run(run, data, {"seed": 42, "run_test": False}, n_jobs=1)
@@ -139,7 +158,7 @@ class BaselineTests(unittest.TestCase):
             create_run_directory(self.root, "cicids2017", "dt", "fixture")
 
     def test_failed_save_preserves_previous_checkpoint(self):
-        data = BaselineData(self.root, "cicids2017")
+        data = self.notebook_data()
         train = data.load_split("train")
         run = create_run_directory(self.root, "cicids2017", "dt")
         model = DecisionTreeClassifier(random_state=42).fit(train.X, train.y)

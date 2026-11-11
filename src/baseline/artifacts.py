@@ -14,7 +14,8 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from .data import DATASETS
+# Artifact paths can be validated without importing the CSV loader.
+DATASETS = ("cicids2017", "cicddos2019")
 
 
 def _json_default(value):
@@ -83,14 +84,19 @@ def environment_info(n_jobs=None):
             "packages": packages}
 
 
-def create_run_directory(project_root, dataset, model, run_id=None):
+def create_run_directory(project_root=None, dataset=None, model=None, run_id=None, *, artifacts_dir=None):
+    """Create a new run under an explicit artifacts directory or legacy project root."""
     if dataset not in DATASETS:
         raise ValueError("Unknown dataset.")
     run_id = run_id or (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:8])
     for part in (model, run_id):
         if not part or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-" for c in part):
             raise ValueError("Model and run ID must be safe single path components.")
-    path = Path(project_root) / "artifacts" / "baseline" / dataset / model / run_id
+    if artifacts_dir is None:
+        if project_root is None:
+            raise ValueError("Provide artifacts_dir or project_root.")
+        artifacts_dir = Path(project_root) / "artifacts" / "baseline"
+    path = Path(artifacts_dir) / dataset / model / run_id
     path.mkdir(parents=True, exist_ok=False)
     (path / "figures").mkdir()
     return path
