@@ -1,0 +1,27 @@
+{
+  "dataset": "cicids2017",
+  "model": "svm",
+  "seed": 42,
+  "run_id": "FINAL",
+  "n_jobs": 1,
+  "estimator_threads": 1,
+  "predict_batch_size": 4096,
+  "run_test": true,
+  "trials": [
+    {
+      "C": 0.1,
+      "class_weight": "balanced"
+    }
+  ],
+  "criterion": "validation_macro_f1",
+  "tie_break": "keep_first",
+  "training_scope": "all_train",
+  "scaling": "StandardScaler_train_only",
+  "artifact_format": "single_model_v1",
+  "solver": {
+    "dual": "auto",
+    "max_iter": 20000,
+    "tol": 0.001
+  },
+  "convergence_policy": "fail_run_on_ConvergenceWarning"
+}
