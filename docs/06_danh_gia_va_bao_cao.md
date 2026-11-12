@@ -1,8 +1,10 @@
 # Giai đoạn 6 — Thang đo, kiểm chứng cải thiện và báo cáo
 
+Cập nhật 12/11/2026 theo [kế hoạch 200k](../private/plan/master-plan-200k-tcn-linux.md). Protocol chính là benchmark phân tầng/group split trong phạm vi capture, có padding/mask và common targets; không phải temporal holdout. Các quy định dưới đây là phương pháp đánh giá, chưa xác nhận đã có kết quả mới.
+
 ## 1. Mục tiêu, input và output
 
-**Input:** cấu hình đã khóa của năm baseline, TCN gốc và TCN mở rộng; paired predictions trên cùng target IDs; nhãn thật, group/block metadata và logs tài nguyên.
+**Input:** cấu hình đã khóa của năm baseline flow-only, RF-history/XGBoost-history và TCN A0/A1/A2; paired predictions trên cùng target IDs; nhãn thật, group/block metadata và logs tài nguyên.
 
 **Output:** `metrics_by_seed.csv`, `metrics_summary.csv`, `paired_comparison.csv`, confusion matrices, PR/ROC curves, `error_analysis.md`, `final_report.md` riêng cho hai dataset.
 
@@ -16,7 +18,7 @@ Khóa K lớp gồm BENIGN và từng loại tấn công. Với mỗi lớp c, d
 
 Dự đoán bằng argmax score lớp. SVM decision scores có thể dùng argmax nếu API trả score phù hợp từng lớp; không đưa pairwise one-vs-one scores trực tiếp vào argmax lớp. Nếu báo ROC-AUC đa lớp, dùng xác suất hợp lệ và ghi OvR/OvO, macro/weighted; AP từng lớp dùng OvR score và nhãn nhị phân tương ứng. Các metric này là bổ sung.
 
-Tính FPR vận hành trên BENIGN bằng số benign bị dự đoán thành bất kỳ attack / số benign. Có thể gộp mọi attack để tính Recall_ATTACK và AP tổng, nhưng phải giữ bảng đa lớp. Lớp không có support phải ghi rõ; không bỏ lớp khỏi macro một cách âm thầm. Train thiếu một lớp test cần báo open-set riêng.
+Tính FPR_BENIGN trên benchmark bằng số benign bị dự đoán thành bất kỳ attack / số benign. Có thể gộp mọi attack để tính Recall_ATTACK và AP tổng, nhưng phải giữ bảng đa lớp. Giữ K và thứ tự lớp đã khóa khi tính macro; zero_division=0 theo quy tắc công bố, đồng thời đánh dấu lớp support=0 là không đánh giá được và ghi phạm vi macro không đầy đủ. Không âm thầm bỏ lớp để nâng điểm. Train thiếu một lớp test thì không đủ điều kiện closed-set cho phạm vi đó; báo open-set riêng.
 
 ### 2.2. Nhị phân — bước khởi đầu và anomaly detection
 
@@ -59,84 +61,87 @@ Phần threshold dưới đây dành cho **binary/anomaly**. Bài toán chính �
 
 Không áp ngưỡng probability 0,5 cho decision_function chưa calibration. Không tối ưu mỗi metric bằng một threshold riêng rồi ghép thành một dòng model duy nhất.
 
-## 4. Chọn mô hình và mở test
+## 4. Khóa lựa chọn và mở test
 
-1. Hoàn thành tuning tất cả baseline và TCN trên train/validation.
-2. Chọn cấu hình mỗi model và baseline mạnh nhất theo validation, gồm cả history track. Chọn biến thể TCN bằng cùng tiêu chí và quy tắc hòa đã công bố.
-3. Khóa dataset/split/window/features hash, siêu tham số, seeds, checkpoint rule, threshold rule, metric chính, biên cải thiện và phương pháp CI.
-4. Khóa số seed theo ngân sách; khuyến nghị 5 seed trên cùng split. Chọn threshold bằng validation cho binary, argmax cho đa lớp. Không chọn seed tốt nhất.
-5. Tạo test predictions cho mọi model trong cùng một giai đoạn đánh giá cuối. Kiểm tra join target IDs một-một trước tính metrics.
-6. Chỉ sửa lỗi triển khai nếu phát hiện sai; khi sửa phải ghi lý do, ảnh hưởng và chạy lại các model liên quan. Không coi nhiều vòng tối ưu theo test là một phép thử giữ kín.
+1. Xác minh hai benchmark theo [03](03_tien_xu_ly_va_chia_tap.md): khoảng 200.000 unique flow/dataset, mọi row là target, không history ngoài benchmark, đúng group/split/mask và train-only transforms.
+2. Hoàn thành tuning trên train/validation: năm flow-only (DT/RF/XGBoost/LinearSVC/KNN), RF-history, XGBoost-history và A0/A1/A2. Hai history models bắt buộc theo phương pháp dự án, không phải yêu cầu mới của thầy.
+3. Chọn riêng tham chiếu tốt nhất trong năm flow-only và tham chiếu tốt nhất khi tính cả hai history, **bằng validation**. Chọn cấu hình/checkpoint từng model theo Macro-F1 và quy tắc hòa trong [04](04_mo_hinh_baseline.md). A2 phải được báo riêng dù A0/A1 tốt hơn.
+4. Khóa benchmark/split/targets/features/window/mapping hashes, siêu tham số, seed set, checkpoint/threshold rule, metric chính và ngân sách. Biên cải thiện/CI nếu dùng phải đăng ký trước test.
+5. Seed chính 42 cho lượt đầu; nếu đủ thời gian, thêm hai seed cố định như 13/2026 cho finalists. Báo rõ model nào được lặp; không chọn seed tốt nhất. Một seed không có std huấn luyện hoặc bằng chứng ổn định nhiều seed.
+6. Sau khi khóa toàn bộ lựa chọn, tạo test predictions trên cùng toàn bộ target IDs; join một-một, y/mapping/score columns khớp. Không mở test để chọn k, lr, class weight hoặc cấu hình sampling.
+7. Không refit train+validation trong protocol chính. Nếu sửa lỗi triển khai sau test, lưu lý do/ảnh hưởng và chạy lại model liên quan; tối ưu tiếp theo test là exploratory hoặc cần test mới độc lập.
 
-Nếu tiếp tục nghiên cứu sau khi đã xem test, cần test mới độc lập hoặc mô tả rõ kết quả đó là exploratory, không dùng lại để xác nhận giả thuyết ban đầu.
+Chưa có đầy đủ đối thủ/OOM/timeout phải ghi thiếu kết quả; không điền metric 0 hoặc bỏ dòng để tuyên bố đã thắng. Các baseline cũ khác benchmark không được đưa vào bảng chính.
 
-## 5. Định nghĩa yêu cầu “TCN cao hơn baseline”
+## 5. Diễn giải yêu cầu “TCN cao hơn baseline”
 
-**Mục tiêu chính được đề xuất cho từng dataset:**
+**Yêu cầu trực tiếp của thầy:** metrics TCN mở rộng cao hơn baseline trên cùng dataset. Thầy chưa quy định metric ưu tiên, biên tăng, số seed hoặc ý nghĩa thống kê. Dự án chọn trước **Macro-F1 đa lớp** để cụ thể hóa; vẫn báo đầy đủ các metric và đánh đổi, riêng từng dataset.
 
-`Delta = mean_seed(MacroF1_TCN_ext - MacroF1_baseline_selected)`.
+Báo `Delta Macro-F1 = MacroF1_A2 - MacroF1_reference`. Nếu có cùng bộ seed, báo mean các chênh lệch theo seed; nếu chỉ một seed, đây là chênh lệch quan sát của run đó. Nếu phạm vi lặp seed khác giữa đối thủ, ghi rõ và không mô tả là so ghép cặp cùng seed.
 
-**Yêu cầu trực tiếp của thầy:** TCN mở rộng có metrics cao hơn baseline trên cùng dataset. Thầy chưa quy định metric ưu tiên, biên tăng, số seed hoặc mức ý nghĩa thống kê. Đề tài chọn trước Macro-F1 đa lớp làm metric ưu tiên để cụ thể hóa yêu cầu, đồng thời công bố đầy đủ các metric thầy yêu cầu và các đánh đổi. So sánh riêng cả hai dataset, không lấy trung bình che kết quả.
+| So sánh | Vai trò | Giới hạn kết luận |
+| --- | --- | --- |
+| A2 với từng model trong năm flow-only | Đối chiếu R05 với năm baseline đề tài | Cùng targets nhưng TCN có thêm history |
+| A2 với RF-history/XGBoost-history | Đối chứng bắt buộc của dự án về khai thác cùng history | Thống kê history không giữ toàn bộ thứ tự; không bao phủ mọi kiến trúc |
+| A1 với A0 | Ảnh hưởng weighted loss | Không phải tác dụng attention |
+| A2 với A1 | Phần mở rộng attention pooling + last-state head | Cùng backbone/loss/weights/budget; parameter count khác |
 
-**Khuyến nghị kiểm chứng mạnh hơn, không phải điều kiện thầy đã quy định:**
+Nêu riêng baseline flow-only chọn bằng validation và baseline chọn từ cả bảy đối thủ. Công bố điểm test mọi model đã khóa, không đổi đối thủ sau khi nhìn test. Nếu một đối thủ có test Macro-F1 cao hơn A2 thì không tuyên bố vượt tất cả. Nếu A2 chỉ thắng flow-only nhưng thua history, kết luận cải thiện so với flow-only trên benchmark này, chưa vượt các đối chứng dùng lịch sử. Nếu A2 không hơn A1, chưa có bằng chứng phần mở rộng giúp cải thiện.
 
-1. Delta ≥ **0,005** so với baseline mạnh nhất chọn bằng validation; CI 95% của Delta có cận dưới > 0.
-2. So với baseline đó, FPR trung bình không tăng quá **0,001** (0,1 điểm phần trăm), Recall_ATTACK và Recall_BENIGN không giảm quá **0,005**. Đây là biên đề xuất phải khóa trước test; báo riêng độ bất định của các chênh lệch.
-3. Không vi phạm split, leakage, target alignment hoặc công bằng dữ liệu/ngân sách.
+**Khuyến nghị kiểm chứng mạnh hơn, không phải gate thầy đã chốt hoặc điều kiện bắt buộc lượt nhanh:** Delta ≥0,005 (0,5 điểm phần trăm), CI 95% có cận dưới >0; Delta FPR không tăng quá 0,001, Recall_ATTACK/Recall_BENIGN không giảm quá 0,005. Chỉ dùng như tiêu chí đăng ký trước test; nếu chưa chạy CI thì ghi CHƯA ĐO. Tăng nhỏ hơn biên là “cao hơn về số học, chưa đạt biên khuyến nghị”, không biến thành một ngưỡng thầy đã giao.
 
-Đây là yêu cầu cải thiện **metric chính kèm chỉ số bảo vệ**, không có nghĩa mọi metric đồng thời cao hơn: FPR/latency càng thấp càng tốt, các metric có thể đánh đổi nhau.
+Yêu cầu không có nghĩa mọi metric tăng đồng thời: FPR/latency càng thấp càng tốt, có đánh đổi giữa recall và false alarms. Kết luận riêng từng dataset, metric và tập đối thủ; không lấy trung bình hai dataset để che kết quả chưa đạt. Không bảo đảm thiết kế attention sẽ thắng baseline.
 
-Để tuyên bố **“vượt tất cả baseline”**, kiểm tra Macro-F1 test với từng baseline và history track, không chỉ đối thủ chọn bằng validation. Nếu đối thủ khác có test Macro-F1 cao hơn TCN, không tuyên bố vượt tất cả. Biên 0,005 là mục tiêu nghiên cứu bổ sung; nếu chỉ tăng nhỏ hơn, báo “cao hơn về số học, chưa đạt biên khuyến nghị”, không đánh đồng với chưa đáp ứng một ngưỡng thầy đã giao.
+## 6. Bất định và phạm vi suy luận
 
-Kết luận riêng cho từng dataset: mức cải thiện quan sát được, so với những model nào, metric nào giảm và có đủ bằng chứng thống kê hay chưa. Muốn tuyên bố vượt baseline trên cả hai dataset phải có kết quả tương ứng ở cả hai. Không diễn giải “trên cùng 1 bộ dữ liệu” thành được so model ở hai dataset khác nhau.
+### 6.1. Seed và CI theo nguồn lực
 
-## 6. Độ ổn định và kiểm định chênh lệch
+Một seed chính là ngân sách lượt đầu. Nếu lặp thêm seed, báo mean ± sample std với số seed thực tế của từng model, không chọn seed theo test, không nhân số target vì chạy nhiều lần. Std seed chỉ đo biến thiên huấn luyện trên cùng split, không đo đầy đủ bất định dữ liệu/sự kiện. Model deterministic không cần tạo biến thiên giả.
 
-### 6.1. Biến thiên do huấn luyện
+CI là phân tích bổ sung nếu đủ nguồn lực; không coi 5 seed/2.000 bootstrap là yêu cầu bắt buộc của kế hoạch nhanh. Nếu làm paired bootstrap:
 
-Năm seed, 2.000 bootstrap replicate và CI 95% là khuyến nghị tăng độ tin cậy. Có thể điều chỉnh theo tài nguyên trước test và công bố lý do; không coi đây là yêu cầu nguyên văn của thầy.
+1. Lấy mẫu theo **component hoặc nhóm lớn hơn bao phủ phụ thuộc** với cùng các nhóm được rút cho A2 và đối thủ; giữ toàn bộ targets trong nhóm. Không bootstrap từng window chồng lấn như IID.
+2. Khóa seed/replicates trước test, ví dụ 2.000 replicate và percentile CI 95%. Tính metric rồi Delta trong mỗi replicate; nếu nhiều seed, lấy mean chênh lệch seed theo mục tiêu đã đăng ký.
+3. Thống kê replicate thiếu lớp và quy tắc xử lý trước; không lấy mẫu lại đến khi CI đẹp. Ít cluster độc lập hoặc lớp chỉ một sự kiện thì báo CI không đáng tin cậy.
+4. Bootstrap component vẫn có thể bỏ sót phụ thuộc giữa các block của cùng sự kiện/capture. CI có điều kiện theo benchmark này, không chứng minh unseen-event generalization. Nếu không có đủ nhóm độc lập thì không đưa kết luận ý nghĩa thống kê mạnh.
+5. Tuyên bố đồng thời thắng nhiều đối thủ/hai dataset cần công bố family so sánh và điều chỉnh multiple comparisons; CI của một đối thủ validation-selected không tự xác nhận mọi phép so sánh.
 
-Báo mean ± sample standard deviation theo 5 seed cho mỗi metric. Đây là biến thiên do huấn luyện trên cùng dữ liệu, không đại diện đầy đủ cho bất định lấy mẫu của test. Không chọn seed tốt nhất và không gộp 5 bản sao cùng test thành số mẫu gấp 5 lần.
+### 6.2. Giới hạn benchmark phải ghi trong báo cáo
 
-### 6.2. Paired cluster/block bootstrap
-
-Cửa sổ chồng lấn không độc lập; không bootstrap từng dòng như dữ liệu IID.
-
-1. Chọn đơn vị resampling là capture/session độc lập hoặc các block thời gian đủ dài để bao phủ phụ thuộc do cửa sổ và sự kiện. Ghi cách chọn độ dài từ train và phân tích nhạy cảm nếu cần.
-2. Trên test, lấy mẫu các block có hoàn lại; cùng danh sách block cho TCN và baseline để giữ cặp dự đoán. Giữ toàn bộ flow đích trong block.
-3. Với mỗi bootstrap replicate, tính Macro-F1 cho mỗi seed/model rồi lấy trung bình chênh lệch theo seed. Không tính F1 từ confusion matrix đã cộng 5 seed nếu mục tiêu là mean-seed F1.
-4. Chạy đề xuất 2.000 replicate với bootstrap seed cố định; CI percentile 95% dùng p2,5 và p97,5 của Delta.
-5. Replicate thiếu lớp không đủ điều kiện: thống kê số lượng và áp quy tắc xử lý đã khóa. Nếu xuất hiện nhiều hoặc quá ít cluster độc lập, báo CI không đáng tin cậy; không tiếp tục resample đến khi có CI đẹp.
-6. CI này phản ánh biến thiên block test có điều kiện trên các run đã train; muốn suy luận đồng thời về seed có thể dùng hierarchical bootstrap và công bố rõ phương pháp.
-
-Nếu chỉ có một đợt attack và một đợt benign, hàng triệu flow vẫn không tạo hàng triệu quan sát độc lập. Không dùng CI hẹp theo row để tuyên bố cải thiện chắc chắn.
-
-Với tuyên bố thắng nhiều baseline, cần xử lý multiple comparisons: có thể báo simultaneous bootstrap intervals hoặc dùng Bonferroni với M phép so sánh đã đăng ký (mức mỗi CI là `1 - 0,05/M`). M bao gồm cả hai dataset nếu tuyên bố đồng thời trên cả hai; không chỉ chọn các đối thủ thuận lợi sau test. Giữ CI 95% của đối thủ validation-selected làm kiểm chứng chính và ghi các phép so sánh khác đúng vai trò.
+- Sampling phân tầng lớp khác tỷ lệ raw; validation/test giữ nguyên phân bố **benchmark đã khóa**, không resample theo model. Accuracy/precision/FPR không chuyển trực tiếp thành số false alerts trên mạng thật.
+- Split theo block/component trong capture; không temporal holdout, không bảo đảm cách ly toàn sự kiện, có thể còn tương quan giữa các split. Predictor fingerprint không thay event ground truth.
+- History chỉ từ block đã chọn, không stream raw đầy đủ; một phần target chỉ có một token thật. Báo valid_length/span theo split/lớp và metrics phụ theo valid length.
+- Timestamp precision và completion estimate giới hạn thứ tự; causal Conv1d không chứng minh strict event-time causality.
+- Linux dùng extractor/live stream khác nguồn có thể có domain shift; parity và lab trong [10](10_trien_khai_realtime_linux.md) là bằng chứng riêng.
 
 ## 7. Mẫu bảng kết quả
 
-Bảng binary bên dưới là bảng phụ. Bảng chính đa lớp phải có một dòng/model/track với Accuracy, Macro-Precision, Macro-Recall, Macro-F1, weighted-F1, FPR_BENIGN và thời gian suy luận; đính kèm bảng từng lớp và confusion matrix K×K. Với báo cáo đa seed, ghi mean/std cùng số seed thực tế.
+Mỗi dataset có bảng đa lớp riêng; mỗi model một dòng. Lưu đủ per-class precision/recall/F1/support, K×K confusion matrix counts và normalized theo hàng. Không để bảng binary thay bảng chính. Mọi ô chưa đo ghi CHƯA ĐO.
 
-Mỗi dataset/protocol có bảng riêng, cùng định nghĩa target flow và cùng train budget. Mọi ô dưới đây là placeholder.
-
-| Model/track | Macro-F1 (mean ± std) | Recall_ATTACK | Recall_BENIGN | FPR | AP_ATTACK | AP_BENIGN |
+| Model/track | Accuracy | Macro-F1 | Weighted-F1 | Balanced accuracy | FPR_BENIGN | Predict time |
 | --- | --- | --- | --- | --- | --- | --- |
-| DT / flow-only, history — mỗi track một dòng khi đo | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
-| RF / flow-only, history | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
-| XGBoost / flow-only, history | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
-| SVM / flow-only, history | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
-| KNN / flow-only, history | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
-| TCN gốc | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
-| TCN mở rộng | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| Dummy / phụ | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| DT / flow-only | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| RF / flow-only | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| XGBoost / flow-only | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| LinearSVC / flow-only | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| KNN / flow-only | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| RF-history / bắt buộc dự án | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| XGBoost-history / bắt buộc dự án | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| A0 / TCN + CE | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| A1 / TCN + weighted CE | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| A2 / TCN attention + weighted CE | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
 
-Bảng phụ phải có Accuracy, Precision/F1 từng lớp, balanced accuracy, ROC-AUC, support, FP/FN tuyệt đối. Đính kèm confusion matrix counts và normalized theo hàng; hình normalized không thay được counts.
+Đính kèm Macro-Precision/Recall, Recall_ATTACK/Recall_BENIGN, support, FP/FN tuyệt đối và bảng tài nguyên. AP/ROC-AUC bổ sung chỉ tính khi có score hợp lệ cho định nghĩa tương ứng; không ép LinearSVC decision score thành probability. Đa seed ghi mean/std/n thực, một seed ghi run/seed ID.
 
-| So sánh | Delta Macro-F1 | CI | Delta FPR | Biên đạt? | Kết luận |
-| --- | --- | --- | --- | --- | --- |
-| TCN mở rộng − baseline chọn bằng validation | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐÁNH GIÁ |
-| TCN mở rộng − TCN gốc | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐÁNH GIÁ |
+| So sánh | Delta Macro-F1 | CI nếu đã chạy | Delta FPR | Kết luận |
+| --- | --- | --- | --- | --- |
+| A2 − flow-only reference chọn bằng validation | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐÁNH GIÁ |
+| A2 − reference trong cả bảy đối thủ chọn bằng validation | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐÁNH GIÁ |
+| A2 − A1: phần mở rộng | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐÁNH GIÁ |
+| A1 − A0: weighting | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐÁNH GIÁ |
 
-Thêm từng baseline vào bảng so sánh nếu tuyên bố vượt tất cả. Bảng ablation A0–A4 dùng cùng thang đo, kèm parameter count.
+Thêm Delta với từng đối thủ nếu tuyên bố vượt tất cả; báo parameter count và chi phí A0/A1/A2, không dùng ablation A0–A4 từ thiết kế cũ.
 
 ## 8. Tài nguyên và thời gian suy luận
 
@@ -144,7 +149,7 @@ Thêm từng baseline vào bảng so sánh nếu tuyên bố vượt tất cả.
 
 - Đo batch = 1 cho latency và batch cố định cho throughput; warm-up trước, đồng bộ GPU khi đo thời gian.
 - Tách thời gian preprocessing/windowing và model inference; nếu báo end-to-end phải tính cả hai.
-- TCN cần L flow lịch sử: báo thời gian chờ tích lũy lịch sử và coverage riêng, không đồng nhất latency kernel với độ trễ phát hiện.
+- TCN dùng tối đa L flow với padding/mask: không bắt buộc chờ đủ L; báo valid length, reset/coverage và thời gian chờ flow hoàn tất. Không đồng nhất latency kernel với độ trễ phát hiện.
 - Nếu model dùng GPU còn baseline CPU, công bố rõ; đo thêm CPU cho TCN nếu muốn so chi phí triển khai cùng nền tảng.
 - Không gọi đây là phát hiện sớm giữa flow khi input gồm thống kê toàn flow.
 
@@ -164,10 +169,10 @@ Nếu TCN chưa vượt baseline:
 
 1. Câu hỏi nghiên cứu, hai dataset, nguồn và phạm vi thực dùng.
 2. EDA, chất lượng, schema, nhãn và leakage audit.
-3. Split, thời điểm thông tin khả dụng, nhóm/window và support/coverage.
-4. Baseline, TCN, giả thuyết mở rộng, tuning budget và môi trường.
-5. Kết quả từng dataset, mean/std, paired Delta/CI, chỉ số bảo vệ.
-6. Ablation, phân tích lỗi, chi phí và giới hạn tổng quát hóa.
+3. Sampling raw → benchmark khoảng 200k, group/component split, thời điểm thông tin khả dụng, padding/mask và support/valid-length coverage.
+4. Năm flow-only, RF/XGBoost-history, TCN A0/A1/A2, giả thuyết mở rộng, tuning budget và môi trường.
+5. Kết quả từng dataset, số seed thực, paired Delta, CI nếu đã chạy và đánh đổi metrics.
+6. Ablation, phân tích lỗi, chi phí, phân bố benchmark khác raw, giới hạn within-capture/timestamp/short history và live domain shift.
 7. Kết luận đạt/chưa đạt từng dataset và từng điều kiện; đường dẫn artifacts để tái lập.
 
 Chỉ kết luận sau khi có bằng chứng thực nghiệm. Bộ tài liệu hiện tại hoàn thiện quy trình và tiêu chí, chưa chứng minh TCN đạt metrics cao hơn baseline.

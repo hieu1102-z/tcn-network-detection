@@ -1,79 +1,68 @@
-# Quy trình nghiên cứu phát hiện tấn công mạng bằng TCN mở rộng
+# Quy trình nghiên cứu TCN attention và triển khai Linux
 
-## 1. Mục tiêu và phạm vi
+Cập nhật **12/11/2026** theo [kế hoạch triển khai chi tiết](../private/plan/master-plan-200k-tcn-linux.md). Tài liệu `00`–`11` được giữ làm bộ quy trình của đề tài; thiết kế hiện hành nằm ở 03/04/05/06/10 và tóm tắt dưới đây. Đây là kế hoạch, không phải báo cáo đã huấn luyện hoặc nghiệm thu thành công.
 
-Tài liệu hướng dẫn thực hiện nghiên cứu trên **CICDDoS2019** và bộ thứ hai đề xuất là **CICIDS2017**: lựa chọn dữ liệu → EDA → tiền xử lý và xây dựng chuỗi → baseline → TCN mở rộng → đánh giá, kết luận. Mỗi dataset là một thực nghiệm độc lập; không trộn dữ liệu của hai bộ rồi chia ngẫu nhiên.
+## 1. Phạm vi và các quyết định đã chốt
 
-Đây là **kế hoạch thực nghiệm**, không phải báo cáo đã huấn luyện thành công. Các ngưỡng, kiến trúc và ngân sách dưới đây là đề xuất cần khóa trước thực nghiệm chính thức. Không có bảo đảm lý thuyết rằng TCN luôn vượt RF hoặc XGBoost trên dữ liệu dạng bảng.
+1. **Hai thực nghiệm độc lập:** CICDDoS2019 và CICIDS2017. Mỗi bộ có đúng một benchmark khoảng **200.000 flow nguồn duy nhất**, tổng train/validation/test mục tiêu 140.000/30.000/30.000; cho phép lệch nhỏ để giữ nguyên nhóm.
+2. CSV flow → chọn nguyên block liên tục theo host/thời gian → group split theo block/component → fit preprocessing train-only → lưu feature **.npy chưa scale**, metadata/manifest riêng. Không trích lại toàn bộ benchmark từ PCAP.
+3. Mỗi stored flow cũng là một target. Flow-only/history/TCN dùng cùng target IDs, y và split; history chỉ từ các flow thuộc benchmark, không thêm raw ngoài 200k.
+4. Window khởi đầu **L=16, G=120 giây, H=600 giây**, block tối đa 64 flow. Left-padding + mask giữ target thiếu history; không bỏ warm-up trong protocol chính.
+5. Đa lớp là chính, dự kiến K=13/K=15 theo phạm vi nhãn được kiểm chứng; binary là kết quả phụ. Không âm thầm gộp/bỏ lớp để đạt support hoặc tăng điểm.
+6. Năm baseline flow-only: DT, RF, XGBoost, **LinearSVC**, KNN. Thêm **RF-history và XGBoost-history bắt buộc theo phương pháp dự án**, không phải yêu cầu mới được xác nhận từ thầy.
+7. TCN có ba cấu hình: A0 last state + CE; A1 cùng backbone + weighted CE; A2 **masked attention pooling + last state**, cùng weighted CE của A1. Lượt đầu một seed chính 42, tuning nhỏ.
+8. Metric chính Macro-F1 đa lớp; chọn mọi cấu hình bằng validation, test mở sau khóa toàn bộ lựa chọn. Báo đủ per-class metrics, FPR_BENIGN, tài nguyên và kết luận thật riêng mỗi dataset.
+9. Linux dùng detector **flow hoàn tất**, extractor đã kiểm chứng và bundle riêng dataset. Kiểm tra feature contract sớm, parity/replay trước live; triển khai CLI/service và logs trước dashboard.
 
-Cập nhật ngày 08/11/2026 theo mục 2.9 và quy trình tham chiếu mục 2.8 thầy cung cấp. [Ma trận yêu cầu](00_doi_chieu_yeu_cau.md) phân biệt yêu cầu trực tiếp của TCN, nội dung kế thừa đang chuẩn bị và khuyến nghị nghiên cứu. Phân loại đa lớp được đưa vào kế hoạch chính. Gaussian, botnet và realtime có tài liệu triển khai riêng; phạm vi bắt buộc cuối cùng của các module kế thừa cần được thầy xác nhận, không mặc định đã được miễn.
+Không có bảo đảm TCN attention sẽ vượt RF/XGBoost. Gaussian/graph là phần kế thừa được theo dõi qua [ma trận yêu cầu](00_doi_chieu_yeu_cau.md); chưa có xác nhận miễn thì không tự bỏ. Dashboard/firewall là tùy chọn làm sau.
 
-## 2. Các tài liệu theo giai đoạn
+## 2. Tài liệu theo giai đoạn
 
-| Thứ tự | Tài liệu | Kết quả cần có |
+| Mục | Tài liệu | Đầu ra cần có |
 | --- | --- | --- |
-| 0 | [Đối chiếu yêu cầu và phạm vi](00_doi_chieu_yeu_cau.md) | Ma trận truy vết, mức ưu tiên và các điểm cần xác nhận |
-| 1 | [Lựa chọn và quản lý dataset](01_lua_chon_dataset.md) | Hai dataset, manifest, định nghĩa nhãn và phạm vi bài toán |
-| 2 | [EDA và kiểm tra chất lượng](02_eda.md) | Phân bố, chất lượng dữ liệu, khảo sát thời gian và rủi ro leakage |
-| 3 | [Tiền xử lý, chia tập và tạo chuỗi](03_tien_xu_ly_va_chia_tap.md) | Split cố định, bộ biến đổi train-only, các mẫu đánh giá thống nhất |
-| 4 | [Huấn luyện baseline](04_mo_hinh_baseline.md) | DT, RF, XGBoost, SVM, KNN đã tuning và dự đoán lưu lại |
-| 5 | [Phân tích và huấn luyện TCN mở rộng](05_tcn_mo_rong.md) | TCN gốc, mô hình mở rộng, ablation và checkpoint |
-| 6 | [Thang đo, so sánh và báo cáo](06_danh_gia_va_bao_cao.md) | Bảng metrics, độ bất định và kết luận đạt/chưa đạt |
-| 7 | [PCAP và trích xuất đặc trưng](07_pcap_va_trich_xuat_dac_trung.md) | Flow/host features, nhãn và kiểm chứng offline–online |
-| 8 | [Gaussian anomaly detection](08_gaussian_anomaly_detection.md) | Score bất thường, ngưỡng và kết quả nhị phân |
-| 9 | [Beaconing và đồ thị botnet](09_beaconing_va_do_thi_botnet.md) | Host/window detection và kiểm chứng centralized/P2P |
-| 10 | [Triển khai realtime Linux](10_trien_khai_realtime_linux.md) | Kiến trúc bắt gói, model bundle, cảnh báo và giám sát |
-| 11 | [Kiểm thử lab và nghiệm thu](11_kiem_thu_lab_va_nghiem_thu.md) | 2–3 kịch bản, ground truth, độ trễ và bằng chứng |
+| 00 | [Đối chiếu yêu cầu](00_doi_chieu_yeu_cau.md) | R-ID, phân biệt yêu cầu thầy và lựa chọn dự án |
+| 01 | [Dataset](01_lua_chon_dataset.md) | Nguồn, version/hash, schema, nhãn và phạm vi |
+| 02 | [EDA](02_eda.md) | Full counts/chất lượng, timestamp/duration audit, phân bố raw/benchmark |
+| 03 | [Preprocess và chuỗi](03_tien_xu_ly_va_chia_tap.md) | Hai benchmark 200k, group split, .npy/mask/common targets |
+| 04 | [Baseline](04_mo_hinh_baseline.md) | Năm flow-only + RF/XGBoost-history, models/predictions |
+| 05 | [TCN mở rộng](05_tcn_mo_rong.md) | A0/A1/A2 có mask, checkpoints và ablation |
+| 06 | [Đánh giá](06_danh_gia_va_bao_cao.md) | Metrics từng dataset, paired Delta, kết luận và giới hạn |
+| 07 | [PCAP và feature contract](07_pcap_va_trich_xuat_dac_trung.md) | Extractor/semantics và đối chiếu feature |
+| 08 | [Gaussian](08_gaussian_anomaly_detection.md) | Normal-only model/threshold và metric riêng nếu trong scope |
+| 09 | [Beaconing/graph](09_beaconing_va_do_thi_botnet.md) | Nhãn host/graph, centralized/P2P và controls nếu trong scope |
+| 10 | [Linux detector](10_trien_khai_realtime_linux.md) | Bundle, parity ba mức, replay/live, service/health/alerts |
+| 11 | [Lab và nghiệm thu](11_kiem_thu_lab_va_nghiem_thu.md) | Ground truth, 2–3 kịch bản, latency/drops và bàn giao |
 
-## 3. Quy ước thực nghiệm chung
+## 3. Phạm vi kết luận và công bằng
 
-- Bài toán chính: **phân loại đa lớp gồm BENIGN và các loại tấn công**, đánh giá riêng từng dataset. Bài toán nhị phân BENIGN = 0, ATTACK = 1 là bước khởi đầu và phục vụ anomaly detection; không thay thế đánh giá đa lớp.
-- CICIDS2017 dùng các loại tấn công hợp lệ trong phạm vi công bố; không gọi mọi nhãn tấn công của bộ này là DDoS. Nếu thiếu lớp trong train, xử lý open-set hoặc sửa protocol minh bạch trước huấn luyện.
-- Đơn vị dự đoán offline: nhãn của flow cuối trong cửa sổ cùng nhóm, sau khi flow hoàn tất. Track realtime có thể dùng flow đóng theo timeout hoặc snapshot cửa sổ; phải trích lại dữ liệu huấn luyện tương ứng theo tài liệu 07 và 10.
-- Metric chính đề xuất: **Macro-F1 đa lớp**; báo Accuracy, Precision/Recall/F1 và support từng lớp, confusion matrix. Theo dõi thêm FPR trên BENIGN, recall từng loại tấn công và tài nguyên.
-- Chọn mô hình và threshold bằng validation; test được giữ kín đến khi khóa toàn bộ lựa chọn.
-- Yêu cầu của thầy: metrics TCN mở rộng cao hơn baseline trên cùng dữ liệu. Biên tăng 0,005 Macro-F1, CI, 5 seed và ngân sách tuning là **khuyến nghị nghiên cứu**, không phải ngưỡng thầy đã quy định; xem tài liệu 06.
-- Các mô hình phải cùng phiên bản dữ liệu, split, flow đích và chính sách nhãn. Dùng baseline có lịch sử để kiểm tra lợi ích thực sự của kiến trúc TCN.
-- Giữ nguyên phân bố tự nhiên của validation/test. Không cố tình giảm sức mạnh baseline hoặc chọn một test thuận lợi cho TCN.
+Protocol chính là **group benchmark trong phạm vi capture**, không temporal holdout/unseen-event evaluation. Chọn mẫu phân tầng làm tỷ lệ benchmark khác raw; validation/test giữ nguyên phân bố benchmark đã khóa. Các split có thể còn tương quan giữa các block của cùng sự kiện. Không dùng kết quả này để tự chứng minh tổng quát hóa sang ngày/mạng mới hoặc tỷ lệ false alerts thực tế.
 
-## 4. Đối chiếu với dự án hiện tại
+Cùng target IDs bảo đảm so trên cùng mẫu. Flow-only nhìn một flow còn TCN nhìn tối đa 16; RF/XGBoost-history dùng chính history/mask đó dưới dạng thống kê `5F+2` chiều. Báo riêng đối chiếu R05 với năm baseline và kết quả history của dự án. A1–A2 giữ cùng loss/weights/backbone/budget để đánh giá phần attention/head; thắng history không chứng minh ưu thế kiến trúc phổ quát.
 
-Đối chiếu cấu trúc và mã nguồn ngày 08/11/2026; đây là kiểm kê khả năng, không xác nhận kết quả đã hoàn thành:
+Thầy yêu cầu metrics cao hơn baseline trên cùng dataset. Macro-F1 ưu tiên, biên 0,005, CI và nhiều seed là cách cụ thể hóa/khuyến nghị nghiên cứu, không phải các ngưỡng thầy đã giao. Lượt nhanh dùng một seed; nếu chưa vượt baseline, ghi chưa đạt, không đổi test/làm yếu đối thủ.
 
-| Thành phần hiện có | Vai trò | Giới hạn cần giải quyết |
+## 4. Thiết kế và trạng thái triển khai
+
+| Thành phần | Có thể tái dùng | Phần phải kiểm chứng/bổ sung |
 | --- | --- | --- |
-| `data/raw/cicddos2019/`, `data/raw/cicids2017/` | Hai thư mục dữ liệu đã tách riêng | Cần manifest xác nhận phạm vi và phiên bản |
-| `src/eda-cicddos2019.py`, `src/eda-cicids2017.py` | EDA theo dataset, có `--all`, `--file`, `--row 0`, `--chunk` | Báo cáo hiện có cần kiểm tra số dòng/cấu hình trước khi gọi là toàn bộ; chưa thay thế kiểm toán thời gian và nhãn |
-| `src/preprocess.py`, `src/preprocessing/` | Pipeline đọc raw theo EDA, grouping/output float32, giữ port hợp lệ, chia nhóm bằng histogram và giữ nguyên nhãn; train budget và fit toàn subset | Track bảng group split; chưa chạy lại pilot sau sửa precision/port/mixed labels; chưa tạo chuỗi hoặc kiểm chứng full-run |
-| [Báo cáo EDA final](../reports/README.md) và [báo cáo tổng hợp](report.md) | Kết quả quét 50.063.112 dòng CICDDoS2019 và 2.830.743 dòng CICIDS2017; thống kê toàn tập kết hợp mẫu | Chưa hoàn thành kiểm toán thời gian, tiền xử lý chính thức hoặc huấn luyện |
-| `requirements.txt` | Thư viện EDA và scikit-learn | Chưa khai báo XGBoost và framework deep learning |
+| `src/eda-cicddos2019.py`, `src/eda-cicids2017.py`, `scripts/audit_flow_csv.py` | Đọc chunk, chất lượng/nhãn và kiểm toán CSV | Khóa phiên bản nguồn/encoding; phân biệt thống kê toàn tập và mẫu |
+| `src/preprocess.py`, `src/preprocessing/` | Cleaning, adapters, transformer/shards; code bảng và flow pilot | Sampler block/component, benchmark mới, padding/mask và common-target contract chưa mặc nhiên được đáp ứng |
+| Notebook/artifacts baseline cũ | Utilities, cấu trúc log/predictions | Sửa loader/config; train lại trên benchmark mới, không tái dùng điểm benchmark cũ |
+| Dependencies | EDA, scikit-learn/XGBoost được khai báo trong requirements | Kiểm tra môi trường thực, bổ sung/pin PyTorch và lock Linux riêng |
+| TCN và Linux detector | Thiết kế trong 05/10 | CLI/model/service/parity cần triển khai và nghiệm thu bằng bằng chứng |
 
-**Tiền xử lý hiện tại:** một pipeline duy nhất tại `src/preprocessing/pipeline.py`, đọc CSV raw và chia phân tầng theo nhóm predictor. Feature xuất shard NumPy đã impute/encode, chưa scale; metadata và transformer riêng. Đã kiểm thử fixture và CLI/loader, chưa xác nhận full-run hay temporal protocol. Xem [cấu trúc và cách chạy](../notes/preprocessing.md).
+Đây không phải kiểm kê nghiệm thu code chi tiết. Sự tồn tại của tài liệu hoặc cờ `--mode flow-sequence` không chứng minh pipeline hiện tại tạo đúng protocol mới. Kết quả EDA/pilot/tabular cũ giữ làm lịch sử, ghi rõ source/run và không trộn với kết quả mới.
 
-Tài liệu này không sửa code và không chạy huấn luyện. Các đầu ra và script chưa tồn tại bên dưới là hợp đồng triển khai, không phải kết quả đã tạo.
+## 5. Đầu ra và cổng chuyển bước
 
-## 5. Cấu trúc đầu ra đề xuất
+Benchmark chính ở `data/processed/<dataset>/benchmark_200k/<run_id>/`, gồm .npy shards, metadata CSV, SQLite manifest, transformer/schema/mapping, common targets, reports và marker `COMPLETED` chỉ khi checks đạt. Mỗi dataset freeze một run chính; đổi dữ liệu sau freeze tạo run ID mới và train lại mọi model liên quan.
 
-```text
-docs/                                  # Quy trình và tiêu chí
-data/raw/cicddos2019/                   # CSV/PCAP bộ thứ nhất
-data/raw/cicids2017/                    # CSV/PCAP bộ thứ hai
-data/manifests/<dataset>/               # Nguồn, checksum, schema, nhãn
-data/interim/<dataset>/<protocol>/      # Metadata, split, bản ghi làm sạch
-data/processed/<dataset>/<protocol>/    # Features, windows, transformers
-configs/<dataset>/<protocol>/          # Cấu hình đã khóa
-artifacts/<dataset>/<protocol>/<run>/   # Model, logs, predictions, metrics
-reports/<dataset>/<protocol>/          # EDA, bảng, hình và kết luận
-```
+1. **Nguồn/EDA:** manifest/hash/encoding, nhãn, timestamp/precision/duration, quality decisions; full counts và mẫu biểu đồ được phân biệt.
+2. **Feature contract:** kiểm chứng sớm trên PCAP nhỏ, feature giữ lại có đường tính Linux tương thích.
+3. **Preprocess:** counts/coverage, group isolation, train-only transforms, common targets, padding/mask và finite feature assertions đạt.
+4. **Train/validation:** đủ năm flow-only + RF/XGBoost-history và A0/A1/A2 trên cả hai dataset; budget, validation lựa chọn và artifacts đã khóa.
+5. **Test:** IDs/y khớp, bảng riêng dataset, Delta/ablation/tài nguyên và kết luận không vượt bằng chứng.
+6. **Linux:** inference parity Windows–Linux, extractor offline–replay/live và CSV compatibility; replay, service/lab và logs đạt theo scope.
+7. **Bàn giao:** ma trận R-ID có trạng thái/bằng chứng; Gaussian/graph không bị bỏ âm thầm; dashboard/auto-block làm sau.
 
-`dataset` nhận `cicddos2019` hoặc `cicids2017`; `protocol` phân biệt temporal/group và row-split phụ. Không ghi đè thư mục kết quả cũ khi thay đổi protocol.
-
-## 6. Cổng nghiệm thu trước khi chuyển giai đoạn
-
-1. **Dữ liệu:** có nguồn, hash, nhãn gốc, phạm vi đầy đủ/subset và quyền sử dụng.
-2. **EDA:** có hỗ trợ lớp theo split dự kiến, metadata thời gian dùng được và danh sách vấn đề chất lượng.
-3. **Xử lý:** không trùng flow/nhóm cần cô lập giữa các split; không cửa sổ cắt qua biên; preprocessing fit trên train.
-4. **Baseline:** đủ năm mô hình, cùng tập đích, tuning có log và cùng ngân sách đã công bố.
-5. **TCN:** có TCN gốc, mở rộng và ablation; model tốt nhất chọn bằng validation.
-6. **Đánh giá:** test cố định, đủ kết quả đa lớp và kết luận riêng cho cả hai dataset. CI là khuyến nghị bổ sung. Nếu chưa vượt baseline, ghi **chưa đạt** và giải thích bằng chứng.
-7. **Pipeline kế thừa:** có PCAP → features; Gaussian, botnet và realtime/lab được theo dõi bằng ma trận yêu cầu, ghi rõ hoàn thành/chưa làm/chờ xác nhận phạm vi. Dashboard và tự động chặn IP là tùy chọn nâng cao.
+Các tên output/script dự kiến là hợp đồng triển khai, không phải lệnh đã tồn tại hoặc kết quả đã tạo. [Báo cáo cũ](report.md) giữ giá trị theo nguồn/run của nó, không thay báo cáo thực nghiệm benchmark mới.

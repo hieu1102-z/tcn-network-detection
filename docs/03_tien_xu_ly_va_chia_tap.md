@@ -1,124 +1,126 @@
-# Giai đoạn 3 — Tiền xử lý, chia tập và tạo chuỗi
+# Giai đoạn 3 — Hai benchmark 200.000 flow, chia nhóm và tạo chuỗi
 
-## 1. Mục tiêu, input và output
+Cập nhật 12/11/2026 theo [kế hoạch triển khai](../private/plan/master-plan-200k-tcn-linux.md). Đây là hợp đồng thiết kế mới, chưa xác nhận CLI hiện tại đã triển khai đủ. Các cap theo lớp của benchmark bảng cũ và temporal pilot không còn là protocol chính.
 
-**Input:** raw đã khóa, manifest, mapping nhãn, quyết định EDA và metadata thời gian/nhóm.
+## 1. Mục tiêu và hợp đồng dữ liệu
 
-**Output:** `split_manifest.parquet`, `feature_schema.json`, `label_mapping.json`, `preprocessor.pkl`, `windows_manifest.parquet`, các mảng feature/nhãn và `preprocessing_report.md` theo dataset/protocol. Parquet và deep learning cần bổ sung thư viện khi triển khai; không phải đầu ra hiện có.
+Tạo hai benchmark độc lập: `cicddos2019` và `cicids2017`. Mỗi benchmark gồm **khoảng 200.000 flow nguồn duy nhất**, tổng train + validation + test, mục tiêu 140.000/30.000/30.000. Cho phép lệch khoảng 2% nếu khả thi để giữ nguyên nhóm; báo counts thực, không bỏ riêng lớp hiếm để ép số.
 
-Nguyên tắc: **xác định split trước → fit trên train → transform từng split → tạo cửa sổ trong từng split**. Mỗi bước có cấu hình và log số bản ghi trước/sau.
+Mỗi flow vừa được lưu một lần vừa là một target dự đoán. Baseline flow-only, RF/XGBoost-history và TCN có **cùng train/validation/test IDs và nhãn**. Lịch sử TCN chỉ lấy trong benchmark này, không thêm flow raw ngoài 200.000 dòng. Một benchmark có nhiều loader, không tạo bộ dữ liệu riêng cho từng model.
 
-## 2. Bảng dữ liệu và định danh
+Đa lớp là bài toán chính: BENIGN và các nhãn thực có trong phạm vi nguồn, dự kiến K=13 với CICDDoS2019, K=15 với CICIDS2017; phải kiểm chứng và khóa mapping thực tế. Binary là kết quả phụ. Không gộp/bỏ lớp hoặc chuyển binary âm thầm khi thiếu support.
 
-Tách dữ liệu thành hai phần:
+**Luồng thực hiện:** khóa nguồn và feature contract → cleaning cố định → index metadata → chọn nguyên block → chia nguyên component → fit transformer train-only → xuất .npy → dựng window theo batch.
 
-| Phần | Trường ví dụ | Có đưa vào X không? |
+## 2. Metadata, thời gian và feature contract
+
+| Phần | Nội dung | Vai trò |
 | --- | --- | --- |
-| Metadata | row_id, source_hash, capture_id, timestamp, availability_time, group_id, split | Không |
-| Định danh mạng | IP nguồn/đích, Flow ID | Dùng dựng nhóm và kiểm toán; không dùng trực tiếp |
-| Feature | Duration, packet/byte statistics, IAT, flags, protocol, port | Theo schema được khóa trên train |
-| Nhãn | label_raw, label_canonical, label_binary | Chỉ là y, không nằm trong feature |
+| Metadata nguồn | row_id, source hash, raw record index, capture_id | Truy vết; không vào X |
+| Metadata mạng/thời gian | src/dst IP, Flow ID nếu có, timestamp gốc/chuẩn hóa, precision, end estimate | Nhóm và sắp thứ tự; không vào X |
+| Metadata benchmark | block/component/segment/split, shard/local offset | Sampling, isolation và loader |
+| Predictors | Duration, packet/byte statistics, IAT, flags, Protocol, port theo allowlist | X sau biến đổi train-only |
+| Nhãn | raw/canonical label, multiclass ID, binary label | Chỉ y |
 
-`availability_time` là lúc flow hoàn tất, ước tính từ start time + duration chỉ sau khi xác minh ý nghĩa và đơn vị hai cột. Với pipeline phát hiện sau flow, sắp xếp theo lúc thông tin flow trở nên khả dụng. Sắp theo start time rồi dùng toàn bộ thống kê của flow có thể sử dụng thông tin chưa có tại thời điểm dự đoán.
+`row_id = source_sha256:raw_record_index`, tạo trước mọi lọc/sort. Record index là chỉ số bản ghi CSV gốc được reader xác định nhất quán, không phải vị trí sau khi drop row.
 
-## 3. Protocol chia tập chính
+Ước tính thứ tự flow hoàn tất từ start timestamp + duration **sau khi xác minh format, AM/PM, ngày/capture và đơn vị**. Lưu quy tắc theo nguồn; không sửa giờ hoặc gán UTC theo suy đoán. Timestamp thô và tie-break bằng source hash/index chỉ tạo thứ tự tái lập, không chứng nhận đúng thứ tự hoàn tất thực tế. Không khôi phục toàn bộ timestamp từ PCAP trên đường xử lý nhanh này.
 
-### 3.1. Temporal/group holdout trong từng dataset
+Chốt `deployable_feature_contract.json` trước train: tên/thứ tự, dtype, đơn vị, forward/backward, byte semantics, ddof, missing policy và thời điểm khả dụng. Prototype một PCAP nhỏ bằng extractor Linux; loại feature không tái lập được **trước freeze**. Không mặc định tất cả cột của CSV đều dùng được khi deploy; xem [07](07_pcap_va_trich_xuat_dac_trung.md) và [10](10_trien_khai_realtime_linux.md).
 
-1. Xác định capture độc lập và các phiên thời gian. Khóa nhóm cửa sổ đề xuất là `(capture_id, destination_host, session_id)`; session tách khi gián đoạn vượt G, với G được chọn từ train. Không dùng nhãn để chia session.
-2. Chọn các block thời gian liên tiếp theo thứ tự: train sớm nhất, validation kế tiếp, test muộn nhất. Tỷ lệ 70/15/15 là mốc dự toán, không phải yêu cầu chính xác theo từng dòng.
-3. Các block là đơn vị chia; không chia ngẫu nhiên flow trong cùng sự kiện ngắn. Một host có thể xuất hiện ở nhiều thời điểm: protocol này đo tổng quát hóa theo thời gian, không mặc nhiên đo tới host mới.
-4. Có thể tách một chuỗi host tại biên split để tạo các `segment_id` riêng; không cửa sổ nào dùng flow ngoài segment của nó. Nếu tuyên bố session/group holdout, toàn session/group phải nằm trong đúng một split.
-5. Purge các flow có khoảng tồn tại cắt qua mốc chia; thêm khoảng cách thời gian (embargo) tối thiểu bằng horizon lịch sử tối đa H giữa hai tập. Mọi cửa sổ phải có độ dài thời gian không quá H. Chọn và lưu H, G cùng đơn vị từ train trước tuning.
-6. Kiểm tra support của từng lớp trong mỗi split và khả năng tạo cửa sổ. Nếu một lớp chỉ nằm ở một block, chưa đủ điều kiện closed-set đa lớp; sửa protocol trước huấn luyện hoặc báo riêng open-set. Không chuyển sang binary để thay thế kết quả đa lớp còn thiếu.
-7. Nếu temporal split không đủ support, thiết kế **group holdout theo các phiên độc lập** có hỗ trợ lớp, công bố đó là protocol khác và giới hạn suy luận. Không chuyển sang random row split rồi giữ tên temporal.
+## 3. Cleaning và index nhanh
 
-Mọi mốc chia và file inclusion được khóa trước huấn luyện. Chỉ dùng thông tin nhãn tổng quan để xác minh protocol có thể đánh giá; không thử nhiều split rồi chọn split có TCN tốt nhất.
+1. Khóa source manifest/hash, encoding, alias cột/nhãn. CICIDS2017 dùng cp1252 khi phù hợp bytes nguồn; CICDDoS2019 khóa encoding sau đọc strict. Không decode replacement để che lỗi nhãn.
+2. Quét chunk 50.000–100.000 dòng, giảm khi RAM không đủ. Bỏ record toàn rỗng; nhãn thiếu/lạ cách ly hoặc fail có thống kê.
+3. Duration âm/không parse/không hữu hạn: cách ly theo reason; duration 0 giữ. Rate vô cực chuyển missing, ghi count. Port ngoài miền, numeric parse failure và overflow float32 có policy/log theo lớp.
+4. Không abs hoặc xóa mọi feature âm nếu chưa rõ semantics. Chưa fit median, encoder, cột hằng hay scaler tại đây.
+5. Tạo index gọn trên đĩa: source/index, capture, host đích, start/end estimate, precision, y và fingerprint cần thiết. **Không ghi toàn bộ vector feature của 50 triệu flow vào SQLite.** Có thể gộp counts chất lượng/EDA vào lượt này.
+6. Chỉ tái dùng index khi source hashes, schema, cleaning/time rules tương thích; không kế thừa split cũ mặc định. Log chi phí tạo index và lượt đọc raw.
 
-### 3.2. Protocol bổ sung
+Cùng predictor nhưng khác nhãn chưa chứng minh nhãn nguồn sai: giữ nhãn, gom cùng component để chia tập. Duplicate thu thập chỉ loại khi có bằng chứng metadata/provenance và quy tắc rõ; không xóa flow hợp lệ chỉ vì cùng thống kê.
 
-- **Official train/test:** với CICDDoS2019, chỉ dùng khi xác minh được file tương ứng từ nguồn tải; lấy validation từ phần train bằng block/group. Ghi nhận khác biệt nhãn và lớp chưa thấy.
-- **Random row split:** chỉ là đối chứng với pipeline cũ. Không dùng cửa sổ lấy từ row ngẫu nhiên để chứng minh lợi ích thời gian.
-- **Host/session unseen:** nếu đủ nhóm, giữ nguyên nhóm ở một split để đo khả năng khái quát khác với temporal holdout.
+## 4. Chọn nguyên block liên tục để thu gọn
 
-Các protocol có bảng kết quả riêng. Không so baseline của protocol A với TCN của protocol B.
+1. Sort metadata toàn cục theo capture/host đích/end estimate, tie-break source hash/index; không coi các chunk được sort riêng là toàn nguồn đã sorted.
+2. Tách session khi gap > G. Cấu hình khởi đầu **G=120 giây, H=600 giây, L=16**, khóa trước train. Chỉ khác giữa dataset khi có lý do metadata được công bố.
+3. Cắt block tối đa **64 flow thực**, cùng capture/host/session; tách thêm segment khi span vượt H. Không dùng nhãn để cắt block hoặc nối các block được chọn độc lập thành history.
+4. Tính histogram nhãn theo block. Seed 42, chọn nguyên block theo quota công bố trước: giữ block mang lớp ít khi còn ngân sách; lớp phổ biến phân bổ theo `sqrt(count)` và cap. Mục tiêu BENIGN khoảng 40.000–60.000 là định hướng lấy mẫu, không phải ràng buộc sửa nhãn.
+5. Block nhiều nhãn không bị tách riêng row để đạt quota. Lưu quota mong muốn/thực tế, số host/capture/block và phân bố trước/sau chọn.
 
-## 4. Làm sạch và biến đổi
+Đây là **benchmark phân tầng theo lớp**, không giữ nguyên tỷ lệ raw. EDA phải trình bày cả hai phân bố. Không diễn giải accuracy/FPR của benchmark như ước lượng trực tiếp trên traffic vận hành.
 
-1. Chuẩn hóa schema, nhãn theo mapping tường minh; nhãn trống/lạ làm fail hoặc cách ly có lý do. Cùng predictor nhưng khác nhãn chưa chứng minh nhãn nguồn sai: giữ từng nhãn, đánh dấu nhóm nhiều nhãn và giữ nhóm cùng split. Chỉ sửa/cách ly mâu thuẫn nguồn khi có bằng chứng độc lập, không chọn majority label.
-2. Nhận diện duplicate thu thập bằng metadata và dấu vết nguồn trước split; cố định quy tắc giữ bản xuất hiện sớm nhất hoặc cô lập cả nhóm duplicate. Kiểm tra giao cắt split sau chia. Không xóa flow hợp lệ chỉ vì feature giống nhau.
-3. Loại label/ID khỏi X, inf → NaN; ép kiểu có log lỗi. Cột hằng, all-missing hoặc near-constant được quyết định trên train; giữ schema cố định ở validation/test.
-4. Fit median imputer trên train. Nếu lấy mẫu train để fit do dữ liệu lớn, dùng reservoir/mẫu có seed và ghi kích thước, phân bố; không dùng mặc định các dòng đầu như đại diện toàn train.
-5. Tùy chọn log1p cho feature không âm và đuôi dài; clipping quantile chỉ học trên train. Không clipping vô điều kiện khiến mất tín hiệu tấn công.
-6. SVM/KNN/TCN dùng StandardScaler hoặc RobustScaler fit trên train. DT/RF/XGBoost có thể dùng feature đã impute chưa scale; báo khác biệt preprocessing cho từng model.
-7. Protocol là biến phân loại, cân nhắc one-hot có xử lý unknown; port có thể giữ dạng số hoặc nhóm theo miền đã khai báo. Không dùng LabelEncoder tùy ý tạo thứ tự giả cho biến phân loại. Sau encoding phải có danh sách feature và thứ tự cố định.
-8. Tính class weight từ train: `w_c = N_train / (K * n_c_train)`. Đây là giá trị khởi đầu, có thể gây trọng số rất lớn; kiểm tra và tuning chỉ trên validation.
-9. Không resample validation/test. Với chuỗi, ưu tiên weighted loss hoặc sampling cửa sổ train, tránh SMOTE tạo flow tổng hợp rồi giả lập thứ tự thời gian.
+## 5. Protocol chính: group split trong phạm vi capture
 
-Nguồn nguyên tắc tránh leakage: [scikit-learn — Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html).
+1. Từ các block ứng viên, chuẩn hóa predictor float32 + categorical Protocol trước learned transform để tạo fingerprint; thống nhất NaN và signed zero.
+2. Nối các block chứa cùng predictor fingerprint thành **component**, kể cả component nhiều nhãn. Fingerprint-equivalence phục vụ isolation, không tự chứng minh cùng sự kiện mạng.
+3. Chia nguyên component gần 70/15/15 theo histogram nhãn, seed 42. Mỗi block/component thuộc đúng một split; không random split các window chồng lấn.
+4. Báo component lớn, số nhóm độc lập từng lớp và counts thực. Nếu coverage/ngân sách không đồng thời thỏa, điều chỉnh sampling bằng policy dữ liệu đã công bố trước train; không chọn split theo điểm TCN.
+5. Test có lớp vắng train thì không đủ điều kiện gọi closed-set cho phạm vi đó. Thiếu support của lớp trong validation/test phải báo rõ; không tạo mẫu giả hoặc oversample hai split này.
+6. Khóa common targets và manifest sau kiểm tra; không resample theo model. Không đặt ngưỡng ≥20 mẫu/lớp như yêu cầu của thầy.
 
-## 5. Tạo chuỗi TCN và các mẫu baseline tương ứng
+**Giới hạn:** protocol đo trên các nhóm của capture sẵn có; không phải train quá khứ → test tương lai, unseen host hoặc unseen attack event. Các block khác split có thể gần nhau/chồng thời gian và còn tương quan sự kiện. Grouping predictor không loại được mọi liên hệ đó. Không áp blanket embargo H rồi gọi đây là temporal holdout. Temporal/official/unseen-event holdout là protocol bổ sung riêng nếu được yêu cầu, không trộn bảng kết quả với benchmark chính.
 
-### 5.1. Hợp đồng cửa sổ
+## 6. Fit train-only và lưu .npy
 
-- Bắt đầu với L = 32 flow; khảo sát L ∈ {16, 32, 64} trên train/validation.
-- Sắp tăng theo `availability_time`, dùng row_id làm tie-break đã định nghĩa; ghi giới hạn nếu timestamp quá thô để xác định thứ tự.
-- Cửa sổ `W_t = [x_(t-L+1), ..., x_t]` trong cùng segment và split, khoảng thời gian không vượt H.
-- Nhãn `y_t` là nhãn **flow cuối**, không lấy majority label hay nhãn ở tương lai.
-- Dùng stride = 1 làm khởi điểm; được phép chồng lấn trong cùng split, tuyệt đối không qua biên.
-- Chính sách chính: bỏ các điểm chưa đủ lịch sử; lưu `excluded_reason` và tỷ lệ bị bỏ theo lớp. Padding có mask là ablation riêng nếu cần tăng coverage.
-- Nếu tuning L, dùng tập flow đích đủ điều kiện cho **L_max = 64** và H/G đã khóa để mọi ứng viên dự đoán cùng row_id. Không để validation/test của model L=16 và L=64 khác nhau.
+1. Đọc lại raw theo chunk/usecols, chỉ lấy offsets đã khóa. CSV vẫn có thể cần scan hết nguồn; không hứa chi phí như chỉ đọc file 200.000 dòng.
+2. Fit median imputer, Protocol encoder unknown-safe, all-missing/constant filter và scaler trên **toàn bộ train flows**. Không chọn train subset lần hai. Mọi quyết định học từ dữ liệu chỉ dùng train.
+3. Lưu một bản feature imputed/encoded **chưa scale**, float32 `[n,F]`, shard 25.000–50.000 flow. DT/RF/XGBoost đọc trực tiếp; LinearSVC/KNN/TCN áp scaler đã lưu khi đọc.
+4. Không resample validation/test. Nếu cần xử lý mất cân bằng, dùng class/sample weights học từ train theo [04](04_mo_hinh_baseline.md)/[05](05_tcn_mo_rong.md), không SMOTE rồi giả lập thứ tự flow.
 
-Tensor NumPy thường ở dạng `[N, L, F]`; với `Conv1d` PyTorch chuyển thành `[N, F, L]`. `y` dạng `[N]`; logits nhị phân `[N]` hoặc `[N, 1]` phải thống nhất trong loss.
-
-Với bài toán chính đa lớp, `y` là integer ID trong `[0,K-1]`, logits `[N,K]`, không one-hot y khi dùng cross-entropy chuẩn. Cố định mapping gồm BENIGN và các loại tấn công, thứ tự score columns, K và hash mapping trong mọi model bundle. Không dùng quy tắc tên file thay nhãn gốc.
-
-Với realtime, lưu thêm `feature_mode=completed_flow|timeout_flow|snapshot`, timeout, window duration, stride, hướng flow và extractor version. Track snapshot phải trích feature tại từng thời điểm có sẵn và có nhãn tương ứng; không tái sử dụng full-flow features làm dữ liệu phát hiện sớm. Chi tiết tại [tài liệu PCAP](07_pcap_va_trich_xuat_dac_trung.md).
-
-### 5.2. Đối chứng công bằng
-
-| Track | Input mô hình | y và test IDs |
-| --- | --- | --- |
-| Flow-only baseline | Feature `x_t` của flow cuối | Cùng y_t, cùng target_row_id với TCN |
-| History baseline — bắt buộc để kết luận lợi ích kiến trúc | Feature flow cuối + mean/std/min/max của feature trong W_t + độ dài thời gian cửa sổ | Cùng W_t, cùng y_t và target_row_id |
-| TCN gốc/mở rộng | Toàn bộ chuỗi W_t | Cùng W_t, cùng y_t và target_row_id |
-
-History features chỉ tổng hợp thông tin có trong W_t; không gồm nhãn. Có thể thử flatten cửa sổ như đối chứng bổ sung nhưng cần dự toán RAM. Nếu TCN chỉ thắng flow-only và thua history baseline, kết luận là lợi ích của lịch sử, chưa chứng minh ưu thế kiến trúc.
-
-Tập test đầy đủ flow có thể được đánh giá phụ cho flow-only baseline, nhưng không đưa điểm đó vào bảng so sánh chính với TCN trên tập đã lọc lịch sử.
-
-## 6. Metadata và kiểm tra cần có
-
-`windows_manifest` chứa `window_id`, `target_row_id`, `segment_id`, `split`, `start_time`, `end_time`, `history_row_ids` hoặc tham chiếu offset, `y`. `split_manifest` chứa toàn bộ row_id và lý do loại.
-
-Các assertion cần triển khai trước train:
-
-- Không có raw row_id dùng ở nhiều split, kể cả flow chỉ làm lịch sử.
-- Không duplicate thu thập hoặc group bắt buộc cô lập giao cắt split.
-- Mỗi cửa sổ cùng split/segment, đúng thứ tự và không chứa flow tương lai.
-- Không label/ID trong X; feature hữu hạn sau transform, schema và thứ tự đồng nhất.
-- Transformer fit bằng train IDs; class weight chỉ tính trên train labels.
-- Mọi model có đúng cùng danh sách target_row_id cho bảng chính.
-- Đối soát số dòng trước/sau và coverage từng lớp sau windowing.
-
-## 7. Pipeline hiện có và phần temporal cần bổ sung
-
-`src/preprocess.py` gọi pipeline chính trong `src/preprocessing/pipeline.py`: đọc CSV raw theo chunk, mapping nhãn có kiểm tra, cleaning theo EDA, chuẩn hóa float32 trước nhóm, giữ port có kiểm tra miền, chia nguyên nhóm theo histogram nhãn qua `splitting.py`, chọn training subset và fit transformer trên toàn subset. Metadata giữ riêng khỏi X. Nhóm nhiều nhãn được giữ nguyên và báo cáo; không quarantine mặc định. Trùng sau các phép chiếu train-only được ghi chẩn đoán riêng, không đồng nhất với raw duplicate.
-
-Đầu ra là feature shard NumPy đã impute/encode chưa scale, metadata CSV, manifest SQLite và transformer dùng chung cho loader. Đây là track bảng theo nhóm predictor, chưa phải temporal/capture holdout. Các mục temporal/windowing phía trên là thiết kế cần bổ sung sau khi xác minh metadata, không phải tính năng đã triển khai.
-
-Pilot track bảng từ thư mục gốc dự án:
-
-```powershell
-python src/preprocess.py --dataset cicddos2019 --nrows 10000 --chunk 1000 --train-budget 5000 --rare-class-policy train-only
+```text
+data/processed/<dataset>/benchmark_200k/<run_id>/
+  run_config.json
+  source_manifest.json
+  feature_schema.json
+  label_mapping.json
+  preprocessor.pkl
+  shards.csv
+  flow_shards/
+    features_000000.npy
+    metadata_000000.csv
+  manifest.sqlite
+  common_targets.csv
+  reports/
+    cleaning_summary.csv
+    sampling_summary.csv
+    split_support.csv
+    history_coverage.csv
+    leakage_checks.json
+    preprocessing_report.md
+  COMPLETED
 ```
 
-Mỗi lần chạy tạo thư mục run mới, không ghi đè run trước. Pilot head/file không đại diện toàn dataset; `train-only` cho lớp ít nhóm phải được báo là thiếu heldout support. Hướng dẫn chạy/loader và cấu trúc thực tế tại [notes/preprocessing.md](../notes/preprocessing.md); phạm vi môn học tại [private/plan](../private/plan/README.md).
+Manifest chứa y integer, metadata và tham chiếu history offsets; có thể cache `y_<split>.npy` sau đối soát. Không lưu thêm full tensor chồng lấn `[200000,16,F]`. CSV train/validation/test nếu xuất để xem chỉ là bản đọc được của cùng IDs/features, không phải benchmark thứ hai.
 
-## 8. Điều kiện nghiệm thu
+## 7. Một window cho mỗi flow: padding + mask
 
-Có báo cáo tất cả assertion, hash split/windows/schema/transformers, counts mỗi lớp trước/sau tạo chuỗi và cấu hình H/G/L. Không dùng processed CSV cũ đã mất metadata để dựng lại trục thời gian bằng vị trí dòng.
+- Với target t, lấy tối đa 15 flow trước + chính nó, cùng block/segment/split, gap ≤ G, span ≤ H. Nhãn là **flow cuối**, không majority vote hoặc nhãn tương lai.
+- Có m flow thực thì left-pad `L-m` token; mask false ở padding, true ở token thật. Target luôn ở vị trí cuối và hợp lệ. **Không bỏ warm-up targets** trong protocol chính.
+- TCN loader trả X `[B,F,16]`, mask `[B,16]`, y `[B]`, target IDs. Không suy mask từ X=0.
+- Scale token thật rồi padding bằng zero trong không gian model; không đưa padding qua imputer như flow thật. Zero lại hidden padding sau projection/block; attention loại token padding khỏi softmax.
+- Singleton hợp lệ, không window toàn padding. Báo valid_length 1–16, span và metric theo valid length; không đồng nhất mọi target với 16 flow lịch sử thật.
+- Chỉ shuffle thứ tự train targets, không shuffle timestep. Label/ID/IP/tên file không vào X.
 
-## 9. Cấu hình thực thi benchmark hiện tại
+Timestamp precision có thể làm flow thực cùng mốc thời gian; tie-break đã khóa không chứng nhận strict event-time causality. Conv causal theo thứ tự tensor và causal theo thời gian vật lý là hai kiểm tra khác nhau.
 
-Track bảng môn học dùng benchmark trước grouping: CICIDS2017 tối đa 10.000 dòng hợp lệ/lớp; CICDDoS2019 tối đa 8.000/lớp. Lớp dưới cap giữ toàn bộ dòng hợp lệ. Seed 42, split nguyên nhóm khoảng 70/15/15 và `--train-budget all` để fit/xuất toàn bộ train, không lấy train subset lần hai. Counts dự kiến tối đa theo EDA là 79.323 và 96.439; counts/split thực tế ghi trong report. Phân bố benchmark khác raw; không suy thành temporal holdout hoặc chuỗi TCN. Cấu hình mới chưa chạy dữ liệu thật. Lệnh thực thi tại [hướng dẫn](../notes/preprocessing.md), mục 8–9; các ngân sách khác trong tài liệu là tùy chọn.
+## 8. Ba cách đọc chung benchmark
+
+| Track | Input | IDs/y/split |
+| --- | --- | --- |
+| Năm baseline flow-only | Feature của target `[B,F]` | Cùng toàn bộ common targets |
+| RF-history, XGBoost-history | `last + mean + std + min + max + span_seconds + valid_count`, `[B,5F+2]` | Cùng window/mask và common targets |
+| TCN A0/A1/A2 | Window `[B,F,16]` và mask | Cùng window/mask và common targets |
+
+History vector tính từ feature chưa scale; aggregates bỏ padding, std ddof=0; singleton std=0, span=0, count=1. Nếu thêm model history cần scaling thì fit scaler riêng trên history train; scaler F chiều không áp lên vector 5F+2.
+
+**RF-history và XGBoost-history bắt buộc theo phương pháp dự án trên cả hai dataset**, không phải yêu cầu mới được xác nhận từ thầy. Chúng kiểm tra việc sử dụng cùng nguồn lịch sử dưới dạng thống kê; không bao phủ mọi cách biểu diễn chuỗi. Chi tiết nghiệm thu tại [04](04_mo_hinh_baseline.md).
+
+## 9. Cổng nghiệm thu và trạng thái code
+
+- Khoảng 200.000 unique flow IDs/dataset; counts train + validation + test khớp tổng thực; mỗi row đúng một target.
+- Không row ID/component cần cô lập giao split; history chỉ từ benchmark, cùng block/segment/split, đúng thứ tự G/H.
+- Flow-only/history/TCN có cùng IDs, y, mapping; mask và aggregates đúng, không future/label leakage, feature hữu hạn.
+- Transformer fit train-only; hashes config/sources/schema/split/windows, shard checksums và support từng lớp được lưu.
+- Báo cleaned/selected/excluded, raw/benchmark proportions, valid length và giới hạn within-capture; lỗi không ghi `COMPLETED`.
+
+`src/preprocess.py`, `src/preprocessing/pipeline.py`, `flow_sequence.py`, `window_selection.py` có các phần bảng/pilot chuỗi cũ có thể tái dùng sau đối chiếu. **Lệnh `--mode flow-sequence` hiện có không tự chứng minh đã đáp ứng sampler block/component, 200k common targets và padding/mask mới.** Các kết quả bảng/pilot trước đây giữ làm lịch sử; không dùng baseline cũ thay kết quả benchmark mới. Cần triển khai config/loader mới, pilot 5.000–10.000 flow rồi freeze một run chính/dataset. Thay dữ liệu sau freeze phải đổi run ID và train lại mọi model liên quan.

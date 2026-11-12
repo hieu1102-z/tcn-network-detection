@@ -1,5 +1,7 @@
 # Giai đoạn 2 — EDA và kiểm tra chất lượng dữ liệu
 
+Cập nhật 12/11/2026: EDA phục vụ hai benchmark khoảng 200.000 flow theo [03](03_tien_xu_ly_va_chia_tap.md). Tái dùng báo cáo/audit chỉ khi source hash và schema đúng bản CSV hiện tại; EDA của bản CICIDS2017 thiếu metadata trước đây không thay được EDA bản flow mới.
+
 ## 1. Mục tiêu, input và output
 
 **Mục tiêu:** hiểu dữ liệu, xác định lỗi và chọn protocol chia tập khả thi trước tuning.
@@ -56,9 +58,9 @@ Ví dụ từ [báo cáo EDA final CICDDoS2019](../reports/cicddos2019/eda/all/e
 
 1. Tính flow count/giây hoặc/phút, tỷ lệ nhãn theo thời gian và độ dài các đợt tấn công.
 2. Thử nhóm theo `(capture_id, destination_host)`; IP chỉ làm khóa, không vào feature. Với câu hỏi theo kết nối có thể dùng session/5-tuple nhưng phải đo độ dài nhóm vì một flow thường đã tổng hợp một kết nối.
-3. Xuất số flow/nhóm, median/p95 độ dài nhóm, thời gian gián đoạn và số cửa sổ dự kiến với L = 16, 32, 64.
-4. Kiểm tra tỷ lệ cửa sổ đổi nhãn và tỷ lệ flow mất do thiếu lịch sử; không nhóm theo nhãn hoặc tên file tấn công.
-5. Đánh giá khả năng chia block theo thời gian mà mỗi split vẫn có cả hai lớp.
+3. Xuất số flow/nhóm, gap/span/precision, độ dài nhóm và phân bố valid_length với L=16, G=120 giây, H=600 giây khởi đầu; block tối đa 64 flow, không cắt theo nhãn.
+4. Protocol chính giữ target thiếu history bằng left-padding+mask: báo tỷ lệ singleton/short history và nhãn đổi trong window, không gọi padding là flow thật.
+5. Báo class support và nhóm theo block/component cho split mục tiêu 70/15/15. Đây là group benchmark trong capture, không dùng feasibility temporal cũ để chọn protocol mới.
 
 Một CSV chứa một kịch bản tấn công không tự động là một phiên liên tục. Không nối file theo tên rồi coi là trục thời gian. Nếu thiếu metadata để xác minh thứ tự, dừng track temporal và quay lại lựa chọn bản dữ liệu.
 
@@ -79,13 +81,13 @@ Tạo **báo cáo từng CSV và báo cáo tổng hợp dataset**. Quét toàn b
 Các script theo dataset hiện có hỗ trợ:
 
 ```powershell
-python src/eda-cicddos2019.py --row 0 --chunk 100000 --all
-python src/eda-cicddos2019.py --row 0 --chunk 100000 --file
-python src/eda-cicids2017.py --row 0 --chunk 100000 --all
-python src/eda-cicids2017.py --row 0 --chunk 100000 --file
+python src/eda-cicddos2019.py --row 0 --chunk 100000 --all --output-dir reports/cicddos2019/eda_v2
+python src/eda-cicddos2019.py --row 0 --chunk 100000 --file --output-dir reports/cicddos2019/eda_v2
+python src/eda-cicids2017.py --row 0 --chunk 50000 --all --encoding cp1252 --output-dir reports/cicids2017/eda_v2
+python src/eda-cicids2017.py --row 0 --chunk 50000 --file --encoding cp1252 --output-dir reports/cicids2017/eda_v2
 ```
 
-`--all` ghi báo cáo tại `reports/<dataset>/eda/all/eda_report.md`; `--file` tại `reports/<dataset>/eda/files/<file_stem>/eda_report.md`. Hai chế độ chạy riêng, không ghép flag. Đối chiếu row count và cấu hình trong báo cáo để biết lần chạy đã quét toàn bộ hay chưa. Xem thêm [hướng dẫn chạy hiện có](../notes/huong-dan-chay-eda.md).
+Với output-dir trên, `--all` ghi tại `reports/<dataset>/eda_v2/all/eda_report.md`; `--file` tại `reports/<dataset>/eda_v2/files/<file_stem>/eda_report.md`. Dùng thư mục mới nếu `eda_v2` đã có kết quả cần giữ. Hai chế độ chạy riêng, không ghép flag; ưu tiên `--all` và tái dùng bảng theo file/audit, chỉ chạy thêm `--file` khi cần báo cáo chi tiết chưa có để tránh quét raw lặp lại. Đối chiếu row count và cấu hình trước khi gọi là quét toàn bộ. Xem thêm [hướng dẫn chạy hiện có](../notes/huong-dan-chay-eda.md).
 
 ### 3.2. Khảo sát nhanh bằng script theo dataset
 
@@ -93,10 +95,10 @@ Chạy từ thư mục gốc, trong môi trường đã cài `requirements.txt`:
 
 ```powershell
 python src/eda-cicddos2019.py --row 100000 --chunk 50000 --file --output-dir reports/cicddos2019/eda_sample
-python src/eda-cicids2017.py --row 100000 --chunk 50000 --file --output-dir reports/cicids2017/eda_sample --encoding utf-8-sig
+python src/eda-cicids2017.py --row 100000 --chunk 50000 --file --output-dir reports/cicids2017/eda_sample --encoding cp1252
 ```
 
-Các lệnh này khảo sát **100.000 dòng đầu mỗi CSV**, tạo báo cáo riêng cho từng file. Đây không phải mẫu ngẫu nhiên của toàn dataset. Dùng `--row 0 --chunk 100000` để quét toàn bộ và `--all` để tổng hợp, kiểm tra trùng liên file. Các bảng thời gian và kiểm toán nâng cao ở trên cần triển khai thêm.
+Các lệnh này khảo sát **100.000 dòng đầu mỗi CSV**, tạo báo cáo riêng cho từng file. Đây không phải mẫu ngẫu nhiên của toàn dataset. Dùng `--row 0 --chunk 100000` để quét toàn bộ và `--all` để tổng hợp, kiểm tra trùng liên file. Script `scripts/audit_flow_csv.py` đã có để kiểm toán full CSV theo file: row/label counts, timestamp parse/precision/ranges và duration bất thường. Phân tích block/mask/coverage của protocol mới vẫn cần bổ sung; không coi audit thời gian là learned preprocessing.
 
 `--data-dir` chỉ định thư mục chứa CSV; đối số vị trí là số dòng, không phải đường dẫn file. Không giả định CSV bất kỳ có timestamp/IP; kiểm tra header trước.
 
@@ -118,3 +120,11 @@ Khi đọc chunk, cộng counts bằng streaming; quantile/correlation có thể
 - Theo cặp host–đích, khảo sát inter-connection intervals, mean/std/CV và số lần kết nối để chuẩn bị beaconing. Đều đặn không đủ kết luận botnet vì dịch vụ hợp lệ cũng có thể định kỳ.
 - Theo graph window, thống kê số node/edge, degree và thành phần liên thông; không suy ra topology C2 chỉ từ nhãn Bot.
 - Xác minh độ đầy đủ capture, timestamp, packet loss và các cột không có khi chạy online. Track realtime dùng đặc trưng từ dữ liệu đã khả dụng; các thống kê full-flow chỉ dành cho track flow hoàn tất nếu chưa trích lại snapshot.
+
+## 7. Đầu ra nhanh cần cho benchmark mới
+
+- Gộp full counts/chất lượng vào lượt metadata indexing khi cùng reader/policy; reuse source hashes để tránh quét lại không cần thiết.
+- Thống kê toàn nguồn bằng streaming; quantile/correlation/biểu đồ dùng reservoir có seed, tối đa khoảng 50.000 dòng theo ngân sách; báo rõ mẫu. Không tạo pairplot mọi cột.
+- Sau sampling/split, bổ sung raw → cleaned → selected counts theo lớp/file, quota thực tế, block/component sizes, split support và valid-length/span coverage.
+- Benchmark phân tầng có tỷ lệ khác raw. Validation/test giữ phân bố benchmark đã khóa, không resample theo model; không gọi đó là phân bố traffic tự nhiên.
+- EDA toàn raw phục vụ chất lượng/phạm vi/sampling. Feature selection theo nhãn, imputation/scaling/weighting chỉ học trên train sau khóa split. Các output yêu cầu mới chưa mặc nhiên có đủ trong EDA script hiện tại.

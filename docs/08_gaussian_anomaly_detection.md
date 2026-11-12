@@ -4,7 +4,7 @@
 
 Module R08 kế thừa dự kiến, chuẩn bị để đáp ứng quy trình CNN được dẫn chiếu. Đây là phát hiện bất thường normal-only, không phải Gaussian Naive Bayes phân loại có giám sát.
 
-**Input:** feature flow/host-window đã định nghĩa, split theo capture/time, train BENIGN tin cậy; validation/test có nhãn phục vụ đánh giá.
+**Input:** feature flow/host-window đã định nghĩa, train BENIGN tin cậy; validation/test có nhãn phục vụ đánh giá. Với flow classifier theo kế hoạch 12/11/2026, dùng BENIGN train của cùng benchmark 200k và giữ group split/target IDs theo [03](03_tien_xu_ly_va_chia_tap.md); host-window/capture khác là track riêng, không âm thầm đổi split.
 
 **Output:** `gaussian_model.npz`, preprocessing/schema, score/threshold config, predictions, PR/ROC, confusion matrix binary và phân tích lỗi. Phân biệt label dùng để fit normal với label chỉ dùng chọn ngưỡng/đánh giá.
 
@@ -16,7 +16,7 @@ Module R08 kế thừa dự kiến, chuẩn bị để đáp ứng quy trình CN
 4. Tính anomaly score là negative log-likelihood: `s(x)=0.5 * sum_j[log(2*pi*v_j)+(x_j-mu_j)^2/v_j]`. Score càng lớn càng bất thường. Tính log-domain, không nhân nhiều mật độ gây underflow.
 5. Nếu thử full covariance: regularization/shrinkage và kiểm tra khả nghịch; chọn trên validation. Không thay biến thể sau khi nhìn test.
 6. Chọn threshold bằng validation Macro-F1 hoặc theo FPR mục tiêu đã khóa. Nếu validation không có attack, dùng quantile normal và ghi rõ không tối ưu F1 bằng nhãn attack.
-7. Đánh giá trên toàn test có phân bố tự nhiên; lưu scores liên tục và threshold để tái lập.
+7. Đánh giá trên toàn test đã khóa, không resample theo model; lưu scores liên tục và threshold. Benchmark 200k được lấy mẫu phân tầng nên phân bố test này khác raw/traffic tự nhiên; ghi rõ khi báo metrics.
 
 ## 3. Thang đo và đối chứng
 
