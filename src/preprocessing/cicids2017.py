@@ -11,6 +11,9 @@ LABELS = (
 LABEL_MAPPING = {label: label for label in LABELS}
 # Exact strings observed in the EDA labels table; do not replace arbitrary text.
 LABEL_MAPPING.update({
+    "Web Attack – Brute Force": "Web Attack - Brute Force",
+    "Web Attack – Sql Injection": "Web Attack - Sql Injection",
+    "Web Attack – XSS": "Web Attack - XSS",
     "Web Attack \ufffd Brute Force": "Web Attack - Brute Force",
     "Web Attack \ufffd Sql Injection": "Web Attack - Sql Injection",
     "Web Attack \ufffd XSS": "Web Attack - XSS",
