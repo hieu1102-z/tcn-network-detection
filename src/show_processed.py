@@ -31,6 +31,60 @@ def show_table(frame):
     print(frame.to_string(index=False, max_colwidth=45) if not frame.empty else '(no rows)')
 
 
+def show_benchmark(args):
+    from src.preprocessing.benchmark_200k import iter_benchmark_batches
+    root = args.data_dir
+    config = json.loads((root / 'run_config.json').read_text(encoding='utf-8'))
+    print(f"Dataset: {config['dataset']} | benchmark-200k | within-capture group split")
+    print(f"L={config['sequence_length']} | block={config['block_size']} | padding + explicit mask")
+    for name in ('data_gate.json', 'row_cleaning.json'):
+        path = root / 'reports' / name
+        if path.exists():
+            print(name, path.read_text(encoding='utf-8'))
+    for name in ('sampling_summary.csv', 'split_support.csv', 'history_coverage.csv'):
+        path = root / 'reports' / name
+        if path.exists():
+            print(f'\n{name}')
+            show_table(pd.read_csv(path))
+    if args.summary_only:
+        return
+    names = json.loads((root / 'feature_schema.json').read_text(encoding='utf-8'))['features']
+    chosen = args.features or names[:args.max_columns]
+    if set(chosen)-set(names):
+        raise ValueError('Unknown feature requested')
+    indices = [names.index(n) for n in chosen]
+    target_id = None
+    if args.window_id is not None:
+        with closing(sqlite3.connect((root/'manifest.sqlite').as_uri()+'?mode=ro', uri=True)) as db:
+            row = db.execute('SELECT s.hash,f.record FROM windows w JOIN flows f ON f.id=w.target JOIN sources s ON s.id=f.source WHERE w.id=?', (args.window_id,)).fetchone()
+        if row is None:
+            raise ValueError('Unknown window ID')
+        target_id = f'{row[0]}:{row[1]}'
+    splits = ('train','validation','test') if args.split == 'all' else (args.split,)
+    for split in splits:
+        shown = 0
+        batches = iter_benchmark_batches(root, split, scaled=args.scaled, allow_pilot=True, batch_size=min(args.batch_size,128))
+        try:
+            for x,mask,y,ids in batches:
+                for i,row_id in enumerate(ids):
+                    if target_id and row_id != target_id:
+                        continue
+                    if not target_id and shown >= args.head:
+                        break
+                    print(f'\n{split}: target={row_id}, y={y[i]}, valid_length={int(mask[i].sum())}')
+                    if args.show_window or target_id:
+                        table=pd.DataFrame(x[i,indices,:].T,columns=chosen)
+                        table.insert(0,'valid',mask[i])
+                    else:
+                        table=pd.DataFrame([x[i,indices,-1]],columns=chosen)
+                    show_table(table)
+                    shown += 1
+                if shown and target_id or not target_id and shown >= args.head:
+                    break
+        finally:
+            batches.close()
+
+
 def show_flow(args):
     root = args.data_dir
     config = json.loads((root / 'run_config.json').read_text(encoding='utf-8'))
@@ -197,12 +251,21 @@ def main(argv=None):
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(errors='replace')
     print(f'Run: {args.data_dir}')
-    status = next((name for name in ('FAILED.json', 'COMPLETED', 'PILOT_COMPLETED') if (args.data_dir / name).exists()), 'INCOMPLETE')
+    status = next((name for name in ('FAILED.json', 'OFFLINE_COMPLETED', 'COMPLETED', 'PILOT_COMPLETED') if (args.data_dir / name).exists()), 'INCOMPLETE')
     print(f'Status: {status}')
+    readiness = args.data_dir / 'reports/readiness.json'
+    if readiness.exists():
+        print(readiness.read_text(encoding='utf-8'))
+    if (args.data_dir / 'ESTIMATE_ONLY').exists():
+        print('Disk estimate only; no raw scan, features or trainable benchmark.')
+        print((args.data_dir/'reports/disk_preflight.json').read_text(encoding='utf-8'))
+        return
     if status == 'PILOT_COMPLETED':
         print('Pilot output: inspect class coverage before training.')
     try:
-        if (args.data_dir / 'windows_manifest.sqlite').exists():
+        if (args.data_dir / 'manifest.sqlite').exists() and json.loads((args.data_dir/'run_config.json').read_text(encoding='utf-8')).get('method') in ('within-capture-block-component-200k-v1', 'within-capture-block-component-200k-v2'):
+            show_benchmark(args)
+        elif (args.data_dir / 'windows_manifest.sqlite').exists():
             show_flow(args)
         else:
             show_tabular(args)

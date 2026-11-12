@@ -30,7 +30,12 @@ def train_budget(value):
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", required=True, choices=("cicddos2019", "cicids2017"))
-    parser.add_argument("--mode", choices=("tabular", "flow-sequence"), default="tabular")
+    parser.add_argument("--mode", choices=("tabular", "flow-sequence", "benchmark-200k"), default="tabular")
+    parser.add_argument("--config", type=Path, help="Required JSON contract for benchmark-200k.")
+    parser.add_argument("--pilot", action="store_true", help="Debug benchmark-200k with relaxed evidence/class coverage; offline full runs may use documented provisional features without this flag.")
+    parser.add_argument("--scratch-dir", type=Path, help="benchmark-200k: parent for a unique temporary compact index.")
+    parser.add_argument("--keep-scratch", action="store_true", help="Retain this run's scratch index for debugging (including failures).")
+    parser.add_argument("--estimate-only", action="store_true", help="benchmark-200k: write disk preflight without hashing/scanning raw.")
     parser.add_argument("--total-samples", type=int, default=200_000,
                         help="Flow-sequence target-window budget across all three splits, per dataset.")
     parser.add_argument("--sequence-length", type=int, default=32)
@@ -59,6 +64,19 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--max-rows-per-class", type=int, help="Select a fixed benchmark from valid raw rows before grouping; requires --all-rows.")
     parser.add_argument("--benchmark-dir", type=Path, help="Reuse a completed benchmark without reading raw CSVs again.")
     args = parser.parse_args(argv)
+    if args.mode == "benchmark-200k":
+        if args.config is None:
+            parser.error("benchmark-200k requires --config.")
+        if args.benchmark_dir or args.max_rows_per_class is not None:
+            parser.error("benchmark-200k requires continuous raw CSVs, not a row-sampled cache.")
+        if args.total_samples <= 0:
+            parser.error("--total-samples must be positive.")
+        if args.allow_missing_classes:
+            parser.error("Use --pilot for benchmark-200k; --allow-missing-classes is a legacy option.")
+        if not args.all_rows and not args.pilot and not args.estimate_only:
+            parser.error("Final benchmark requires --all-rows; use --pilot for file heads.")
+    elif args.scratch_dir or args.keep_scratch or args.estimate_only:
+        parser.error("--scratch-dir/--keep-scratch/--estimate-only require benchmark-200k.")
     if args.mode == "flow-sequence":
         if args.benchmark_dir or args.max_rows_per_class is not None:
             parser.error("Flow sequences must use raw continuous flow data, not row-sampled benchmarks.")
@@ -88,7 +106,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
-    if args.mode == "flow-sequence":
+    if args.mode == "benchmark-200k":
+        from src.preprocessing.benchmark_200k import run as run_benchmark
+        output = run_benchmark(args, get_dataset(args.dataset))
+    elif args.mode == "flow-sequence":
         from src.preprocessing.flow_sequence import run as run_flow_sequence
         output = run_flow_sequence(args, get_dataset(args.dataset))
     else:
