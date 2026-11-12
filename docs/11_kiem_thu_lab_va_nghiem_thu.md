@@ -1,5 +1,7 @@
 # Kiểm thử lab và nghiệm thu toàn pipeline
 
+Cập nhật 12/11/2026 theo [03](03_tien_xu_ly_va_chia_tap.md)–[06](06_danh_gia_va_bao_cao.md) và [10](10_trien_khai_realtime_linux.md): nghiệm thu hai benchmark 200k chung classifier, padding/mask và detector flow hoàn tất; không dùng kết quả baseline/pilot cũ thay benchmark mới.
+
 ## 1. Mục tiêu, input và output
 
 Module R11–R12 kế thừa dự kiến. Kiểm chứng trên mạng lab do nhóm quản lý; ghi giới hạn tải và máy đích trước khi chạy. Tài liệu này lập kế hoạch, không tự chạy kịch bản hoặc triển khai vào mạng đang sử dụng.
@@ -41,14 +43,14 @@ Không gọi một nguồn flood là DDoS nhiều nguồn. Không kỳ vọng cl
 | False alerts/hour | Cảnh báo giả sau aggregation / số giờ benign quan sát |
 | Time-to-first-alert | Thời điểm emitted alert đầu khớp − onset; ms hoặc giây ghi rõ |
 | Processing latency | Thời gian xử lý từ mẫu khả dụng đến alert, tách queue/extraction/inference |
-| Coverage | Mẫu/episode đủ lịch sử và feature để đánh giá / tổng phạm vi cần giám sát |
+| Coverage | Mẫu/episode có feature hợp lệ và prediction / tổng phạm vi cần giám sát; báo riêng valid length, reset/drop/error; thiếu đủ L vẫn dự đoán bằng mask |
 | Packet drop rate | Packets mất theo counters đo được / tổng packets theo nguồn counter đã định nghĩa |
 
 Khóa quy tắc khớp alert–event theo time tolerance/endpoints/type trước chạy. Không tính nhiều alert của một episode thành nhiều TP. Với episode không phát hiện, ghi missed/censored, không bỏ khỏi detection rate hoặc chỉ báo mean latency của các episode thành công mà không nêu số bỏ sót. Khi không có false alert vẫn ghi thời lượng benign đo được.
 
 ## 5. So sánh offline, replay và live
 
-Chạy replay trên cùng capture với bundle/feature mode giống offline; so target IDs, feature parity, dự đoán và timing semantics. Live khác phân bố dataset phải báo domain shift. Không đặt accuracy flow offline cạnh event detection rate live rồi gọi đó là chênh accuracy.
+Kiểm chứng riêng ba mức: Windows–Linux inference trên frozen features/windows/masks; extractor offline–replay/live trên cùng PCAP; và compatibility extractor với CSV benchmark theo tài liệu 10. Ghi cả unmatched flows và coverage. CSV replay không thay packet replay/live. Với replay frozen benchmark phải giữ đúng block/reset/mask; stream liên tục có policy hoặc phân bố khác cần báo domain shift và đo riêng. Không đặt accuracy flow offline cạnh event detection rate live rồi gọi đó là chênh accuracy.
 
 Đối với cascade, lưu prediction từng tầng và quyết định cuối. Gaussian gate bỏ sót attack tính FN end-to-end; module graph chưa đủ dữ liệu trả trạng thái riêng. Báo cả classifier độc lập và pipeline hoàn chỉnh để xác định nguồn mất recall.
 
@@ -56,10 +58,13 @@ Chạy replay trên cùng capture với bundle/feature mode giống offline; so 
 
 - [ ] Hai dataset có manifest/version audit, nhãn và phạm vi thực dùng.
 - [ ] EDA từng file và tổng hợp toàn bộ; thống kê chính không chỉ từ đầu file.
-- [ ] Split/preprocessing/windowing tái lập, leakage audit và coverage.
-- [ ] Năm baseline và TCN gốc/mở rộng, kết quả đa lớp và binary riêng.
+- [ ] Hai benchmark khoảng 200.000 unique flow/dataset, counts thực và raw/selected proportions; group/component split và giới hạn within-capture.
+- [ ] Preprocessing train-only, một target/window mỗi flow, mask/valid length, common IDs/y và leakage audit; không history ngoài benchmark.
+- [ ] Đủ năm flow-only (DT/RF/XGBoost/LinearSVC/KNN) và RF-history/XGBoost-history bắt buộc theo phương pháp dự án trên cả hai dataset.
+- [ ] TCN A0/A1/A2 có mask, cùng loss/weights/budget A1–A2, checkpoints/paired predictions và parameter counts; đa lớp và binary riêng.
 - [ ] So sánh cùng test, Delta metric và kết luận đúng bằng chứng.
-- [ ] PCAP → flow/host features, gán nhãn và parity offline–online.
+- [ ] Feature contract khóa trước train; PCAP → flow features, compatibility CSV, parity Windows–Linux và offline–replay/live; gán nhãn độc lập.
+- [ ] Bundle riêng dataset; detector flow hoàn tất, bounded state/queues, systemd và logs, không chờ đủ L; block/reset/late-event policy được công bố.
 - [ ] Gaussian được đánh giá hoặc có quyết định phạm vi được ghi rõ.
 - [ ] Beaconing/graph, centralized/P2P và đối chứng hoặc quyết định phạm vi được ghi rõ.
 - [ ] Linux monitor và ít nhất 2–3 kịch bản nếu thuộc phạm vi cuối cùng.
@@ -70,4 +75,4 @@ Chạy replay trên cùng capture với bundle/feature mode giống offline; so 
 
 Mỗi R-ID trong tài liệu 00 nhận một trong các trạng thái: CHƯA LÀM, ĐANG LÀM, ĐÃ KIỂM CHỨNG, CHƯA ĐẠT hoặc NGOÀI PHẠM VI ĐÃ XÁC NHẬN. Trạng thái cuối phải có ngày/lý do quyết định; “chờ xác nhận” không tương đương được miễn. Không tích checklist từ việc chỉ tạo tài liệu.
 
-Biên tăng 0,005, 5 seed/CI và benchmark tải là khuyến nghị cần phân biệt với yêu cầu giao đề tài. Nếu TCN chưa vượt baseline, vẫn bàn giao đầy đủ số liệu và ghi chưa đạt mục tiêu cải thiện; không chỉnh nhãn/test để tạo kết quả tốt.
+Biên tăng 0,005 và nhiều seed/CI là khuyến nghị cần phân biệt với yêu cầu giao đề tài. Lượt nhanh dùng seed chính 42; báo đúng số seed đã chạy, không yêu cầu 5 seed để coi là hoàn tất lượt này. RF/XGBoost-history là gate phương pháp dự án, tách khỏi yêu cầu nguyên văn của thầy. Độ trễ/tải/drops cần đo cho các tuyên bố detector live theo mục 4 và tài liệu 10. Nếu TCN chưa vượt baseline, vẫn bàn giao đầy đủ số liệu và ghi chưa đạt mục tiêu cải thiện; không chỉnh nhãn/test để tạo kết quả tốt.

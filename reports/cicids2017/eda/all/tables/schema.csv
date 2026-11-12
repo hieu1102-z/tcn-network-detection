@@ -1,5 +1,11 @@
 ﻿,dtype,non_null
+Flow ID,numeric/string,2830743
+Source IP,numeric/string,2830743
+Source Port,numeric,2830743
+Destination IP,numeric/string,2830743
 Destination Port,numeric,2830743
+Protocol,numeric,2830743
+Timestamp,numeric/string,2830743
 Flow Duration,numeric,2830743
 Total Fwd Packets,numeric,2830743
 Total Backward Packets,numeric,2830743
@@ -77,4 +83,4 @@ Idle Mean,numeric,2830743
 Idle Std,numeric,2830743
 Idle Max,numeric,2830743
 Idle Min,numeric,2830743
-Label,string,2830743
+Label,numeric/string,2830743

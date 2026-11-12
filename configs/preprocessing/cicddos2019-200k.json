@@ -1,0 +1,54 @@
+{
+  "dataset": "cicddos2019",
+  "training_scope": "offline_csv",
+  "excluded_labels": {},
+  "numeric_features": [
+    "Flow Duration",
+    "Source Port",
+    "Destination Port",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow Bytes/s",
+    "Flow Packets/s"
+  ],
+  "sequence_length": 16,
+  "block_size": 64,
+  "session_gap_seconds": 120,
+  "horizon_seconds": 600,
+  "shard_rows": 25000,
+  "time_rule": "cicddos-local-20181201-v1",
+  "time_validation": {
+    "status": "accepted_approximate",
+    "evidence": [
+      "private/note/full-preprocess-verification-20261112/report.md",
+      "private/note/timestamp-source-verification-20261111.md",
+      "private/note/archive-capture-verification-20261111.md"
+    ],
+    "scope": "User accepted the documented CSV approximate-time policy on 2026-11-12; this is not exact-clock verification."
+  },
+  "feature_validation": {
+    "status": "provisional",
+    "evidence": [
+      "private/note/full-preprocess-verification-20261112/report.md"
+    ],
+    "scope": "SYN/ACK flag counts removed. Remaining candidates still require Linux PCAP extractor parity before final."
+  },
+  "notes": "CSV approximate-time benchmark accepted; 13 numeric candidates plus Protocol. Linux feature parity is pending. Compact v2 scratch, selected-only fingerprints; CLI controls target rows/seed/ratios.",
+  "time_semantics": {
+    "ordering": "approximate",
+    "timezone": "capture-local-naive",
+    "exact_packet_order": false,
+    "missing_seconds": "not reconstructed",
+    "scope": "within-capture group benchmark; not exact event-time/UTC evaluation"
+  },
+  "disk_estimate": {
+    "expected_rows": 50063112,
+    "basis": "Full CSV EDA/audit counts for current source inventory; update when sources change."
+  }
+}
