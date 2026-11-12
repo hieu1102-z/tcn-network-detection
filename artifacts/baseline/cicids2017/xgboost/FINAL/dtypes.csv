@@ -1,0 +1,66 @@
+column,train,validation
+ACK Flag Count,int64,int64
+Active Max,int64,int64
+Active Mean,float64,float64
+Active Min,int64,int64
+Active Std,float64,float64
+Average Packet Size,float64,float64
+Avg Bwd Segment Size,float64,float64
+Avg Fwd Segment Size,float64,float64
+Bwd IAT Max,int64,int64
+Bwd IAT Mean,float64,float64
+Bwd IAT Min,int64,int64
+Bwd IAT Std,float64,float64
+Bwd IAT Total,int64,int64
+Bwd Packet Length Max,int64,int64
+Bwd Packet Length Mean,float64,float64
+Bwd Packet Length Min,int64,int64
+Bwd Packet Length Std,float64,float64
+Bwd Packets/s,float64,float64
+CWE Flag Count,int64,int64
+Destination Port,int64,int64
+Down/Up Ratio,int64,int64
+ECE Flag Count,int64,int64
+FIN Flag Count,int64,int64
+Flow Bytes/s,float64,float64
+Flow Duration,int64,int64
+Flow IAT Max,int64,int64
+Flow IAT Mean,float64,float64
+Flow IAT Min,int64,int64
+Flow IAT Std,float64,float64
+Flow Packets/s,float64,float64
+Fwd IAT Max,int64,int64
+Fwd IAT Mean,float64,float64
+Fwd IAT Min,int64,int64
+Fwd IAT Std,float64,float64
+Fwd IAT Total,int64,int64
+Fwd PSH Flags,int64,int64
+Fwd Packet Length Max,int64,int64
+Fwd Packet Length Mean,float64,float64
+Fwd Packet Length Min,int64,int64
+Fwd Packet Length Std,float64,float64
+Fwd Packets/s,float64,float64
+Fwd URG Flags,int64,int64
+Idle Max,int64,int64
+Idle Mean,float64,float64
+Idle Min,int64,int64
+Idle Std,float64,float64
+Max Packet Length,int64,int64
+Min Packet Length,int64,int64
+PSH Flag Count,int64,int64
+Packet Length Mean,float64,float64
+Packet Length Std,float64,float64
+Packet Length Variance,float64,float64
+RST Flag Count,int64,int64
+SYN Flag Count,int64,int64
+Subflow Bwd Bytes,int64,int64
+Subflow Bwd Packets,int64,int64
+Subflow Fwd Bytes,int64,int64
+Subflow Fwd Packets,int64,int64
+Total Backward Packets,int64,int64
+Total Fwd Packets,int64,int64
+Total Length of Bwd Packets,int64,int64
+Total Length of Fwd Packets,int64,int64
+URG Flag Count,int64,int64
+act_data_pkt_fwd,int64,int64
+label,string,string
