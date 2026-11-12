@@ -33,11 +33,11 @@ Chạy từ thư mục gốc dự án sau khi chuẩn bị raw và môi trườn
 ```powershell
 .\.venv\Scripts\python.exe src/eda-cicddos2019.py --row 0 --chunk 100000 --sample-size 200000 --plot-sample 10000 --label-sample-size 2000 --seed 42 --all
 
-.\.venv\Scripts\python.exe src/eda-cicids2017.py --row 0 --chunk 100000 --sample-size 200000 --plot-sample 10000 --label-sample-size 2000 --seed 42 --all --encoding utf-8-sig
+.\.venv\Scripts\python.exe src\eda-cicids2017.py --row 0 --chunk 50000 --sample-size 200000 --plot-sample 10000 --label-sample-size 2000 --seed 42 --all --encoding cp1252
 ```
 
 | Tham số | Ý nghĩa |
-|---|---|
+| --- | --- |
 | `--row 0` | Quét toàn bộ dòng mỗi CSV |
 | `--chunk 100000` | Đọc 100.000 dòng mỗi batch |
 | `--sample-size 200000` | Mẫu tổng quan tối đa 200.000 dòng xuyên các file, không phải benchmark để train |
@@ -65,7 +65,7 @@ Hai lệnh ghi đè báo cáo cùng tên; thử cấu hình khác thì dùng `--
 Cấu hình đã chốt: benchmark khoảng **200.000 dòng mỗi dataset**, chia theo nhóm khoảng **70% train / 15% validation / 15% test**, dùng toàn bộ train. Lớp dưới ngưỡng giữ toàn bộ dòng hợp lệ.
 
 | Dataset | Giới hạn dòng hợp lệ/lớp | Tổng dự kiến tối đa theo EDA |
-|---|---:|---:|
+| --- | ---: | ---: |
 | CICIDS2017 | 40.000 | 199.616 |
 | CICDDoS2019 | 16.630 | 199.999 |
 
