@@ -193,7 +193,7 @@ def append_trial(run_dir, record):
 
 
 def save_evaluation(run_dir, split, result, y_true, y_pred, label_mapping, *,
-                    csv_row_indices=None, timing=None, run_test=False):
+                    csv_row_indices=None, timing=None, run_test=False, target_row_ids=None):
     if split not in ("validation", "test") or (split == "test" and not run_test):
         raise ValueError("Only validation or explicitly unlocked test can be exported.")
     y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
@@ -206,9 +206,17 @@ def save_evaluation(run_dir, split, result, y_true, y_pred, label_mapping, *,
     predictions = pd.DataFrame({"csv_row_index": positions, "true_id": y_true, "predicted_id": y_pred,
                                 "true_label": [names[i] for i in y_true],
                                 "predicted_label": [names[i] for i in y_pred]})
+    row_index_meaning = "zero-based CSV data row position; not original raw row ID"
+    if target_row_ids is not None:
+        targets = list(target_row_ids)
+        if (len(targets) != len(y_true) or any(not isinstance(t, str) or not t for t in targets)
+                or len(set(targets)) != len(targets)):
+            raise ValueError("Target row IDs must be nonempty, unique and match predictions.")
+        predictions.insert(0, "target_row_id", targets)
+        row_index_meaning = "zero-based split position in common_targets order; target_row_id is raw identity"
     run_dir = Path(run_dir)
     write_json(run_dir / f"{split}_metrics.json", {**result["summary"], "timing": timing or {},
-               "row_index_meaning": "zero-based CSV data row position; not original raw row ID"})
+               "row_index_meaning": row_index_meaning})
     write_csv(run_dir / f"{split}_per_class.csv", result["per_class"])
     write_csv(run_dir / f"{split}_predictions.csv", predictions)
     for key in ("confusion_counts", "confusion_normalized"):
