@@ -50,9 +50,13 @@ class BaselineTests(unittest.TestCase):
         write_json(self.directory / "export_manifest.json", self.manifest)
 
     def notebook_data(self):
-        """Exercise the actual notebook's manifest/CSV cells, without fitting models."""
+        """Exercise the legacy CSV track still used by the RF notebook.
+
+        The CICIDS2017 Decision Tree notebook now uses the benchmark SQLite/NPY
+        loader rather than this export_manifest/CSV protocol.
+        """
         notebook = json.loads((Path(__file__).resolve().parents[1]
-            / "notebooks/baseline/01_decision_tree.ipynb").read_text(encoding="utf-8"))
+            / "notebooks/baseline/02_random_forest.ipynb").read_text(encoding="utf-8"))
         scope = {"DATA_DIR": self.directory, "DATASET": "cicids2017", "Path": Path,
                  "SimpleNamespace": SimpleNamespace, "csv": csv, "hashlib": hashlib,
                  "json": json, "np": np, "pd": pd}
@@ -148,6 +152,14 @@ class BaselineTests(unittest.TestCase):
         save_evaluation(run, "validation", result, train.y, expected, data.label_mapping, timing=timing)
         predictions = pd.read_csv(run / "validation_predictions.csv")
         self.assertEqual(predictions["csv_row_index"].tolist(), list(range(6)))
+        target_ids = [f"source-sha256:{i}" for i in range(6)]
+        save_evaluation(run, "validation", result, train.y, expected, data.label_mapping,
+                        target_row_ids=target_ids)
+        predictions = pd.read_csv(run / "validation_predictions.csv")
+        self.assertEqual(predictions["target_row_id"].tolist(), target_ids)
+        with self.assertRaisesRegex(ValueError, "Target row IDs"):
+            save_evaluation(run, "validation", result, train.y, expected, data.label_mapping,
+                            target_row_ids=["duplicate"] * 6)
         with self.assertRaises(ValueError):
             save_evaluation(run, "test", result, train.y, expected, data.label_mapping)
         append_trial(run, {"trial": 1, "status": "completed", "macro_f1": .8, "config": {"depth": 2}})
