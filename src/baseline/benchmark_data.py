@@ -1,7 +1,8 @@
 """Portable flow-only reader for frozen benchmark-200k directories.
 
-Requires NumPy and the Python standard library. No repository imports, raw CSV,
-preprocessor unpickling or learned transforms are needed for Decision Tree.
+Requires NumPy and the Python standard library. Reading flow features needs no
+repository imports, raw CSV, preprocessor unpickling or learned transforms.
+Model-specific scaling belongs in the estimator pipeline fitted on train.
 """
 
 import csv
