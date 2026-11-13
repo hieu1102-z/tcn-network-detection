@@ -1,25 +1,25 @@
 {
-  "accuracy": 0.7159485058697972,
-  "macro_precision": 0.7260046450146906,
-  "macro_recall": 0.7271574234326402,
-  "macro_f1": 0.7255158082062808,
-  "weighted_f1": 0.7136413390286918,
-  "balanced_accuracy": 0.7271574234326402,
-  "fpr_benign": 0.0028237192416296895,
+  "accuracy": 0.8059681609271965,
+  "macro_precision": 0.6810918757588384,
+  "macro_recall": 0.6555803865453019,
+  "macro_f1": 0.6581224667820875,
+  "weighted_f1": 0.8013883597231334,
+  "balanced_accuracy": 0.6555803865453019,
+  "fpr_benign": 0.006,
   "missing_support_labels": [],
-  "n_rows": 29984,
+  "n_rows": 30026,
   "n_classes": 13,
   "zero_division": 0,
   "timing": {
-    "predict_seconds": 16.134577000004356,
-    "rows_per_second": 1858.3691410064177,
+    "predict_seconds": 13.150621400000091,
+    "rows_per_second": 2283.23811375178,
     "batch_size": 1024,
-    "fit_seconds": 0.28126160000101663,
-    "model_size_bytes": 10541838,
+    "fit_seconds": 0.05171350000091479,
+    "model_size_bytes": 2253998,
     "n_jobs": 2,
     "estimator_threads": 2,
     "peak_ram_bytes": null,
     "peak_ram_method": "not measured"
   },
-  "row_index_meaning": "zero-based CSV data row position; not original raw row ID"
+  "row_index_meaning": "zero-based split position in common_targets order; target_row_id is raw identity"
 }

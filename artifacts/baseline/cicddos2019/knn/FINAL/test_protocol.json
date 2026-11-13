@@ -1,11 +1,11 @@
 {
-  "run_test": true,
-  "opened_utc": "2026-11-11T07:34:16.718378+00:00",
+  "policy": "automatic_after_validation_success",
+  "opened_utc": "2026-11-13T01:48:34.095946+00:00",
   "selected_model": {
     "artifact_format": "single_model_v1",
     "model_file": "best_model.joblib",
     "criterion": "validation_macro_f1",
-    "score": 0.7255158082062808,
+    "score": 0.6581224667820875,
     "trial": 2,
     "tie_break": "keep_first"
   },
