@@ -1,0 +1,4 @@
+model_id,readout,loss,validation_macro_f1,parameter_count,model_size_bytes,fit_and_validation_seconds,peak_cuda_allocated_bytes,peak_cpu_ram_bytes,epochs_run,best_epoch
+A0_tcn_last_ce,last,ce,0.7876563114228071,19597,90765,315.61023829999976,215627264,,20,18
+A1_tcn_last,last,weighted_ce,0.7940211793114795,19597,90829,313.7227553999983,215627776,,19,13
+A2_tcn_attention,attention_last,weighted_ce,0.8038857354156607,21102,98013,213.78874780000115,215656448,,12,6

@@ -1,0 +1,19 @@
+{
+  "epoch": 10,
+  "validation_macro_f1": 0.9187844189257803,
+  "architecture": {
+    "features": 16,
+    "classes": 12,
+    "channels": 32,
+    "kernel": 3,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "dropout": 0.2,
+    "readout": "attention_last"
+  },
+  "loss": "weighted_ce",
+  "checkpoint_sha256": "0203229731baf77f73c6517d760e9b4483c539e16e4782c1e65a504b143c4181"
+}

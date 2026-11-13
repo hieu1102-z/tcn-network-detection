@@ -23,12 +23,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    parser.add_argument("--notebook", type=Path,
+                        default=ROOT / "notebooks/TCN/TCN-cicids2017.ipynb")
     args = parser.parse_args()
     if args.device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA requested but unavailable")
     device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available()
                           else "cpu" if args.device == "auto" else args.device)
-    nb = nbformat.read(ROOT / "notebooks/TCN/TCN.ipynb", as_version=4)
+    nb = nbformat.read(args.notebook.expanduser().resolve(), as_version=4)
     nbformat.validate(nb)
 
     def cell(tag):

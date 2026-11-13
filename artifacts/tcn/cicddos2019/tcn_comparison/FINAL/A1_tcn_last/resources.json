@@ -1,0 +1,9 @@
+{
+  "parameter_count": 19597,
+  "model_size_bytes": 90829,
+  "fit_and_validation_seconds": 313.7227553999983,
+  "peak_cuda_allocated_bytes": 215627776,
+  "peak_cpu_ram_bytes": null,
+  "epochs_run": 19,
+  "best_epoch": 13
+}

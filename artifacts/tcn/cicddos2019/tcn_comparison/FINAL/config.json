@@ -1,0 +1,84 @@
+{
+  "dataset": "cicddos2019",
+  "seed": 42,
+  "models": [
+    {
+      "id": "A0_tcn_last_ce",
+      "readout": "last",
+      "loss": "ce"
+    },
+    {
+      "id": "A1_tcn_last",
+      "readout": "last",
+      "loss": "weighted_ce"
+    },
+    {
+      "id": "A2_tcn_attention",
+      "readout": "attention_last",
+      "loss": "weighted_ce"
+    }
+  ],
+  "architectures": {
+    "A0_tcn_last_ce": {
+      "features": 16,
+      "classes": 13,
+      "channels": 32,
+      "kernel": 3,
+      "dilations": [
+        1,
+        2,
+        4
+      ],
+      "dropout": 0.2,
+      "readout": "last"
+    },
+    "A1_tcn_last": {
+      "features": 16,
+      "classes": 13,
+      "channels": 32,
+      "kernel": 3,
+      "dilations": [
+        1,
+        2,
+        4
+      ],
+      "dropout": 0.2,
+      "readout": "last"
+    },
+    "A2_tcn_attention": {
+      "features": 16,
+      "classes": 13,
+      "channels": 32,
+      "kernel": 3,
+      "dilations": [
+        1,
+        2,
+        4
+      ],
+      "dropout": 0.2,
+      "readout": "attention_last"
+    }
+  },
+  "batch_size": 256,
+  "max_epochs": 20,
+  "patience": 6,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "criterion": "validation_macro_f1",
+  "tie_break": "keep_first",
+  "loss_by_model": {
+    "A0_tcn_last_ce": "ce",
+    "A1_tcn_last": "weighted_ce",
+    "A2_tcn_attention": "weighted_ce"
+  },
+  "class_weight_formula": "min((1/sqrt(train_count))/mean(1/sqrt(train_count)),cap)",
+  "class_weight_cap": 10.0,
+  "scaling": "StandardScaler_unique_train_targets_only",
+  "num_workers": 0,
+  "device": "cuda",
+  "torch_threads": 2,
+  "test_policy": "automatic_after_all_validation_success",
+  "deployment_ready": false
+}

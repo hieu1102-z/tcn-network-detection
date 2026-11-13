@@ -1,0 +1,13 @@
+label_id,label,train_count,weight
+0,BENIGN,34892,0.3198483
+1,Bot,1372,1.6129835
+2,DDoS,22610,0.39733487
+3,DoS GoldenEye,6453,0.74374855
+4,DoS Hulk,30355,0.34291923
+5,DoS Slowhttptest,3842,0.9638918
+6,DoS slowloris,4030,0.9411405
+7,FTP-Patator,5614,0.79739
+8,PortScan,25168,0.376602
+9,SSH-Patator,4121,0.93069136
+10,Web Attack - Brute Force,1084,1.8146478
+11,Web Attack - XSS,469,2.7588022
