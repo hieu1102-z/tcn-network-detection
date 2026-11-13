@@ -1,5 +1,6 @@
 {
-  "status": "validation_completed",
+  "status": "completed",
+  "test_completed": true,
   "best_trial": 1,
-  "finished_utc": "2026-11-11T07:28:04.505028+00:00"
+  "finished_utc": "2026-11-13T01:41:19.100481+00:00"
 }
