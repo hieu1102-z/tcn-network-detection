@@ -1,0 +1,4 @@
+# Common notebook dependencies plus the PyTorch version used by the TCN notebook.
+# For the CUDA/CPU build, run scripts/install_pytorch.ps1 first.
+-r requirements.txt
+torch==2.11.0
