@@ -1,0 +1,13 @@
+true_label,BENIGN,Bot,DDoS,DoS GoldenEye,DoS Hulk,DoS Slowhttptest,DoS slowloris,FTP-Patator,PortScan,SSH-Patator,Web Attack - Brute Force,Web Attack - XSS
+BENIGN,7302,0,1,16,32,10,2,0,0,5,86,23
+Bot,24,264,0,0,0,0,0,0,0,0,0,0
+DDoS,1,0,4863,0,0,0,0,0,0,0,0,0
+DoS GoldenEye,0,0,0,1403,0,5,0,0,0,0,0,0
+DoS Hulk,3,0,0,4,6518,0,0,0,0,0,0,3
+DoS Slowhttptest,2,0,0,0,0,825,0,0,0,0,0,0
+DoS slowloris,2,0,0,0,0,0,869,0,0,0,4,0
+FTP-Patator,0,0,0,0,0,0,0,1154,0,0,0,0
+PortScan,0,0,0,0,0,0,0,0,5439,0,1,0
+SSH-Patator,1,0,0,0,0,0,0,0,0,916,0,0
+Web Attack - Brute Force,0,0,0,0,0,0,0,0,0,0,210,0
+Web Attack - XSS,0,0,0,0,2,0,0,0,0,0,90,23

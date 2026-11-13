@@ -1,0 +1,19 @@
+{
+  "policy": "automatic_after_validation_success",
+  "opened_utc": "2026-11-13T06:39:03.432068+00:00",
+  "selected_model": {
+    "artifact_format": "single_model_v1",
+    "model_file": "best_model.joblib",
+    "criterion": "validation_macro_f1",
+    "score": 0.9076054701810866,
+    "trial": 1,
+    "tie_break": "keep_first",
+    "objective": "multi:softprob",
+    "best_iteration": 512,
+    "selected_boosting_rounds": 513,
+    "early_stopping_criterion": "unweighted_validation_mlogloss",
+    "early_stopping_best_logloss": 0.04773080251048169
+  },
+  "refit": false,
+  "scope": "fixed model evaluation after validation choices frozen"
+}

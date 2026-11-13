@@ -1,0 +1,17 @@
+feature,importance
+Total Length of Bwd Packets,0.14859678
+Fwd Packet Length Mean,0.11928173
+Total Backward Packets,0.10746677
+Protocol_value:6,0.099771015
+Total Fwd Packets,0.09399156
+Total Length of Fwd Packets,0.09107129
+Protocol_value:17,0.068459965
+Bwd Packet Length Mean,0.06731655
+Flow Bytes/s,0.04143783
+Source Port,0.033929054
+Protocol_value:0,0.030932175
+Flow IAT Std,0.027612371
+Flow Packets/s,0.022279104
+Destination Port,0.016495463
+Flow IAT Mean,0.01569008
+Flow Duration,0.01566823
