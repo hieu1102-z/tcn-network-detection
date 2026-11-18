@@ -1,9 +1,0 @@
-{
-  "artifact_format": "single_model_v1",
-  "model_file": "best_model.joblib",
-  "criterion": "validation_macro_f1",
-  "score": 0.6581224667820875,
-  "trial": 2,
-  "tie_break": "keep_first",
-  "model_size_bytes": 2253998
-}
