@@ -1,0 +1,14 @@
+{
+  "policy": "automatic_after_validation_success",
+  "opened_utc": "2026-11-18T10:27:26.978382+00:00",
+  "selected_model": {
+    "artifact_format": "single_model_v1",
+    "model_file": "best_model.joblib",
+    "criterion": "validation_macro_f1",
+    "score": 0.9804890220303548,
+    "trial": 1,
+    "tie_break": "keep_first"
+  },
+  "refit": false,
+  "scope": "fixed model evaluation after validation choices frozen"
+}

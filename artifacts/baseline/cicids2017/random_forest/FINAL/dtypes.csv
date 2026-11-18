@@ -1,0 +1,18 @@
+column,train,validation
+Flow Duration,float32,float32
+Source Port,float32,float32
+Destination Port,float32,float32
+Total Fwd Packets,float32,float32
+Total Backward Packets,float32,float32
+Total Length of Fwd Packets,float32,float32
+Total Length of Bwd Packets,float32,float32
+Fwd Packet Length Mean,float32,float32
+Bwd Packet Length Mean,float32,float32
+Flow IAT Mean,float32,float32
+Flow IAT Std,float32,float32
+Flow Bytes/s,float32,float32
+Flow Packets/s,float32,float32
+Protocol_value:0,float32,float32
+Protocol_value:17,float32,float32
+Protocol_value:6,float32,float32
+label,str,str

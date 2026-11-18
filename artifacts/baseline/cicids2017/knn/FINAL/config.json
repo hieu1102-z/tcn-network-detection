@@ -1,0 +1,31 @@
+{
+  "dataset": "cicids2017",
+  "model": "knn",
+  "seed": 42,
+  "run_id": "FINAL",
+  "n_jobs": 2,
+  "estimator_threads": 2,
+  "predict_batch_size": 1024,
+  "test_policy": "automatic_after_validation_success",
+  "trials": [
+    {
+      "n_neighbors": 5,
+      "weights": "distance",
+      "p": 2
+    },
+    {
+      "n_neighbors": 11,
+      "weights": "distance",
+      "p": 2
+    }
+  ],
+  "criterion": "validation_macro_f1",
+  "tie_break": "keep_first",
+  "training_scope": "all_train",
+  "scaling": "StandardScaler_train_only",
+  "artifact_format": "single_model_v1",
+  "classifier_defaults": {
+    "algorithm": "brute",
+    "n_jobs": 2
+  }
+}

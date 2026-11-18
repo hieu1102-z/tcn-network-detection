@@ -1,0 +1,25 @@
+{
+  "accuracy": 0.8110632902945984,
+  "macro_precision": 0.736666139812269,
+  "macro_recall": 0.720527059008924,
+  "macro_f1": 0.722184101810957,
+  "weighted_f1": 0.805554778864632,
+  "balanced_accuracy": 0.720527059008924,
+  "fpr_benign": 0.0062591556798508455,
+  "missing_support_labels": [],
+  "n_rows": 29973,
+  "n_classes": 12,
+  "zero_division": 0,
+  "timing": {
+    "predict_seconds": 12.99699129999999,
+    "rows_per_second": 2306.1491162189222,
+    "batch_size": 1024,
+    "fit_seconds": 0.10952270000007047,
+    "model_size_bytes": 2252849,
+    "n_jobs": 2,
+    "estimator_threads": 2,
+    "peak_ram_bytes": null,
+    "peak_ram_method": "not measured"
+  },
+  "row_index_meaning": "zero-based split position in common_targets order; target_row_id is raw identity"
+}
