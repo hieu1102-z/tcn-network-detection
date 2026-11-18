@@ -4,7 +4,9 @@
   "excluded_labels": {
     "Heartbleed": "Only 11 EDA rows; validation/test support too small for the main benchmark.",
     "Web Attack - Sql Injection": "Only 21 EDA rows and two components in the previous run; cannot cover three isolated splits.",
-    "Infiltration": "Only 36 EDA rows; previous validation/test support was 6/5."
+    "Infiltration": "Only 36 EDA rows; previous validation/test support was 6/5.",
+    "Web Attack - XSS": "10-class scope decision 2026-11-17: 652 EDA rows; previous validation/test support was 115/68 across only 2/2 components.",
+    "Web Attack - Brute Force": "10-class scope decision 2026-11-17: 1507 EDA rows; previous validation/test support was 210/213 across only 4/4 components."
   },
   "numeric_features": [
     "Flow Duration",

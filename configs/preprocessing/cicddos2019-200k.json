@@ -1,7 +1,9 @@
 {
   "dataset": "cicddos2019",
   "training_scope": "offline_csv",
-  "excluded_labels": {},
+  "excluded_labels": {
+    "WebDDoS": "12-class scope decision 2026-11-17: 439 EDA rows; previous validation/test support was only 16/30 across 1/2 components."
+  },
   "numeric_features": [
     "Flow Duration",
     "Source Port",
