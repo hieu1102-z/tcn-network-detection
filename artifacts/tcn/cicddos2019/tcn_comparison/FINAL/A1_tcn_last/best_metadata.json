@@ -1,9 +1,9 @@
 {
-  "epoch": 13,
-  "validation_macro_f1": 0.7940211793114795,
+  "epoch": 9,
+  "validation_macro_f1": 0.8088025473954499,
   "architecture": {
     "features": 16,
-    "classes": 13,
+    "classes": 12,
     "channels": 32,
     "kernel": 3,
     "dilations": [
@@ -11,9 +11,9 @@
       2,
       4
     ],
-    "dropout": 0.2,
+    "dropout": 0.4,
     "readout": "last"
   },
   "loss": "weighted_ce",
-  "checkpoint_sha256": "b56bbec0256c3263401183bdb36aabf5221a0925244bc4f9bd68947dd7925102"
+  "checkpoint_sha256": "9e89cb535d261601dbc1502173774007ec7792d341370f4df9574e48fb4ae516"
 }

@@ -1,13 +1,11 @@
-true_label,BENIGN,Bot,DDoS,DoS GoldenEye,DoS Hulk,DoS Slowhttptest,DoS slowloris,FTP-Patator,PortScan,SSH-Patator,Web Attack - Brute Force,Web Attack - XSS
-BENIGN,6803,37,16,14,85,26,68,93,118,123,50,44
-Bot,38,265,0,0,0,0,0,0,3,0,0,0
-DDoS,0,0,4859,0,2,0,0,0,0,0,3,0
-DoS GoldenEye,1,0,0,1343,0,0,0,0,0,0,0,0
-DoS Hulk,20,0,0,1,6503,0,4,0,0,0,0,0
-DoS Slowhttptest,0,0,0,0,0,830,0,0,0,0,0,0
-DoS slowloris,4,0,0,1,1,118,767,0,0,0,0,0
-FTP-Patator,4,0,0,0,0,0,0,1166,0,0,0,0
-PortScan,1,0,0,0,59,0,0,0,5311,5,0,0
-SSH-Patator,5,0,0,0,0,0,0,0,0,854,0,0
-Web Attack - Brute Force,1,0,0,0,1,0,0,0,3,1,207,0
-Web Attack - XSS,4,0,0,0,0,0,0,0,0,0,26,38
+true_label,BENIGN,Bot,DDoS,DoS GoldenEye,DoS Hulk,DoS Slowhttptest,DoS slowloris,FTP-Patator,PortScan,SSH-Patator
+BENIGN,7245,30,5,16,44,4,8,26,87,20
+Bot,19,272,0,0,0,0,0,0,1,0
+DDoS,0,0,4928,0,0,0,0,0,0,0
+DoS GoldenEye,0,0,0,1402,0,6,0,0,0,0
+DoS Hulk,2,0,0,0,6587,0,0,3,0,0
+DoS Slowhttptest,0,0,0,0,0,829,0,0,0,0
+DoS slowloris,33,0,0,0,0,3,848,0,0,0
+FTP-Patator,1,0,0,0,0,0,0,1157,0,0
+PortScan,1,0,0,0,0,0,0,0,5439,0
+SSH-Patator,0,0,0,0,5,0,0,0,0,866

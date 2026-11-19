@@ -1,6 +1,6 @@
 {
-  "delta_test_macro_f1_A1_minus_A0": 0.015159368773762782,
-  "delta_test_macro_f1_A2_minus_A1": -0.00945789100725658,
-  "delta_test_macro_f1_A2_minus_A0": 0.005701477766506202,
-  "scope": "A1-A0: class weighting; A2-A1: attention pooling plus concat head; one seed"
+  "scope": "A1-A0: class weighting; A2-A1: attention with weighted CE; A2-A0: readout and loss both change; available pairs only; one seed",
+  "delta_validation_macro_f1_A1_minus_A0": -0.0024630348935009705,
+  "delta_validation_macro_f1_A2_minus_A1": 0.015515011983334825,
+  "delta_validation_macro_f1_A2_minus_A0": 0.013051977089833855
 }

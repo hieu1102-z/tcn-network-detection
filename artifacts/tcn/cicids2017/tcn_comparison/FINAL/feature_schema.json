@@ -34,6 +34,6 @@
   ],
   "dtype": "float32",
   "stored": "imputed_encoded_unscaled",
-  "fit_rows": 140010,
+  "fit_rows": 140152,
   "fit_scope": "all train target rows only"
 }

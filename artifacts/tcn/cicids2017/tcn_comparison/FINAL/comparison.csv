@@ -1,4 +1,4 @@
-model_id,readout,loss,validation_macro_f1,parameter_count,model_size_bytes,fit_and_validation_seconds,peak_cuda_allocated_bytes,peak_cpu_ram_bytes,epochs_run,best_epoch,test_macro_f1,test_accuracy,test_weighted_f1,test_fpr_benign
-A0_tcn_last_ce,last,ce,0.9155815574471932,19564,91021,304.67341119999946,215624192,,20,19,0.8603079012645467,0.9767760475840407,0.9755698666033386,0.04146047880165842
-A1_tcn_last,last,weighted_ce,0.918177857376518,19564,91021,300.1935417000004,215624704,,20,14,0.8946405690970449,0.9687896812136604,0.9689027084333729,0.0811822923632473
-A2_tcn_attention,attention_last,weighted_ce,0.9187844189257803,21037,98141,274.24508779999815,215653376,,16,10,0.9009006871709776,0.9672525563055537,0.9673954906390119,0.09014310552360573
+model_id,readout,loss,validation_macro_f1,parameter_count,model_size_bytes,fit_and_validation_seconds,peak_cuda_allocated_bytes,peak_cpu_ram_bytes,epochs_run,best_epoch,test_status
+A0_tcn_last_ce,last,ce,0.9887617672909622,75850,316365,1465.1444068,92967936,,60,47,not_evaluated
+A1_tcn_last,last,weighted_ce,0.9863517664445705,75850,316365,1117.1771419999995,92968448,,54,34,not_evaluated
+A2_tcn_attention,attention_last,weighted_ce,0.9876214296306728,80715,337053,1499.6409123000003,95499264,,60,57,not_evaluated

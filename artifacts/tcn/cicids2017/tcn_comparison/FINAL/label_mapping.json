@@ -8,7 +8,5 @@
   "DoS slowloris": 6,
   "FTP-Patator": 7,
   "PortScan": 8,
-  "SSH-Patator": 9,
-  "Web Attack - Brute Force": 10,
-  "Web Attack - XSS": 11
+  "SSH-Patator": 9
 }

@@ -21,7 +21,7 @@
   "architectures": {
     "A0_tcn_last_ce": {
       "features": 16,
-      "classes": 13,
+      "classes": 12,
       "channels": 32,
       "kernel": 3,
       "dilations": [
@@ -29,12 +29,12 @@
         2,
         4
       ],
-      "dropout": 0.2,
+      "dropout": 0.4,
       "readout": "last"
     },
     "A1_tcn_last": {
       "features": 16,
-      "classes": 13,
+      "classes": 12,
       "channels": 32,
       "kernel": 3,
       "dilations": [
@@ -42,12 +42,12 @@
         2,
         4
       ],
-      "dropout": 0.2,
+      "dropout": 0.4,
       "readout": "last"
     },
     "A2_tcn_attention": {
       "features": 16,
-      "classes": 13,
+      "classes": 12,
       "channels": 32,
       "kernel": 3,
       "dilations": [
@@ -55,16 +55,27 @@
         2,
         4
       ],
-      "dropout": 0.2,
+      "dropout": 0.4,
       "readout": "attention_last"
     }
   },
   "batch_size": 256,
-  "max_epochs": 20,
-  "patience": 6,
+  "max_epochs": 60,
+  "patience": 10,
   "optimizer": "AdamW",
-  "learning_rate": 0.001,
-  "weight_decay": 0.0001,
+  "learning_rate": 0.0005,
+  "weight_decay": 0.01,
+  "lr_scheduler": {
+    "enabled": true,
+    "name": "ReduceLROnPlateau",
+    "monitor": "validation_macro_f1",
+    "mode": "max",
+    "factor": 0.5,
+    "patience": 4,
+    "threshold_mode": "abs",
+    "threshold": 0.0001,
+    "min_lr": 1e-05
+  },
   "gradient_clip": 1.0,
   "criterion": "validation_macro_f1",
   "tie_break": "keep_first",
@@ -79,6 +90,6 @@
   "num_workers": 0,
   "device": "cuda",
   "torch_threads": 2,
-  "test_policy": "automatic_after_all_validation_success",
+  "test_policy": "manual_after_model_validation_success",
   "deployment_ready": false
 }
