@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "purpose": "Small synthetic regression fixture for parser and flow formulas",
+  "addresses": "RFC5737 TEST-NET; no personal traffic",
+  "packet_count": 6,
+  "flow_count": 2,
+  "singleton_skipped": 1,
+  "tcp": {
+    "forward_packets": 2,
+    "backward_packets": 1,
+    "forward_bytes": 11,
+    "backward_bytes": 2,
+    "duration_us": 3000,
+    "iat_mean_us": 1500
+  },
+  "udp": {
+    "forward_packets": 1,
+    "backward_packets": 1,
+    "forward_bytes": 4,
+    "backward_bytes": 5,
+    "duration_us": 1000
+  }
+}

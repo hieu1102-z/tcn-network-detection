@@ -1,0 +1,39 @@
+{
+  "features": [
+    "Flow Duration",
+    "Source Port",
+    "Destination Port",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Protocol_value:0",
+    "Protocol_value:17",
+    "Protocol_value:6"
+  ],
+  "numeric_columns": [
+    "Flow Duration",
+    "Source Port",
+    "Destination Port",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow Bytes/s",
+    "Flow Packets/s"
+  ],
+  "dtype": "float32",
+  "stored": "imputed_encoded_unscaled",
+  "fit_rows": 140152,
+  "fit_scope": "all train target rows only"
+}

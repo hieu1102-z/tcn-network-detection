@@ -1,0 +1,13 @@
+{
+  "python_major_minor": "3.13",
+  "reference_platform": "Windows x86_64",
+  "packages": {
+    "torch": "2.11.0",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "notes": "Reference versions from the existing training environment, not installation instructions. Torch build suffix may differ; CPU smoke must pass. Linux native inference remains unverified until tested there."
+}
