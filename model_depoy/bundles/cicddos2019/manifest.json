@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "dataset": "cicddos2019",
+  "source_run": "20261117T200149-24f34b6d",
+  "files": {
+    "config.json": "a7cdf500b99fee7456065d8a1c051a144855b465b5072034b3917fd932d41f04",
+    "data_reference.json": "c3df8230842e234ca52af358544d8e4123df34949771080c649a47d0ab9d3736",
+    "feature_schema.json": "891d0ff03c5e8e3e67ca7a54ab340c230d8a78e4e70acdd71e125facf4407289",
+    "label_mapping.json": "b92e08130627991540aff7274236683f6cef0e09286002c86638512c4fae688f",
+    "window_config.json": "5b7805f3b4c9fb4b25c8b94ed86f87a20aeeffb6a115372a98da7c3aa8bb6e0d",
+    "scaler.joblib": "18e2cc46588d85f2092351fdc2a7614501436f3b049c0d086b2a9dae47c30468",
+    "A0_tcn_last_ce/best_model.pt": "5370090ab5edf19fbdc70d4396c8014fcf8d628ca21d91ad9bbef71a3837594d",
+    "A0_tcn_last_ce/best_metadata.json": "c279514f9b7978097083e298d9ca303b2d097908531d772ff484686402c59872",
+    "A1_tcn_last/best_model.pt": "9e89cb535d261601dbc1502173774007ec7792d341370f4df9574e48fb4ae516",
+    "A1_tcn_last/best_metadata.json": "65ea9402e2898a92006b49add3f7663955fd8f8058f86709830204fed5d145b8",
+    "A2_tcn_attention/best_model.pt": "00db2cf6e76b6a2c59e4814ba7059cea2b8490385b50b13d427946160e7f958c",
+    "A2_tcn_attention/best_metadata.json": "3e2ebb135f38f8c3abdb059bab21cd2d8574a785752ecad65283669c33ac00c9",
+    "preprocessor.pkl": "3ac23be2604e295d515dd3bab5c705138f34e8a78ffb0c05ddfac97acef08b78"
+  }
+}

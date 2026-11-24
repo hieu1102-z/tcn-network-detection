@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>TCN · Phân tích lưu lượng mạng</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/history.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="TCN Network Detection"><span class="brand-mark">tcn<span></span></span><span>Network Detection</span></a>
+    <div class="rail-caption">KHÔNG GIAN LÀM VIỆC</div>
+    <div class="rail-active"><span class="rail-icon" aria-hidden="true">▤</span> Phân tích lưu lượng</div>
+    <div class="sidebar-note"><span class="local-dot"></span> Chạy trên máy local<p>Model và cấu hình nằm trong gói portable. Không gửi dữ liệu ra Internet.</p></div>
+    <div class="rail-footer">TCN + Attention<span>CSV · Live Windows/Linux</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Phát hiện bất thường mạng</span><span class="local-badge">LOCAL</span></header>
+    <div class="workspace">
+      <div class="page-heading"><div><p class="eyebrow">FLOW CLASSIFICATION</p><h1>Phân tích lưu lượng mạng</h1><p>Từ dữ liệu flow đến kết quả dự đoán, ngay trên máy của bạn.</p></div><span class="version-label">Portable · CPU inference</span></div>
+      <div id="global-error" class="notice error" role="alert" hidden></div>
+      <section class="card environment-card" aria-labelledby="environment-heading">
+        <div class="environment-heading"><div><h2 id="environment-heading">Môi trường chạy</h2><p id="environment-platform">Đang kiểm tra máy hiện tại…</p></div><button type="button" class="secondary-button" id="refresh-environment">Kiểm tra lại</button></div>
+        <div class="capability-grid">
+          <div><span class="capability-label">Model / CSV</span><strong class="status-pill pending" id="model-status">Đang kiểm tra</strong><p id="model-reason">Kiểm tra thư viện và bundle local.</p></div>
+          <div><span class="capability-label">Backend capture</span><strong class="status-pill pending" id="capture-status">Đang kiểm tra</strong><p id="capture-reason">Không bắt packet trong bước kiểm tra này.</p></div>
+        </div>
+        <details class="environment-details"><summary>Chi tiết thư viện và điều kiện chạy</summary><div id="environment-details" class="environment-detail-body">Đang tải thông tin…</div></details>
+      </section>
+      <div class="mode-tabs" role="tablist" aria-label="Nguồn lưu lượng">
+        <button id="csv-tab" type="button" role="tab" aria-selected="true" aria-controls="csv-panel" tabindex="0">CSV flow</button>
+        <button id="live-tab" type="button" role="tab" aria-selected="false" aria-controls="live-panel" tabindex="-1">Capture live</button>
+        <button id="history-tab" type="button" role="tab" aria-selected="false" aria-controls="history-panel" tabindex="-1">Lịch sử Live</button>
+      </div>
+      <div id="csv-panel" role="tabpanel" aria-labelledby="csv-tab">
+      <div class="setup-grid">
+        <section class="card upload-card" aria-labelledby="upload-heading">
+          <div class="section-heading"><span class="step">01</span><div><h2 id="upload-heading">Dữ liệu đầu vào</h2><p>Tải lên CSV chứa các flow cần phân loại.</p></div></div>
+          <label class="dropzone" id="dropzone" for="csv-file">
+            <input id="csv-file" type="file" accept=".csv,text/csv" aria-describedby="file-hint">
+            <svg class="upload-icon" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M25 7H12a3 3 0 0 0-3 3v23a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V15L25 7Z" stroke="currentColor" stroke-width="1.6"/><path d="M25 7v8h8M21 30V20m0 0-4 4m4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <strong id="file-label">Kéo thả file CSV vào đây</strong><span id="file-detail">hoặc bấm để chọn từ máy tính</span><span class="file-limit" id="file-hint">CSV · tối đa 100 MB / 200.000 dòng</span>
+          </label>
+          <div class="upload-foot"><span>Chưa có dữ liệu?</span><button type="button" class="text-button" id="use-sample">Dùng CSV mẫu</button><a id="sample-link" href="#">Tải file</a></div>
+        </section>
+        <section class="card config-card" aria-labelledby="config-heading">
+          <div class="section-heading"><span class="step">02</span><div><h2 id="config-heading">Cấu hình dự đoán</h2><p>Chọn đúng dataset tương ứng với file CSV.</p></div></div>
+          <div class="form-grid"><div class="form-field"><label for="dataset">Dataset</label><select id="dataset" disabled><option>Đang tải…</option></select></div><div class="form-field"><label for="model">Model</label><select id="model" disabled><option>Đang tải…</option></select></div></div>
+          <div class="model-info"><span id="model-description">Đang kiểm tra model có sẵn…</span><span id="validation-score"></span></div>
+          <button type="button" class="primary-button" id="run-button" disabled><span class="play-icon" aria-hidden="true">▶</span> Bắt đầu phân tích</button>
+          <p class="config-note">Dùng preprocessing và scaler đã lưu khi huấn luyện.</p>
+        </section>
+      </div>
+      <details class="schema-card"><summary>Cấu trúc CSV cần có<span>Feature và metadata</span></summary><div class="schema-content"><p>Giữ đúng tên cột của dataset và cung cấp IP nguồn, IP đích cùng thời gian. CSV mẫu là dữ liệu tổng hợp để kiểm tra luồng xử lý, không dùng để đánh giá độ chính xác. Cột nhãn là tùy chọn, chỉ dùng để đối chiếu sau dự đoán.</p><h3>Đặc trưng đầu vào</h3><div id="feature-list" class="tag-list"></div><h3>Metadata để dựng chuỗi</h3><div id="metadata-list" class="tag-list"></div><p id="timestamp-hint" class="timestamp-hint" hidden></p><p class="muted">Cửa sổ sử dụng tối đa 16 flow. Lịch sử ngắn được đệm và xử lý bằng mask.</p></div></details>
+      <section class="card progress-card" id="progress-section" aria-labelledby="progress-title" hidden><div class="progress-header"><div><span class="eyebrow">TIẾN TRÌNH</span><h2 id="progress-title">Đang xử lý dữ liệu</h2></div><span id="progress-value">0%</span></div><div class="progress-track" role="progressbar" aria-label="Tiến trình phân tích" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressbar"><div id="progress-fill"></div></div><p id="progress-stage" role="status" aria-live="polite">Chuẩn bị file CSV…</p></section>
+      <section id="empty-state" class="empty-state"><div class="signal-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h2>Sẵn sàng phân tích</h2><p>Chọn CSV và model để xem phân bố nhãn<br>cùng kết quả dự đoán cho từng flow.</p></section>
+      <section id="results" hidden aria-labelledby="results-heading">
+        <div class="results-heading"><div><p class="eyebrow">KẾT QUẢ PHÂN TÍCH</p><h2 id="results-heading">Tổng quan dự đoán</h2><p id="result-context"></p></div><div class="result-actions"><a id="rejected-link" class="secondary-button" href="#" hidden>Tải dòng bị loại</a><a id="download-link" class="secondary-button" href="#">Tải kết quả CSV</a></div></div>
+        <div class="stat-grid"><div class="stat-card"><span>Flow đã phân tích</span><strong id="stat-total">—</strong><small id="stat-input"></small></div><div class="stat-card"><span>Dự đoán tấn công</span><strong class="attack-number" id="stat-attack">—</strong><small id="stat-attack-share"></small></div><div class="stat-card"><span>Dự đoán BENIGN</span><strong class="benign-number" id="stat-benign">—</strong><small id="stat-benign-share"></small></div><div class="stat-card"><span>Thời gian xử lý</span><strong id="stat-time">—</strong><small>Tiền xử lý và suy luận</small></div></div>
+        <div class="notice warning" id="result-warnings" hidden></div>
+        <div class="analysis-grid"><section class="card distribution-card"><h3>Phân bố nhãn dự đoán</h3><div id="distribution"></div></section><section class="card interpretation-card"><span class="eyebrow">ĐỌC KẾT QUẢ</span><h3>Mỗi flow, một dự đoán</h3><p>Model phân loại flow dựa trên đặc trưng và lịch sử cùng host đích. Nhãn <strong>BENIGN</strong> thể hiện lưu lượng được dự đoán là bình thường.</p><p>Điểm softmax thể hiện mức ưu tiên của model cho nhãn được chọn; chưa phải xác suất đã hiệu chỉnh.</p><div class="evaluation" id="evaluation" hidden><h3>Đối chiếu nhãn thực tế</h3><div class="evaluation-values"><div><span>Accuracy</span><strong id="accuracy"></strong></div><div><span>Macro-F1</span><strong id="macro-f1"></strong></div></div><p id="evaluation-note"></p></div></section></div>
+        <section class="card confusion-card" id="confusion-section" hidden><div class="table-heading"><h3>Ma trận nhầm lẫn</h3><span>Hàng: nhãn thực tế · Cột: dự đoán</span></div><div id="confusion-matrix" class="table-scroll"></div></section>
+        <section class="card table-card">
+          <div class="table-heading"><h3>Chi tiết từng flow</h3><span id="table-count" role="status"></span></div>
+          <form id="csv-filters" class="result-filters" aria-label="Lọc kết quả CSV">
+            <div class="form-field"><label for="csv-filter-source">IP nguồn</label><input id="csv-filter-source" type="text" placeholder="Ví dụ: 192.168.1.11" autocomplete="off" spellcheck="false"></div>
+            <div class="form-field"><label for="csv-filter-destination">IP đích</label><input id="csv-filter-destination" type="text" placeholder="Nhập đầy đủ IP đích" autocomplete="off" spellcheck="false"></div>
+            <div class="form-field"><label for="csv-filter-label">Nhãn dự đoán</label><select id="csv-filter-label"><option value="">Tất cả</option></select></div>
+            <div class="filter-actions"><button type="submit" class="primary-button">Lọc</button><button id="csv-clear-filters" type="button" class="secondary-button">Xóa bộ lọc</button></div>
+            <p class="filter-hint">Khớp chính xác IP và đồng thời các tiêu chí đã nhập. Bộ lọc chỉ áp dụng cho bảng; file tải xuống chứa toàn bộ kết quả.</p>
+          </form>
+          <div class="table-scroll"><table><thead><tr><th>Dòng CSV</th><th>IP nguồn</th><th>IP đích</th><th>Thời gian</th><th>Nhãn dự đoán</th><th>Điểm softmax</th><th>Lịch sử</th><th>Nhãn thực tế</th></tr></thead><tbody id="results-body"></tbody></table></div><div class="pagination"><span id="page-description"></span><div><button id="previous-page" type="button" class="pagination-button" disabled>Trước</button><span id="page-number"></span><button id="next-page" type="button" class="pagination-button" disabled>Sau</button></div></div>
+        </section>
+      </section>
+      </div>
+      <section id="live-panel" role="tabpanel" aria-labelledby="live-tab" hidden>
+        <div class="card live-config-card">
+          <div class="section-heading"><span class="step">LIVE</span><div><h2>Live predict</h2><p>Chọn card mạng, dataset CICIDS2017 hoặc CICDDoS2019 và model. Hỗ trợ Windows/Npcap và Linux/libpcap.</p></div></div>
+          <div class="live-form-grid">
+            <div class="form-field interface-field"><label for="live-interface">Card mạng</label><select id="live-interface" disabled><option value="">Chọn card mạng…</option></select><p id="interface-detail" class="field-hint">Không tự chọn interface đầu tiên.</p></div>
+            <div class="form-field"><label for="live-dataset">Dataset cho Live</label><select id="live-dataset" disabled><option value="">Đang tải…</option></select></div>
+            <div class="form-field"><label for="live-model">Model cho Live</label><select id="live-model" disabled><option value="">Đang tải…</option></select></div>
+          </div>
+          <div id="live-gate" class="notice warning" role="status">Đang kiểm tra điều kiện capture.</div>
+          <div class="live-actions"><button type="button" class="primary-button" id="live-start" disabled>Bắt đầu Live predict</button><button type="button" class="secondary-button stop-button" id="live-stop" disabled>Dừng phiên</button><button type="button" class="text-button" id="refresh-interfaces">Làm mới card mạng</button></div>
+          <p class="live-policy">Chỉ IPv4 TCP/UDP, một interface Ethernet/Wi-Fi phù hợp. Không lưu payload hoặc PCAP live. Thống kê packet cập nhật ngay; dự đoán có thể chờ khoảng 121 giây để giữ thứ tự flow như lúc train.</p>
+        </div>
+        <div id="live-error" class="notice error" role="alert" hidden></div>
+        <section id="live-session" aria-labelledby="live-session-heading" hidden>
+          <div class="results-heading"><div><p class="eyebrow">PHIÊN CAPTURE</p><h2 id="live-session-heading">Đang theo dõi lưu lượng</h2><p id="live-context"></p></div><span id="live-session-status" class="status-pill pending">Chưa bắt đầu</span></div>
+          <div class="stat-grid live-stat-grid"><div class="stat-card"><span>Packet đã nhận</span><strong id="live-packets">0</strong><small id="live-drops">0 packet mất</small></div><div class="stat-card"><span>Flow đang mở</span><strong id="live-active-flows">0</strong><small id="live-queue">Queue: 0 MiB</small></div><div class="stat-card"><span>Flow đã dự đoán</span><strong id="live-predicted">0</strong><small id="live-pending">Đang chờ flow hoàn tất / watermark</small><small id="live-skipped">0 flow bị bỏ qua</small></div><div class="stat-card"><span>Nhãn tấn công dự đoán</span><strong class="attack-number" id="live-attack">0</strong><small>Kết quả của model, chưa phải ground truth</small></div></div>
+          <div id="live-session-reason" class="notice warning" role="status" hidden></div>
+          <p id="live-quality" class="notice warning">Chất lượng phiên: đang chờ.</p>
+          <section class="card distribution-card live-distribution"><h3>Phân bố nhãn live</h3><div id="live-distribution"><p class="muted">Chưa có flow đủ điều kiện dự đoán.</p></div></section>
+          <section class="card table-card">
+            <div class="table-heading"><h3>Dự đoán gần nhất</h3><span id="live-table-count" role="status">0 flow</span></div>
+            <form id="live-filters" class="result-filters" aria-label="Lọc kết quả Live">
+              <div class="form-field"><label for="live-filter-source">IP nguồn</label><input id="live-filter-source" type="text" placeholder="Ví dụ: 192.168.1.11" autocomplete="off" spellcheck="false"></div>
+              <div class="form-field"><label for="live-filter-destination">IP đích</label><input id="live-filter-destination" type="text" placeholder="Nhập đầy đủ IP đích" autocomplete="off" spellcheck="false"></div>
+              <div class="form-field"><label for="live-filter-label">Nhãn dự đoán</label><select id="live-filter-label"><option value="">Tất cả</option></select></div>
+              <div class="filter-actions"><button type="submit" class="primary-button">Lọc</button><button id="live-clear-filters" type="button" class="secondary-button">Xóa bộ lọc</button></div>
+              <p class="filter-hint">Lọc trong tối đa 2.000 kết quả gần nhất trên web. Khớp chính xác IP và đồng thời các tiêu chí đã nhập; file tải xuống chứa toàn bộ kết quả.</p>
+            </form>
+            <div class="table-scroll"><table><thead><tr><th>Flow ID</th><th>IP nguồn</th><th>IP đích</th><th>Thời gian bắt đầu</th><th>Nhãn dự đoán</th><th>Điểm softmax</th><th>Lịch sử</th></tr></thead><tbody id="live-results-body"></tbody></table></div><div class="live-table-footer"><span>Giữ tối đa 2.000 kết quả gần nhất trên web.</span><a id="live-rejected-download" class="secondary-button" href="#" hidden>Tải flow bị loại</a><a id="live-flows-download" class="secondary-button" href="#" hidden>Tải feature CSV</a><a id="live-download" class="secondary-button" href="#" hidden>Tải dự đoán CSV</a></div>
+          </section>
+        </section>
+      </section>
+      <section id="history-panel" role="tabpanel" aria-labelledby="history-tab" hidden>
+        <div class="results-heading history-heading"><div><p class="eyebrow">KẾT QUẢ ĐÃ LƯU</p><h2>Lịch sử Live</h2><p>Xem lại các phiên trong runtime/live, kể cả sau khi khởi động lại server.</p></div><button id="history-refresh" type="button" class="secondary-button">Làm mới</button></div>
+        <div id="history-list-error" class="notice error" role="alert" hidden></div>
+        <section class="card table-card">
+          <div class="table-heading"><h3>Phiên capture đã lưu</h3><span id="history-list-count" role="status">Chưa tải lịch sử</span></div>
+          <div class="table-scroll"><table><thead><tr><th>Mã phiên</th><th>Bắt đầu</th><th>Dataset / Model</th><th>Trạng thái</th><th>Chất lượng</th><th>Dự đoán</th><th></th></tr></thead><tbody id="history-list-body"></tbody></table></div>
+          <div class="pagination"><span id="history-list-description"></span><div><button id="history-list-previous" type="button" class="pagination-button" disabled>Trước</button><span id="history-list-page"></span><button id="history-list-next" type="button" class="pagination-button" disabled>Sau</button></div></div>
+        </section>
+        <section id="history-detail" aria-labelledby="history-detail-title" hidden>
+          <div class="results-heading"><div><p class="eyebrow">CHI TIẾT PHIÊN</p><h2 id="history-detail-title">Kết quả đã lưu</h2><p id="history-context"></p><p id="history-times"></p></div><span id="history-status" class="status-pill pending"></span></div>
+          <div id="history-metadata-warning" class="notice warning" role="status" hidden></div>
+          <div id="history-detail-error" class="notice error" role="alert" hidden></div>
+          <div class="stat-grid"><div class="stat-card"><span>Dự đoán đã lưu</span><strong id="history-stat-total">—</strong><small>Toàn bộ file dự đoán</small></div><div class="stat-card"><span>Dự đoán tấn công</span><strong id="history-stat-attack" class="attack-number">—</strong><small>Kết quả của model</small></div><div class="stat-card"><span>Dự đoán BENIGN</span><strong id="history-stat-benign" class="benign-number">—</strong><small>Toàn bộ nhãn đã lưu</small></div><div class="stat-card"><span>Flow bị bỏ qua</span><strong id="history-stat-skipped">—</strong><small id="history-drops">Drops: chưa có thống kê</small></div></div>
+          <section class="card distribution-card live-distribution"><h3>Phân bố nhãn đã lưu</h3><div id="history-distribution"></div></section>
+          <section class="card table-card">
+            <div class="table-heading"><h3>Toàn bộ kết quả dự đoán</h3><span id="history-table-count" role="status"></span></div>
+            <form id="history-filters" class="result-filters" aria-label="Lọc lịch sử Live">
+              <div class="form-field"><label for="history-filter-source">IP nguồn</label><input id="history-filter-source" type="text" placeholder="Nhập đầy đủ IP nguồn" autocomplete="off" spellcheck="false"></div>
+              <div class="form-field"><label for="history-filter-destination">IP đích</label><input id="history-filter-destination" type="text" placeholder="Nhập đầy đủ IP đích" autocomplete="off" spellcheck="false"></div>
+              <div class="form-field"><label for="history-filter-label">Nhãn dự đoán</label><select id="history-filter-label"><option value="">Tất cả</option></select></div>
+              <div class="filter-actions"><button id="history-apply-filters" type="submit" class="primary-button">Lọc</button><button id="history-clear-filters" type="button" class="secondary-button">Xóa bộ lọc</button></div>
+              <p class="filter-hint">Lọc trên toàn bộ file, không giới hạn 2.000 dòng. IP khớp chính xác, các tiêu chí kết hợp AND. File tải xuống luôn giữ đầy đủ dữ liệu.</p>
+            </form>
+            <div class="table-scroll"><table><thead><tr><th>STT</th><th>Flow ID</th><th>IP nguồn</th><th>IP đích</th><th>Thời gian bắt đầu</th><th>Nhãn dự đoán</th><th>Điểm softmax</th><th>Lịch sử</th><th>Lý do đóng</th></tr></thead><tbody id="history-results-body"></tbody></table></div>
+            <div class="pagination history-pagination"><span id="history-page-description" role="status"></span><div><label for="history-page-size">Hàng/trang</label><select id="history-page-size"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select><button id="history-previous" type="button" class="pagination-button" disabled>Trước</button><span id="history-page-number"></span><button id="history-next" type="button" class="pagination-button" disabled>Sau</button></div><form id="history-go-form" class="history-go-form"><label for="history-go-page">Đến trang</label><input id="history-go-page" type="number" min="1" value="1" step="1"><button id="history-go-button" type="submit" class="pagination-button">Đi</button></form></div>
+            <div class="live-table-footer"><span>Đọc kết quả đã lưu, không chạy lại model.</span><div class="result-actions"><a id="history-download-predictions" class="secondary-button" href="#" hidden>Tải dự đoán CSV</a><a id="history-download-flows" class="secondary-button" href="#" hidden>Tải feature CSV</a><a id="history-download-rejected" class="secondary-button" href="#" hidden>Tải flow bị loại</a><a id="history-download-health" class="secondary-button" href="#" hidden>Tải health</a></div></div>
+          </section>
+        </section>
+      </section>
+      <footer class="page-footer">Phân loại flow hoàn tất bằng model đã huấn luyện. Score là điểm softmax của model; accuracy được tính riêng khi CSV có nhãn.</footer>
+    </div>
+  </main>
+</body>
+</html>

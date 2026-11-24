@@ -1,0 +1,7 @@
+{
+  "sequence_length": 16,
+  "block_size": 64,
+  "session_gap_seconds": 120,
+  "horizon_seconds": 600,
+  "time_rule": "cicids-daytime-v1"
+}

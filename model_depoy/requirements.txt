@@ -1,0 +1,18 @@
+# Python 3.13.x, Windows x64 / Linux x86_64.
+# Direct runtime dependencies; pip resolves their transitive dependencies.
+# Versions match tested_environment.json and the saved model/preprocessing bundles.
+# Linux CPU inference still requires passing preflight.py on the target machine.
+# No GPU required. No notebook/training/web-framework packages are needed.
+
+torch==2.11.0
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# System prerequisites, NOT pip packages:
+# - Live on Linux: installed libpcap + existing CAP_NET_RAW capture permission.
+# - Live on Windows: installed Npcap with capture allowed for the current user.
+# Python standard-library modules (ctypes, http.server, csv, json, etc.) are included with Python.
+# This file does not install Python, drivers, system libraries or permissions.

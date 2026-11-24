@@ -1,0 +1,6 @@
+﻿Flow ID,Source IP,Destination IP,Timestamp,Flow Duration,Source Port,Destination Port,Total Fwd Packets,Total Backward Packets,Total Length of Fwd Packets,Total Length of Bwd Packets,Fwd Packet Length Mean,Bwd Packet Length Mean,Flow IAT Mean,Flow IAT Std,Flow Bytes/s,Flow Packets/s,Protocol
+synthetic-1,192.0.2.10,198.51.100.20,2018-12-01 10:00:00.000000,1000000,50000,443,2,1,120,60,60,60,500000,0,180,3,6
+synthetic-2,192.0.2.10,198.51.100.20,2018-12-01 10:00:01.000000,1000000,50001,443,2,1,120,60,60,60,500000,0,180,3,6
+synthetic-3,192.0.2.10,198.51.100.20,2018-12-01 10:00:02.000000,1000000,50002,443,2,1,120,60,60,60,500000,0,180,3,6
+synthetic-4,192.0.2.10,198.51.100.20,2018-12-01 10:00:03.000000,1000000,50003,443,2,1,120,60,60,60,500000,0,180,3,6
+synthetic-5,192.0.2.10,198.51.100.20,2018-12-01 10:00:04.000000,1000000,50004,443,2,1,120,60,60,60,500000,0,180,3,6
