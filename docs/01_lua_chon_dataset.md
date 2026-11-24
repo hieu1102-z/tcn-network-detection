@@ -1,5 +1,7 @@
 # Giai đoạn 1 — Lựa chọn và quản lý dataset
 
+Cập nhật phương pháp 12/11/2026: đã chọn CICDDoS2019 và CICIDS2017; mỗi bộ tạo một benchmark khoảng 200.000 flow theo [03](03_tien_xu_ly_va_chia_tap.md). CSV có metadata là nguồn train chính; PCAP nhỏ phục vụ feature contract/parity và lab, không cần trích lại toàn bộ benchmark.
+
 ## 1. Mục tiêu, input và output
 
 **Mục tiêu:** chọn ít nhất hai bộ dữ liệu phù hợp với phát hiện tấn công mạng và có đủ thông tin để kiểm chứng mô hình chuỗi.
@@ -10,7 +12,7 @@
 
 ## 2. Hai bộ dữ liệu lựa chọn
 
-| Tiêu chí | CICDDoS2019 — đã chọn | CICIDS2017 — đề xuất bổ sung |
+| Tiêu chí | CICDDoS2019 — đã chọn | CICIDS2017 — đã chọn |
 | --- | --- | --- |
 | Trọng tâm | Phát hiện và phân loại DDoS | Phát hiện xâm nhập mạng với nhiều họ tấn công |
 | Dữ liệu công bố | Flow CSV và PCAP | Flow CSV và PCAP |
@@ -20,7 +22,7 @@
 
 Nguồn dữ liệu: [CICDDoS2019 — UNB](https://www.unb.ca/cic/datasets/ddos-2019.html), [CICIDS2017 — UNB](https://www.unb.ca/cic/datasets/ids-2017.html). Trích dẫn công trình tương ứng khi sử dụng hoặc công bố lại dữ liệu.
 
-**Lý do đề xuất CICIDS2017:** thuận tiện xây pipeline xử lý flow tương tự, trong khi mở rộng loại tấn công để kiểm chứng. Hai bộ vẫn có liên hệ về nguồn và công cụ trích đặc trưng; thành công trên cả hai không đồng nghĩa tổng quát hóa tới mọi mạng thực tế. Đây là lựa chọn thực nghiệm của đề tài.
+**Lý do chọn CICIDS2017:** thuận tiện xây pipeline xử lý flow tương tự, trong khi mở rộng loại tấn công để kiểm chứng. Hai bộ vẫn có liên hệ về nguồn và công cụ trích đặc trưng; thành công trên cả hai không đồng nghĩa tổng quát hóa tới mọi mạng thực tế. Đây là lựa chọn thực nghiệm của đề tài.
 
 ## 3. Chốt phạm vi bài toán trước EDA chuyên sâu
 
@@ -42,7 +44,7 @@ Bao gồm BENIGN trong không gian nhãn chính; lưu `label_multiclass_id` và 
 ## 4. Các bước thực hiện
 
 1. Kiểm kê mọi CSV hiện có: tên, đường dẫn, byte size, SHA-256, số dòng, header, nhãn, khoảng thời gian, nguồn tải.
-2. Tải bộ thứ hai từ đường dẫn chính thức; lưu ngày truy cập, tên gói và bản gốc. Nếu dùng mirror phải ghi URL, người phát hành, biến đổi đã thực hiện và khả năng đối chiếu hash.
+2. Với hai bộ đã có, xác minh nguồn tải, ngày truy cập, tên gói và bản gốc; chỉ tải bổ sung khi thiếu nguồn/schema cần thiết. Nếu dùng mirror phải ghi URL, người phát hành, biến đổi đã thực hiện và khả năng đối chiếu hash.
 3. Giữ raw bất biến; xử lý trong `interim`/`processed`. Không đổi tên nhãn ngay trong raw.
 4. Phân biệt bản CSV dành cho ML và bản có metadata. Kiểm tra trực tiếp header và mẫu thời gian; không giả định mọi bản tải có cùng schema.
 5. Tạo từ điển alias cho tên cột, kiểu, đơn vị và ý nghĩa. Tên giống nhau chưa chắc cùng cách tính.
@@ -70,7 +72,7 @@ Mỗi `dataset_card.md` cần có: mục đích thu thập, nguồn, phạm vi d
 | Nhãn | Có BENIGN và ATTACK, mapping được kiểm tra | Tìm lại bản dữ liệu hoặc thay phạm vi minh bạch |
 | Chuỗi thời gian | Có timestamp và khóa nhóm đủ tin cậy | Lấy bản có metadata/PCAP; chưa triển khai TCN theo thời gian |
 | Khả thi | Có dự toán RAM, disk, thời gian | Dùng chunk hoặc subset xác định trước |
-| Đủ hỗ trợ đánh giá | Các split có hai lớp và nhiều block độc lập | Thiết kế lại split trước huấn luyện, ghi lại lý do |
+| Đủ hỗ trợ đánh giá | Đa lớp: nhãn test có trong train, báo support từng lớp/split và số nhóm độc lập | Thiết kế lại trước train hoặc ghi thiếu bằng chứng; không dùng binary thay thế |
 
 Không cho điểm dataset dựa trên việc TCN dễ thắng. Số lượng tối thiểu từng lớp phụ thuộc độ chính xác ước lượng cần đạt; báo cáo support và CI thay vì đặt một số mẫu tùy ý rồi xem là đủ.
 

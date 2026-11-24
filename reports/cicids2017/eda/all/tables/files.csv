@@ -1,9 +1,9 @@
 ﻿,file,bytes_on_disk,rows_loaded,columns
-0,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,77123859,225745,79
-1,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,76906168,286467,79
-2,Friday-WorkingHours-Morning.pcap_ISCX.csv,58316725,191033,79
-3,Monday-WorkingHours.pcap_ISCX.csv,176927918,529918,79
-4,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,83102436,288602,79
-5,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,52023263,170366,79
-6,Tuesday-WorkingHours.pcap_ISCX.csv,135078995,445909,79
-7,Wednesday-workingHours.pcap_ISCX.csv,225166395,692703,79
+0,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,96101069,225745,85
+1,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,101874777,286467,85
+2,Friday-WorkingHours-Morning.pcap_ISCX.csv,75386737,191033,85
+3,Monday-WorkingHours.pcap_ISCX.csv,268649908,529918,85
+4,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,108723183,288602,85
+5,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,92030223,458968,85
+6,Tuesday-WorkingHours.pcap_ISCX.csv,174696560,445909,85
+7,Wednesday-workingHours.pcap_ISCX.csv,285642925,692703,85

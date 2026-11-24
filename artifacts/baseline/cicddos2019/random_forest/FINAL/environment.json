@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-11-18T10:34:59.706329+00:00",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "d:\\_Code\\ATTT\\tcn-network-detection\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "logical_cpus": 12,
+  "n_jobs": 4,
+  "ram_bytes": 16802910208,
+  "peak_ram_bytes": null,
+  "peak_ram_method": "not measured",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "joblib": "1.6.0",
+    "ipykernel": "7.4.0",
+    "jupyter": "1.1.1",
+    "tqdm": "4.70.1"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "dataset": "cicids2017",
+  "training_scope": "offline_csv",
+  "excluded_labels": {
+    "Heartbleed": "Only 11 EDA rows; validation/test support too small for the main benchmark.",
+    "Web Attack - Sql Injection": "Only 21 EDA rows and two components in the previous run; cannot cover three isolated splits.",
+    "Infiltration": "Only 36 EDA rows; previous validation/test support was 6/5.",
+    "Web Attack - XSS": "10-class scope decision 2026-11-17: 652 EDA rows; previous validation/test support was 115/68 across only 2/2 components.",
+    "Web Attack - Brute Force": "10-class scope decision 2026-11-17: 1507 EDA rows; previous validation/test support was 210/213 across only 4/4 components."
+  },
+  "numeric_features": [
+    "Flow Duration",
+    "Source Port",
+    "Destination Port",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow Bytes/s",
+    "Flow Packets/s"
+  ],
+  "sequence_length": 16,
+  "block_size": 64,
+  "session_gap_seconds": 120,
+  "horizon_seconds": 600,
+  "shard_rows": 25000,
+  "time_rule": "cicids-daytime-v1",
+  "time_validation": {
+    "status": "accepted_approximate",
+    "evidence": [
+      "private/note/full-preprocess-verification-20261112/report.md",
+      "private/note/timestamp-source-verification-20261111.md",
+      "private/note/cicids2017-friday-pcap-verification-20261111.md"
+    ],
+    "scope": "User accepted the documented CSV approximate-time policy on 2026-11-12; this is not exact-clock verification."
+  },
+  "feature_validation": {
+    "status": "provisional",
+    "evidence": [
+      "private/note/full-preprocess-verification-20261112/report.md",
+      "private/note/extractor-smoke-20261112-131228/analysis/report.md",
+      "private/note/extractor-smoke-20261112-131228/analysis/filtered-20261112-133257/audit/report.md"
+    ],
+    "scope": "Filtered Friday TCP/UDP smoke has no discarded packets. 32 physical intervals support captured-tail versus IP-payload byte mismatch; adapter/rounding and broader/DDoS parity pending.",
+    "observed_extractor_commit": "acaf8bea8611fb4b996b4d33964dfd9155d9efdf"
+  },
+  "notes": "CSV approximate-time benchmark accepted; 13 numeric candidates plus Protocol. Linux feature parity is pending. Compact v2 scratch, selected-only fingerprints; CLI controls target rows/seed/ratios.",
+  "time_semantics": {
+    "ordering": "approximate",
+    "timezone": "capture-local-naive",
+    "exact_packet_order": false,
+    "missing_seconds": "not reconstructed",
+    "scope": "within-capture group benchmark; not exact event-time/UTC evaluation"
+  },
+  "disk_estimate": {
+    "expected_rows": 3119345,
+    "basis": "Full CSV EDA/audit counts for current source inventory; update when sources change."
+  }
+}

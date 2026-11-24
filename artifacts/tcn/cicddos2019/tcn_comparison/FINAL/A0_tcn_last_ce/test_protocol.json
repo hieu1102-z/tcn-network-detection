@@ -1,0 +1,6 @@
+{
+  "policy": "manual_after_model_validation_success",
+  "refit": false,
+  "checkpoint_sha256": "5370090ab5edf19fbdc70d4396c8014fcf8d628ca21d91ad9bbef71a3837594d",
+  "opened_utc": "2026-11-18T16:45:37.588731+00:00"
+}

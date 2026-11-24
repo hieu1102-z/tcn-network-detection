@@ -37,6 +37,12 @@ Ba mức phạm vi:
 
 Không cần dừng EDA, kiểm tra nhãn, baseline và TCN vì các câu hỏi này. Khi có phản hồi, ghi ngày, quyết định và cập nhật ma trận; không tự suy diễn phản hồi chưa có.
 
+## 3.1. Quyết định phương pháp ngày 12/11/2026
+
+Theo [kế hoạch hiện hành](../private/plan/master-plan-200k-tcn-linux.md): mỗi dataset một benchmark khoảng 200.000 unique flow, group split trong capture, một target/window có padding+mask cho mỗi flow; năm flow-only baseline và TCN dùng chung IDs/y. **RF-history và XGBoost-history bắt buộc theo phương pháp dự án trên cả hai dataset**, không thêm vào lời yêu cầu của thầy. Chỉ mở rộng TCN bằng masked attention pooling + last state; Linux phát hiện khi flow hoàn tất. Chi tiết ở 03–06/10, không đổi phân loại R-ID trong ma trận trên.
+
+Protocol này không chứng minh temporal/unseen-event generalization; biên tăng/CI/multi-seed vẫn là khuyến nghị. Chưa có số liệu thì không đánh dấu đạt R05 hoặc hoàn tất detector.
+
 ## 4. Thứ tự triển khai và nghiệm thu
 
 1. Khóa dữ liệu, phiên bản và nhãn; làm EDA toàn bộ bằng chunk.

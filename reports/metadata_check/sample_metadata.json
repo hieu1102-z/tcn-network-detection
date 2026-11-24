@@ -1,0 +1,1164 @@
+[
+  {
+    "dataset": "cicids2017",
+    "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+    "columns": 79,
+    "sample_rows": 10000,
+    "fields": "Flow Duration",
+    "stats": {
+      "Flow Duration": {
+        "examples": [
+          "3",
+          "109"
+        ],
+        "unique": 6614,
+        "min": 0.0,
+        "max": 119998109.0,
+        "negative": 0
+      }
+    }
+  },
+  {
+    "dataset": "cicids2017",
+    "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+    "columns": 79,
+    "sample_rows": 10000,
+    "fields": "Flow Duration",
+    "stats": {
+      "Flow Duration": {
+        "examples": [
+          "1266342",
+          "1319353"
+        ],
+        "unique": 6741,
+        "min": 0.0,
+        "max": 119998926.0,
+        "negative": 0
+      }
+    }
+  },
+  {
+    "dataset": "cicids2017",
+    "file": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+    "columns": 79,
+    "sample_rows": 10000,
+    "fields": "Flow Duration",
+    "stats": {
+      "Flow Duration": {
+        "examples": [
+          "112740690",
+          "112740560"
+        ],
+        "unique": 6686,
+        "min": 0.0,
+        "max": 119997623.0,
+        "negative": 0
+      }
+    }
+  },
+  {
+    "dataset": "cicids2017",
+    "file": "Monday-WorkingHours.pcap_ISCX.csv",
+    "columns": 79,
+    "sample_rows": 10000,
+    "fields": "Flow Duration",
+    "stats": {
+      "Flow Duration": {
+        "examples": [
+          "4",
+          "1"
+        ],
+        "unique": 8139,
+        "min": 0.0,
+        "max": 119999876.0,
+        "negative": 0
+      }
+    }
+  },
+  {
+    "dataset": "cicids2017",
+    "file": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+    "columns": 79,
+    "sample_rows": 10000,
+    "fields": "Flow Duration",
+    "stats": {
+      "Flow Duration": {
+        "examples": [
+          "166",
+          "83"
+        ],
+        "unique": 6475,
+        "min": -1.0,
+        "max": 119999005.0,
+        "negative": 1
+      }
+    }
+  },
+  {
+    "dataset": "cicids2017",
+    "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+    "columns": 79,
+    "sample_rows": 10000,
+    "fields": "Flow Duration",
+    "stats": {
+      "Flow Duration": {
+        "examples": [
+          "113095465",
+          "113473706"
+        ],
+        "unique": 6236,
+        "min": 0.0,
+        "max": 119999910.0,
+        "negative": 0
+      }
+    }
+  },
+  {
+    "dataset": "cicids2017",
+    "file": "Tuesday-WorkingHours.pcap_ISCX.csv",
+    "columns": 79,
+    "sample_rows": 10000,
+    "fields": "Flow Duration",
+    "stats": {
+      "Flow Duration": {
+        "examples": [
+          "640",
+          "900"
+        ],
+        "unique": 8165,
+        "min": 0.0,
+        "max": 119997345.0,
+        "negative": 0
+      }
+    }
+  },
+  {
+    "dataset": "cicids2017",
+    "file": "Wednesday-workingHours.pcap_ISCX.csv",
+    "columns": 79,
+    "sample_rows": 10000,
+    "fields": "Flow Duration",
+    "stats": {
+      "Flow Duration": {
+        "examples": [
+          "38308",
+          "479"
+        ],
+        "unique": 8042,
+        "min": -1.0,
+        "max": 119999979.0,
+        "negative": 1
+      }
+    }
+  },
+  {
+    "dataset": "cicddos2019",
+    "file": "DrDoS_DNS.csv",
+    "columns": 88,
+    "sample_rows": 10000,
+    "fields": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Flow ID",
+      "Flow Duration",
+      "Protocol"
+    ],
+    "stats": {
+      "Source IP": {
+        "examples": [
+          "172.16.0.5",
+          "192.168.50.1"
+        ],
+        "unique": 64,
+        "top": [
+          {
+            "Name": "172.16.0.5",
+            "Count": 8611
+          },
+          {
+            "Name": "192.168.50.1",
+            "Count": 515
+          },
+          {
+            "Name": "192.168.50.8",
+            "Count": 270
+          }
+        ],
+        "valid": 10000
+      },
+      "Destination IP": {
+        "examples": [
+          "192.168.50.1",
+          "172.16.0.5"
+        ],
+        "unique": 76,
+        "top": [
+          {
+            "Name": "192.168.50.1",
+            "Count": 8613
+          },
+          {
+            "Name": "172.16.0.5",
+            "Count": 509
+          },
+          {
+            "Name": "4.2.2.4",
+            "Count": 280
+          }
+        ],
+        "valid": 10000
+      },
+      "Timestamp": {
+        "examples": [
+          "2018-12-01 10:51:39.813448",
+          "2018-12-01 10:51:39.820842"
+        ],
+        "unique": 10000,
+        "min": "2018-12-01T10:51:39.8134480",
+        "max": "2018-12-01T10:58:29.1673680",
+        "backwards": 0
+      },
+      "Flow ID": {
+        "examples": [
+          "172.16.0.5-192.168.50.1-634-60495-17",
+          "172.16.0.5-192.168.50.1-60495-634-17"
+        ],
+        "unique": 9348
+      },
+      "Flow Duration": {
+        "examples": [
+          "28415",
+          "2"
+        ],
+        "unique": 7256,
+        "min": 0.0,
+        "max": 119819608.0,
+        "negative": 0
+      },
+      "Protocol": {
+        "examples": [
+          "17",
+          "17"
+        ],
+        "unique": 3
+      }
+    }
+  },
+  {
+    "dataset": "cicddos2019",
+    "file": "DrDoS_LDAP.csv",
+    "columns": 88,
+    "sample_rows": 10000,
+    "fields": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Flow ID",
+      "Flow Duration",
+      "Protocol"
+    ],
+    "stats": {
+      "Source IP": {
+        "examples": [
+          "172.16.0.5",
+          "172.16.0.5"
+        ],
+        "unique": 4,
+        "top": [
+          {
+            "Name": "172.16.0.5",
+            "Count": 9991
+          },
+          {
+            "Name": "192.168.50.1",
+            "Count": 7
+          },
+          {
+            "Name": "192.168.50.253",
+            "Count": 1
+          }
+        ],
+        "valid": 10000
+      },
+      "Destination IP": {
+        "examples": [
+          "192.168.50.1",
+          "192.168.50.1"
+        ],
+        "unique": 4,
+        "top": [
+          {
+            "Name": "192.168.50.1",
+            "Count": 9991
+          },
+          {
+            "Name": "172.16.0.5",
+            "Count": 7
+          },
+          {
+            "Name": "224.0.0.5",
+            "Count": 1
+          }
+        ],
+        "valid": 10000
+      },
+      "Timestamp": {
+        "examples": [
+          "2018-12-01 11:22:40.254769",
+          "2018-12-01 11:22:40.255361"
+        ],
+        "unique": 10000,
+        "min": "2018-12-01T11:22:40.2547690",
+        "max": "2018-12-01T11:22:42.9985480",
+        "backwards": 0
+      },
+      "Flow ID": {
+        "examples": [
+          "172.16.0.5-192.168.50.1-0-0-0",
+          "172.16.0.5-192.168.50.1-900-1808-17"
+        ],
+        "unique": 9998
+      },
+      "Flow Duration": {
+        "examples": [
+          "9141643",
+          "1"
+        ],
+        "unique": 116,
+        "min": 0.0,
+        "max": 9141643.0,
+        "negative": 0
+      },
+      "Protocol": {
+        "examples": [
+          "0",
+          "17"
+        ],
+        "unique": 3
+      }
+    }
+  },
+  {
+    "dataset": "cicddos2019",
+    "file": "DrDoS_MSSQL.csv",
+    "columns": 88,
+    "sample_rows": 10000,
+    "fields": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Flow ID",
+      "Flow Duration",
+      "Protocol"
+    ],
+    "stats": {
+      "Source IP": {
+        "examples": [
+          "172.16.0.5",
+          "172.16.0.5"
+        ],
+        "unique": 3,
+        "top": [
+          {
+            "Name": "172.16.0.5",
+            "Count": 9996
+          },
+          {
+            "Name": "192.168.50.1",
+            "Count": 3
+          },
+          {
+            "Name": "192.168.50.253",
+            "Count": 1
+          }
+        ],
+        "valid": 10000
+      },
+      "Destination IP": {
+        "examples": [
+          "192.168.50.1",
+          "192.168.50.1"
+        ],
+        "unique": 3,
+        "top": [
+          {
+            "Name": "192.168.50.1",
+            "Count": 9996
+          },
+          {
+            "Name": "172.16.0.5",
+            "Count": 3
+          },
+          {
+            "Name": "224.0.0.5",
+            "Count": 1
+          }
+        ],
+        "valid": 10000
+      },
+      "Timestamp": {
+        "examples": [
+          "2018-12-01 11:32:32.915441",
+          "2018-12-01 11:32:32.915442"
+        ],
+        "unique": 10000,
+        "min": "2018-12-01T11:32:32.9154410",
+        "max": "2018-12-01T11:32:35.8801880",
+        "backwards": 0
+      },
+      "Flow ID": {
+        "examples": [
+          "172.16.0.5-192.168.50.1-0-0-0",
+          "172.16.0.5-192.168.50.1-850-20345-17"
+        ],
+        "unique": 10000
+      },
+      "Flow Duration": {
+        "examples": [
+          "119151083",
+          "1"
+        ],
+        "unique": 121,
+        "min": 0.0,
+        "max": 119151083.0,
+        "negative": 0
+      },
+      "Protocol": {
+        "examples": [
+          "0",
+          "17"
+        ],
+        "unique": 3
+      }
+    }
+  },
+  {
+    "dataset": "cicddos2019",
+    "file": "DrDoS_NetBIOS.csv",
+    "columns": 88,
+    "sample_rows": 10000,
+    "fields": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Flow ID",
+      "Flow Duration",
+      "Protocol"
+    ],
+    "stats": {
+      "Source IP": {
+        "examples": [
+          "172.16.0.5",
+          "172.16.0.5"
+        ],
+        "unique": 6,
+        "top": [
+          {
+            "Name": "172.16.0.5",
+            "Count": 9967
+          },
+          {
+            "Name": "192.168.50.8",
+            "Count": 26
+          },
+          {
+            "Name": "74.208.236.171",
+            "Count": 3
+          }
+        ],
+        "valid": 10000
+      },
+      "Destination IP": {
+        "examples": [
+          "192.168.50.1",
+          "192.168.50.1"
+        ],
+        "unique": 9,
+        "top": [
+          {
+            "Name": "192.168.50.1",
+            "Count": 9967
+          },
+          {
+            "Name": "74.208.236.171",
+            "Count": 15
+          },
+          {
+            "Name": "8.8.8.8",
+            "Count": 6
+          }
+        ],
+        "valid": 10000
+      },
+      "Timestamp": {
+        "examples": [
+          "2018-12-01 11:47:08.463789",
+          "2018-12-01 11:47:08.464316"
+        ],
+        "unique": 10000,
+        "min": "2018-12-01T11:47:08.4637890",
+        "max": "2018-12-01T11:47:09.8766600",
+        "backwards": 0
+      },
+      "Flow ID": {
+        "examples": [
+          "172.16.0.5-192.168.50.1-34012-2334-17",
+          "172.16.0.5-192.168.50.1-34013-50170-17"
+        ],
+        "unique": 9994
+      },
+      "Flow Duration": {
+        "examples": [
+          "1",
+          "1"
+        ],
+        "unique": 76,
+        "min": 0.0,
+        "max": 119708369.0,
+        "negative": 0
+      },
+      "Protocol": {
+        "examples": [
+          "17",
+          "17"
+        ],
+        "unique": 3
+      }
+    }
+  },
+  {
+    "dataset": "cicddos2019",
+    "file": "DrDoS_NTP.csv",
+    "columns": 88,
+    "sample_rows": 10000,
+    "fields": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Flow ID",
+      "Flow Duration",
+      "Protocol"
+    ],
+    "stats": {
+      "Source IP": {
+        "examples": [
+          "172.16.0.5",
+          "172.16.0.5"
+        ],
+        "unique": 257,
+        "top": [
+          {
+            "Name": "192.168.50.7",
+            "Count": 2991
+          },
+          {
+            "Name": "192.168.50.6",
+            "Count": 1785
+          },
+          {
+            "Name": "192.168.50.8",
+            "Count": 1683
+          }
+        ],
+        "valid": 10000
+      },
+      "Destination IP": {
+        "examples": [
+          "192.168.50.1",
+          "192.168.50.1"
+        ],
+        "unique": 296,
+        "top": [
+          {
+            "Name": "4.2.2.4",
+            "Count": 2581
+          },
+          {
+            "Name": "192.168.50.1",
+            "Count": 1374
+          },
+          {
+            "Name": "192.168.50.7",
+            "Count": 639
+          }
+        ],
+        "valid": 10000
+      },
+      "Timestamp": {
+        "examples": [
+          "2018-12-01 09:17:11.183810",
+          "2018-12-01 09:17:11.205636"
+        ],
+        "unique": 9997,
+        "min": "2018-12-01T09:17:11.1838100",
+        "max": "2018-12-01T10:01:01.0790030",
+        "backwards": 0
+      },
+      "Flow ID": {
+        "examples": [
+          "172.16.0.5-192.168.50.1-60675-80-6",
+          "172.16.0.5-192.168.50.1-60676-80-6"
+        ],
+        "unique": 5443
+      },
+      "Flow Duration": {
+        "examples": [
+          "5220876",
+          "12644252"
+        ],
+        "unique": 5259,
+        "min": 0.0,
+        "max": 119995906.0,
+        "negative": 0
+      },
+      "Protocol": {
+        "examples": [
+          "6",
+          "6"
+        ],
+        "unique": 3
+      }
+    }
+  },
+  {
+    "dataset": "cicddos2019",
+    "file": "DrDoS_SNMP.csv",
+    "columns": 88,
+    "sample_rows": 10000,
+    "fields": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Flow ID",
+      "Flow Duration",
+      "Protocol"
+    ],
+    "stats": {
+      "Source IP": {
+        "examples": [
+          "172.16.0.5",
+          "172.16.0.5"
+        ],
+        "unique": 4,
+        "top": [
+          {
+            "Name": "172.16.0.5",
+            "Count": 9996
+          },
+          {
+            "Name": "192.168.50.7",
+            "Count": 2
+          },
+          {
+            "Name": "192.168.50.1",
+            "Count": 1
+          }
+        ],
+        "valid": 10000
+      },
+      "Destination IP": {
+        "examples": [
+          "192.168.50.1",
+          "192.168.50.1"
+        ],
+        "unique": 4,
+        "top": [
+          {
+            "Name": "192.168.50.1",
+            "Count": 9996
+          },
+          {
+            "Name": "216.58.219.202",
+            "Count": 2
+          },
+          {
+            "Name": "172.16.0.5",
+            "Count": 1
+          }
+        ],
+        "valid": 10000
+      },
+      "Timestamp": {
+        "examples": [
+          "2018-12-01 12:00:13.902782",
+          "2018-12-01 12:00:13.902785"
+        ],
+        "unique": 10000,
+        "min": "2018-12-01T12:00:13.9027820",
+        "max": "2018-12-01T12:00:15.2306140",
+        "backwards": 0
+      },
+      "Flow ID": {
+        "examples": [
+          "172.16.0.5-192.168.50.1-528-47330-17",
+          "172.16.0.5-192.168.50.1-529-26888-17"
+        ],
+        "unique": 9998
+      },
+      "Flow Duration": {
+        "examples": [
+          "2",
+          "1"
+        ],
+        "unique": 50,
+        "min": 0.0,
+        "max": 32580.0,
+        "negative": 0
+      },
+      "Protocol": {
+        "examples": [
+          "17",
+          "17"
+        ],
+        "unique": 2
+      }
+    }
+  },
+  {
+    "dataset": "cicddos2019",
+    "file": "DrDoS_SSDP.csv",
+    "columns": 88,
+    "sample_rows": 10000,
+    "fields": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Flow ID",
+      "Flow Duration",
+      "Protocol"
+    ],
+    "stats": {
+      "Source IP": {
+        "examples": [
+          "172.16.0.5",
+          "172.16.0.5"
+        ],
+        "unique": 4,
+        "top": [
+          {
+            "Name": "172.16.0.5",
+            "Count": 9948
+          },
+          {
+            "Name": "192.168.50.6",
+            "Count": 46
+          },
+          {
+            "Name": "192.168.50.1",
+            "Count": 3
+          }
+        ],
+        "valid": 10000
+      },
+      "Destination IP": {
+        "examples": [
+          "192.168.50.1",
+          "192.168.50.1"
+        ],
+        "unique": 8,
+        "top": [
+          {
+            "Name": "192.168.50.1",
+            "Count": 9948
+          },
+          {
+            "Name": "4.2.2.4",
+            "Count": 22
+          },
+          {
+            "Name": "74.208.236.171",
+            "Count": 16
+          }
+        ],
+        "valid": 10000
+      },
+      "Timestamp": {
+        "examples": [
+          "2018-12-01 12:23:13.663425",
+          "2018-12-01 12:23:13.663475"
+        ],
+        "unique": 10000,
+        "min": "2018-12-01T12:23:13.6634250",
+        "max": "2018-12-01T12:23:14.8631420",
+        "backwards": 0
+      },
+      "Flow ID": {
+        "examples": [
+          "172.16.0.5-192.168.50.1-0-0-0",
+          "172.16.0.5-192.168.50.1-700-36081-17"
+        ],
+        "unique": 9994
+      },
+      "Flow Duration": {
+        "examples": [
+          "119714230",
+          "2"
+        ],
+        "unique": 117,
+        "min": 0.0,
+        "max": 119714230.0,
+        "negative": 0
+      },
+      "Protocol": {
+        "examples": [
+          "0",
+          "17"
+        ],
+        "unique": 3
+      }
+    }
+  },
+  {
+    "dataset": "cicddos2019",
+    "file": "DrDoS_UDP.csv",
+    "columns": 88,
+    "sample_rows": 10000,
+    "fields": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Flow ID",
+      "Flow Duration",
+      "Protocol"
+    ],
+    "stats": {
+      "Source IP": {
+        "examples": [
+          "172.16.0.5",
+          "172.16.0.5"
+        ],
+        "unique": 2,
+        "top": [
+          {
+            "Name": "172.16.0.5",
+            "Count": 9998
+          },
+          {
+            "Name": "192.168.50.1",
+            "Count": 2
+          }
+        ],
+        "valid": 10000
+      },
+      "Destination IP": {
+        "examples": [
+          "192.168.50.1",
+          "192.168.50.1"
+        ],
+        "unique": 2,
+        "top": [
+          {
+            "Name": "192.168.50.1",
+            "Count": 9998
+          },
+          {
+            "Name": "172.16.0.5",
+            "Count": 2
+          }
+        ],
+        "valid": 10000
+      },
+      "Timestamp": {
+        "examples": [
+          "2018-12-01 12:36:57.628026",
+          "2018-12-01 12:36:57.628076"
+        ],
+        "unique": 9996,
+        "min": "2018-12-01T12:36:57.6280260",
+        "max": "2018-12-01T12:36:59.0067670",
+        "backwards": 0
+      },
+      "Flow ID": {
+        "examples": [
+          "172.16.0.5-192.168.50.1-43443-6652-17",
+          "172.16.0.5-192.168.50.1-54741-9712-17"
+        ],
+        "unique": 10000
+      },
+      "Flow Duration": {
+        "examples": [
+          "218395",
+          "108219"
+        ],
+        "unique": 3987,
+        "min": 0.0,
+        "max": 119999958.0,
+        "negative": 0
+      },
+      "Protocol": {
+        "examples": [
+          "17",
+          "17"
+        ],
+        "unique": 2
+      }
+    }
+  },
+  {
+    "dataset": "cicddos2019",
+    "file": "Syn.csv",
+    "columns": 88,
+    "sample_rows": 10000,
+    "fields": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Flow ID",
+      "Flow Duration",
+      "Protocol"
+    ],
+    "stats": {
+      "Source IP": {
+        "examples": [
+          "172.16.0.5",
+          "172.16.0.5"
+        ],
+        "unique": 3,
+        "top": [
+          {
+            "Name": "172.16.0.5",
+            "Count": 9998
+          },
+          {
+            "Name": "192.168.50.8",
+            "Count": 1
+          },
+          {
+            "Name": "52.43.17.8",
+            "Count": 1
+          }
+        ],
+        "valid": 10000
+      },
+      "Destination IP": {
+        "examples": [
+          "192.168.50.1",
+          "192.168.50.1"
+        ],
+        "unique": 3,
+        "top": [
+          {
+            "Name": "192.168.50.1",
+            "Count": 9998
+          },
+          {
+            "Name": "192.168.50.8",
+            "Count": 1
+          },
+          {
+            "Name": "52.43.17.8",
+            "Count": 1
+          }
+        ],
+        "valid": 10000
+      },
+      "Timestamp": {
+        "examples": [
+          "2018-12-01 13:30:30.741451",
+          "2018-12-01 13:30:30.741452"
+        ],
+        "unique": 10000,
+        "min": "2018-12-01T13:30:30.7414510",
+        "max": "2018-12-01T13:30:31.7594900",
+        "backwards": 0
+      },
+      "Flow ID": {
+        "examples": [
+          "172.16.0.5-192.168.50.1-53058-53058-6",
+          "172.16.0.5-192.168.50.1-32237-32237-6"
+        ],
+        "unique": 9999
+      },
+      "Flow Duration": {
+        "examples": [
+          "115799309",
+          "113973933"
+        ],
+        "unique": 4020,
+        "min": 0.0,
+        "max": 119999653.0,
+        "negative": 0
+      },
+      "Protocol": {
+        "examples": [
+          "6",
+          "6"
+        ],
+        "unique": 2
+      }
+    }
+  },
+  {
+    "dataset": "cicddos2019",
+    "file": "TFTP.csv",
+    "columns": 88,
+    "sample_rows": 10000,
+    "fields": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Flow ID",
+      "Flow Duration",
+      "Protocol"
+    ],
+    "stats": {
+      "Source IP": {
+        "examples": [
+          "172.16.0.5",
+          "172.16.0.5"
+        ],
+        "unique": 2,
+        "top": [
+          {
+            "Name": "172.16.0.5",
+            "Count": 9999
+          },
+          {
+            "Name": "192.168.50.1",
+            "Count": 1
+          }
+        ],
+        "valid": 10000
+      },
+      "Destination IP": {
+        "examples": [
+          "192.168.50.1",
+          "192.168.50.1"
+        ],
+        "unique": 2,
+        "top": [
+          {
+            "Name": "192.168.50.1",
+            "Count": 9999
+          },
+          {
+            "Name": "172.16.0.5",
+            "Count": 1
+          }
+        ],
+        "valid": 10000
+      },
+      "Timestamp": {
+        "examples": [
+          "2018-12-01 13:34:27.403713",
+          "2018-12-01 13:34:27.404124"
+        ],
+        "unique": 10000,
+        "min": "2018-12-01T13:34:27.4037130",
+        "max": "2018-12-01T13:34:28.3749100",
+        "backwards": 0
+      },
+      "Flow ID": {
+        "examples": [
+          "172.16.0.5-192.168.50.1-64670-64670-6",
+          "172.16.0.5-192.168.50.1-16405-16405-6"
+        ],
+        "unique": 10000
+      },
+      "Flow Duration": {
+        "examples": [
+          "13120080",
+          "3990342"
+        ],
+        "unique": 1841,
+        "min": 0.0,
+        "max": 119494463.0,
+        "negative": 0
+      },
+      "Protocol": {
+        "examples": [
+          "6",
+          "6"
+        ],
+        "unique": 3
+      }
+    }
+  },
+  {
+    "dataset": "cicddos2019",
+    "file": "UDPLag.csv",
+    "columns": 88,
+    "sample_rows": 10000,
+    "fields": [
+      "Source IP",
+      "Destination IP",
+      "Timestamp",
+      "Flow ID",
+      "Flow Duration",
+      "Protocol"
+    ],
+    "stats": {
+      "Source IP": {
+        "examples": [
+          "172.16.0.5",
+          "172.16.0.5"
+        ],
+        "unique": 2,
+        "top": [
+          {
+            "Name": "172.16.0.5",
+            "Count": 9998
+          },
+          {
+            "Name": "192.168.50.1",
+            "Count": 2
+          }
+        ],
+        "valid": 10000
+      },
+      "Destination IP": {
+        "examples": [
+          "192.168.50.1",
+          "192.168.50.1"
+        ],
+        "unique": 2,
+        "top": [
+          {
+            "Name": "192.168.50.1",
+            "Count": 9998
+          },
+          {
+            "Name": "172.16.0.5",
+            "Count": 2
+          }
+        ],
+        "valid": 10000
+      },
+      "Timestamp": {
+        "examples": [
+          "2018-12-01 13:04:45.928673",
+          "2018-12-01 13:04:45.928913"
+        ],
+        "unique": 10000,
+        "min": "2018-12-01T13:04:45.9286730",
+        "max": "2018-12-01T13:04:47.2034510",
+        "backwards": 0
+      },
+      "Flow ID": {
+        "examples": [
+          "172.16.0.5-192.168.50.1-58445-4463-17",
+          "172.16.0.5-192.168.50.1-36908-9914-17"
+        ],
+        "unique": 10000
+      },
+      "Flow Duration": {
+        "examples": [
+          "1",
+          "1"
+        ],
+        "unique": 3858,
+        "min": 0.0,
+        "max": 119852737.0,
+        "negative": 0
+      },
+      "Protocol": {
+        "examples": [
+          "17",
+          "17"
+        ],
+        "unique": 2
+      }
+    }
+  }
+]

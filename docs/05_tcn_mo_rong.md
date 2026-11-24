@@ -1,129 +1,106 @@
-# Giai đoạn 5 — Phân tích lựa chọn và huấn luyện TCN mở rộng
+# Giai đoạn 5 — TCN có mask và một mở rộng attention
 
-## 1. Mục tiêu, input và output
+Cập nhật 12/11/2026 theo [kế hoạch 200k và Linux](../private/plan/master-plan-200k-tcn-linux.md). Thay thiết kế L=32/bốn block/bỏ warm-up và ngân sách riêng trước đây bằng protocol chung trong [03](03_tien_xu_ly_va_chia_tap.md). Đây là kế hoạch, chưa xác nhận code/model đã hoàn thành.
 
-**Mục tiêu:** kiểm tra liệu mô hình hóa lịch sử flow bằng TCN và phần mở rộng có cải thiện Macro-F1 so với baseline mạnh nhất hay không.
+## 1. Mục tiêu và quan hệ với baseline
 
-**Input:** chuỗi `[N, F, L]`, nhãn flow cuối, target IDs, split và preprocessing đã khóa; kết quả validation baseline.
+Kiểm tra lịch sử flow và **masked attention pooling + last state** có cải thiện Macro-F1 đa lớp trên CICDDoS2019 và CICIDS2017 hay không. Mỗi dataset có model/transformer/mapping riêng; không trộn hai benchmark hoặc gộp probabilities khác K.
 
-**Output:** phân tích lựa chọn kiến trúc, cấu hình, TCN gốc, TCN mở rộng, ablation, checkpoints, training logs và predictions. Kiến trúc dưới đây là đề xuất cần kiểm chứng, chưa phải đóng góp mới đã được xác nhận.
+Thiết kế, forward/backward smoke và train TCN có thể thực hiện trong khi baseline đang chạy, sau khi data contract và benchmark hợp lệ đã khóa. Không phải chờ baseline hoàn thành mới viết TCN. Kết luận cải thiện cần đủ năm flow-only baseline, RF-history/XGBoost-history và paired test predictions theo [04](04_mo_hinh_baseline.md)/[06](06_danh_gia_va_bao_cao.md).
 
-**Hai cấu hình nhiệm vụ:** các sơ đồ 1-logit/BCE bên dưới mô tả bản nhị phân khởi đầu. Với bài toán chính đa lớp, thay head bằng `Linear(..., K)` cho logits `[B,K]`, dùng cross-entropy/weighted cross-entropy, y integer `[B]`, và argmax để dự đoán. Softmax chỉ dùng khi cần xuất xác suất, không áp trước CrossEntropyLoss. Weighted loss lấy trọng số từng lớp từ cửa sổ train. Phải huấn luyện và báo cáo bản đa lớp, không chỉ đổi tên kết quả binary.
+TCN là một giả thuyết thực nghiệm; không bảo đảm vượt RF/XGBoost. Phạm vi chính chỉ thêm attention, chưa thêm multi-scale, Transformer, focal loss hoặc sweep kiến trúc lớn.
 
-## 2. Vì sao thử TCN?
+## 2. Hợp đồng input chung
 
-Giả thuyết của đề tài: lịch sử lưu lượng quanh một đích có thể chứa thông tin hữu ích ngoài thống kê của một flow. TCN cho phép học phụ thuộc trên trục thời gian qua convolution causal và dilation; residual giúp tối ưu mạng sâu hơn. Tham khảo [Bai, Kolter, Koltun — TCN](https://arxiv.org/abs/1803.01271) và [mã nguồn tác giả](https://github.com/locuslab/TCN).
+- Một benchmark khoảng 200.000 unique flow/dataset, train/validation/test mục tiêu 140.000/30.000/30.000; **mỗi flow là một target**, cùng IDs/y cho mọi model.
+- X `[B,F,16]`, mask boolean `[B,16]`, y integer `[B]`, target IDs và mapping K lớp. Logits `[B,K]`, không softmax trước CrossEntropyLoss; đa lớp dự đoán argmax. Binary chỉ là kết quả phụ.
+- History chỉ từ chính benchmark, cùng capture/host/block/segment/split, L=16, G=120 giây, H=600 giây khởi đầu; khóa trong config trước train. Target luôn ở cuối.
+- Left-padding bằng zero sau scaling, mask tường minh; singleton hợp lệ, không bỏ flow đầu block để đủ 16 token. Không dùng nhãn lịch sử làm input hoặc nối block độc lập.
+- Dựng window từ offsets/shards theo batch, không lưu full tensor `[200000,16,F]`. Flow-only lấy target, hai history models aggregate đúng token mask true.
+- Protocol là **within-capture group split**, không temporal holdout. Timestamp/ước tính completion và tie-break có giới hạn precision; causal theo tensor không chứng nhận thứ tự event-time thật.
 
-Đây không phải bằng chứng TCN sẽ thắng trên hai dataset. Nếu các thống kê flow đã phân biệt lớp gần hoàn hảo, cây/boosting có thể đạt điểm rất cao; lịch sử hoặc attention có thể không cải thiện, thậm chí overfit.
+Metadata, parser thời gian, duration units và grouping phải được kiểm tra trên cả hai dataset. Code/pilot cũ chưa mặc nhiên đáp ứng padding/sampling/split mới; xem gate [03](03_tien_xu_ly_va_chia_tap.md).
 
-Không đổi tensor `[N, F]` thành `[N, 1, F]` rồi gọi F là thời gian. Trục L phải là các flow có thứ tự và cùng nhóm theo tài liệu 03.
-
-## 3. TCN gốc — đối chứng bắt buộc
-
-Kiến trúc khởi đầu:
-
-```text
-Input [B,F,L]
-  -> projection 1x1: F -> C
-  -> residual block d=1
-  -> residual block d=2
-  -> residual block d=4
-  -> residual block d=8
-  -> hidden state ở flow cuối [B,C]
-  -> Linear(C,1) -> logit ATTACK
-```
-
-Mỗi block có hai Conv1d causal kernel k, dilation d, activation ReLU và dropout. Residual dùng projection 1×1 nếu số channel thay đổi. Có thể dùng weight normalization như cấu hình tham chiếu; phải ghi chính xác lựa chọn, không gọi LayerNorm/BatchNorm/WeightNorm là tương đương.
-
-Với hai convolution/block, stride 1, cùng kernel k và các dilation d_i:
-
-`R = 1 + 2 * (k - 1) * sum(d_i)`.
-
-Ví dụ k = 3, d = {1,2,4,8} cho receptive field R = 61 flow; phù hợp L = 32, nhưng nếu L = 64 muốn phủ toàn cửa sổ thì cần thêm block hoặc điều chỉnh kernel. Padding chỉ bên trái hoặc dùng crop đúng để không trộn tương lai; giữ nguyên độ dài L.
-
-## 4. Mở rộng đề xuất: Multi-scale Causal TCN + Attention
-
-### 4.1. Thành phần và giả thuyết
-
-| Thành phần | Cách thiết kế | Giả thuyết cần kiểm tra |
-| --- | --- | --- |
-| Multi-scale causal block | Hai nhánh kernel 3 và 5, cùng dilation, cùng đầu vào | Học tín hiệu trên các độ rộng lịch sử khác nhau |
-| Fusion + residual | Concat hai nhánh, Conv1d 1×1 đưa về C, cộng residual | Kết hợp tín hiệu và ổn định tối ưu |
-| Attention pooling | Trọng số trên các hidden states trong cửa sổ | Tập trung vào flow lịch sử hữu ích cho nhãn cuối |
-| Last-state connection | Concat pooling với h_L | Giữ thông tin flow đích khi gộp lịch sử |
-| Weighted loss | BCEWithLogitsLoss có class weight hoặc focal loss trong ablation | Giảm bỏ sót lớp hiếm |
-
-### 4.2. Sơ đồ tính toán
+## 3. Backbone TCN gốc
 
 ```text
-X [B,F,L] -> 1x1 projection -> H [B,C,L]
-  -> 4 multi-scale residual blocks (d=1,2,4,8):
-       nhánh A: causal conv k=3 -> ReLU -> dropout -> causal conv k=3
-       nhánh B: causal conv k=5 -> ReLU -> dropout -> causal conv k=5
-       concat -> 1x1 fusion -> dropout -> residual + ReLU
-  -> attention pooling [B,C] + last hidden state [B,C]
-  -> concat [B,2C] -> MLP -> 1 logit
+X [B,F,16], mask [B,16]
+  -> zero token padding
+  -> projection 1x1: F -> C=32
+  -> zero hidden padding
+  -> 3 causal residual blocks, dilation 1/2/4
+     mỗi block: 2 Conv1d kernel=3, ReLU, dropout=0,2
+     zero hidden padding sau block
+  -> H [B,32,16]
+  -> last valid hidden [B,32]
+  -> Linear(32,K) -> logits [B,K]
 ```
 
-Attention dùng `e_t = v^T tanh(W h_t + b)`, `a_t = softmax(e_t)`, `z = sum(a_t h_t)`. Nếu padding cần mask trước softmax. Cả cửa sổ đều có sẵn tại thời điểm dự đoán flow cuối, nên pooling trên cửa sổ không dùng tương lai của flow đích. Nếu sau này dự đoán tại **mọi bước**, phải thiết kế mask/pooling riêng theo từng tiền tố.
+Causal padding bên trái giữ nguyên độ dài; residual projection nếu đổi channels. Không BatchNorm trong cấu hình đầu; không normalization gộp thông tin từ timestep tương lai. Đề xuất backbone dựa trên causal/dilated residual TCN, tham khảo [bài báo TCN](https://arxiv.org/abs/1803.01271) và [mã tác giả](https://github.com/locuslab/TCN); không coi tài liệu tham khảo là bằng chứng hiệu quả trên benchmark này.
 
-Tránh BatchNorm gộp chiều thời gian nếu muốn bảo đảm tính causal cho mọi bước; ưu tiên weight normalization hoặc LayerNorm theo channel ở từng timestep. Attention weight chỉ là tín hiệu phân tích, không mặc nhiên là giải thích quan hệ nhân quả.
+Với hai convolution/block, kernel k=3, dilations 1/2/4, receptive field `R = 1 + 2*(k-1)*sum(d) = 29`, đủ phủ L=16. Không tăng L mà bỏ kiểm tra receptive field.
 
-## 5. Cấu hình khởi đầu và tuning
+Padding input và hidden states cần xử lý đúng để bias tại token giả không tạo tín hiệu. Nếu block có cấu trúc khác mô tả trên, phải kiểm chứng lại mask propagation bằng tests, không chỉ mask ở attention cuối.
 
-| Thành phần | Khởi đầu | Miền khảo sát |
-| --- | --- | --- |
-| Window L | 32 | 16, 32, 64; cùng target IDs theo L_max |
-| Channels C | 64 | 32, 64, 128 |
-| Blocks | 4 | 3–5; kiểm tra receptive field |
-| Dropout | 0,2 | 0,1; 0,2; 0,3; 0,5 |
-| Optimizer | AdamW | lr = 1e-4, 3e-4, 1e-3 |
-| Weight decay | 1e-4 | 0, 1e-5, 1e-4, 1e-3 |
-| Batch size | 256 | 64, 128, 256 theo VRAM |
-| Epoch tối đa | 100 | Khóa trước thực nghiệm chính |
-| Early stopping | patience 10 | Theo validation Macro-F1 |
-| Gradient clipping | norm 1,0 | Ghi lại khi thay đổi |
+## 4. Mở rộng duy nhất: masked attention pooling + last state
 
-Khuyến nghị ngân sách khởi đầu 30 trial/kiến trúc/dataset và 4 giờ; đây không phải yêu cầu thầy. Khóa ngân sách phù hợp sau smoke run như baseline. Ghi trials, phần cứng, tổng ngân sách qua các ablation; cùng số trial không có nghĩa bằng compute. Không tăng ngân sách sau khi nhìn test.
+```text
+Cùng backbone -> H [B,32,16]
+  -> masked attention pooling z [B,32]
+  -> concat(z, h_last) [B,64]
+  -> Linear(64,K) -> logits [B,K]
+```
 
-Với BCE, nếu dùng `pos_weight`, tính `n_BENIGN/n_ATTACK` từ **cửa sổ train**; không mặc định lớn hơn 1. Phân biệt `pos_weight` với trọng số loss theo từng mẫu. Focal loss là ablation có kiểm soát, không mặc nhiên tốt hơn weighted BCE.
+Tính `e_t = v^T tanh(W h_t + b)`. Gán logits padding = -inf trước `a=softmax(e)` theo thời gian; `z=sum(a_t*h_t)` chỉ trên token hợp lệ. Mỗi window có ít nhất target thật nên softmax không gặp toàn -inf.
 
-## 6. Quy trình huấn luyện
+Giả thuyết: pooling chọn thông tin hữu ích trong lịch sử; last state giữ thông tin target. Pooling chỉ nhìn cửa sổ kết thúc tại target, không future theo thứ tự tensor đã khóa. Nếu triển khai dự đoán ở mọi timestep thì cần pooling riêng từng tiền tố. Attention weights không phải giải thích nhân quả; báo parameter count/head tăng thêm.
 
-1. Smoke run trên các segment train nhỏ: kiểm tra shape, forward/backward, loss hữu hạn và mapping labels. Kiểm tra causal convolution bằng thay đổi input tương lai và xác nhận hidden state quá khứ không đổi ở eval mode.
-2. Cố định seeds Python/NumPy/framework, DataLoader, threads và deterministic settings nếu có. Ghi giới hạn không xác định của GPU.
-3. Train theo batch; chỉ shuffle thứ tự **cửa sổ train**, không shuffle các timestep trong cửa sổ. Validation/test không weighted-sample.
-4. Mỗi epoch lưu train/validation loss, Macro-F1 và recall từng lớp. Đa lớp dùng argmax nhất quán; binary dùng threshold cố định, ví dụ sigmoid >= 0,5, trong early stopping. FPR vận hành tính bằng BENIGN so với mọi attack.
-5. Lưu checkpoint có validation Macro-F1 tốt nhất. Chỉ bản binary chọn threshold sau đó trên validation; bản đa lớp dùng argmax, mọi calibration/reject rule nếu có phải chọn trước test và báo riêng.
-6. Tuning chỉ train/validation; lựa chọn kiến trúc/siêu tham số theo validation. Chạy 5 seed như baseline trên cấu hình đã khóa.
-7. Đánh giá test đúng một giai đoạn cuối; lưu logits/scores và target IDs, không chỉ nhãn dự đoán.
-8. Không refit train+validation nếu còn dùng validation đó để chọn threshold/early stopping. Nếu muốn refit, phải có giao thức calibration/epoch count độc lập được khóa trước; mặc định đề tài giữ nguyên train/validation.
+## 5. Ba cấu hình ablation tối thiểu
 
-## 7. Ablation tối thiểu
-
-Bảng dưới là tên loss cho bản binary. Với bản đa lớp, A0 dùng cross-entropy thường; A1–A4 dùng weighted cross-entropy. A5 chỉ làm khi có định nghĩa focal loss đa lớp rõ ràng. Giữ cùng task, K, mapping và target IDs khi so sánh ablation.
-
-| ID | Kiến trúc | Loss | Câu hỏi |
+| ID | Kiến trúc/readout | Loss | So sánh |
 | --- | --- | --- | --- |
-| A0 | TCN gốc | BCE thường | Mốc kiến trúc |
-| A1 | TCN gốc | Weighted BCE | Đóng góp xử lý mất cân bằng |
-| A2 | Multi-scale TCN, lấy last state | Weighted BCE | Đóng góp multi-scale so với A1 |
-| A3 | TCN một scale + attention và last state | Weighted BCE | Đóng góp attention so với A1 |
-| A4 | Multi-scale TCN + attention và last state | Weighted BCE | Mô hình mở rộng đầy đủ |
-| A5 tùy chọn | A4 | Focal loss | Focal có thực sự cải thiện? |
+| A0 | TCN gốc, last state | CE | Mốc TCN |
+| A1 | Cùng backbone/last state | Weighted CE | A1 − A0: tác dụng weighting |
+| A2 | Cùng backbone + masked attention + last state | **Cùng weighted CE của A1** | A2 − A1: phần mở rộng attention/head |
 
-Cùng split, target IDs, seed set và cơ chế tuning. Báo số tham số/FLOPs nếu tính được vì cải thiện có thể do mô hình lớn hơn. Đối chứng số tham số gần bằng nhau là phép thử phụ hữu ích. Không chọn A4 làm kết quả chính nếu validation cho thấy một biến thể đơn giản hơn tốt hơn; báo cấu hình thắng thực tế.
+Giữ cùng benchmark, masks, mapping, target IDs, preprocessing, seed set, backbone/training config và ngân sách search. Khác biệt A2−A1 bao gồm pooling cùng head concat, không tách thành bằng chứng attention độc lập khỏi head.
 
-## 8. Các rủi ro và hướng xử lý
+Weight khởi đầu từ train targets: `u_c=1/sqrt(n_c_train)`; `w_c=min(u_c/mean(u),10)`. Lưu counts và vector thực dùng; A1/A2 dùng đúng cùng weights. Không dùng validation/test để tính weight. Class train vắng phải xử lý gate dữ liệu, không chia cho 0 hoặc tự tạo lớp.
 
-- Chuỗi ngắn/nhóm ít flow: đo coverage trước, không nối các host hoặc file không liên quan.
-- Lớp hiếm quá ít: nhiều seed không tạo thêm mẫu độc lập; cần CI theo block và giới hạn kết luận.
-- Cửa sổ chồng lấn gây kết quả quá lạc quan: chia trước windowing và bootstrap theo nhóm/block.
-- Overfit lịch tấn công hoặc port: ablation bỏ feature nhạy và temporal holdout; không đưa timestamp/IP trực tiếp vào X.
-- RF/XGBoost gần trần: cải thiện có thể rất nhỏ; phân tích lỗi validation, thử lịch sử và regularization theo kế hoạch, không sửa test để tạo ưu thế.
+## 6. Ngân sách huấn luyện
 
-## 9. Nghiệm thu
+| Thành phần | Cấu hình khởi đầu |
+| --- | --- |
+| Framework | PyTorch, kiểm tra và pin phiên bản thực tế |
+| L / channels / blocks | 16 / 32 / 3 |
+| Kernel / dilation / dropout | 3 / 1,2,4 / 0,2 |
+| Optimizer | AdamW, lr=1e-3, weight_decay=1e-4 |
+| Batch size | 256 nếu đủ RAM/VRAM; điều chỉnh chung và ghi config |
+| Epoch / early stopping | Tối đa 20, patience=4 theo validation Macro-F1 |
+| Gradient clip | norm=1 |
+| Seed chính | 42 |
+| Bổ sung nếu đủ thời gian | Hai seed cố định thêm, ví dụ 13/2026, khóa trước test |
 
-Có TCN gốc và tối thiểu A1–A4, cấu hình đầy đủ, learning curves, checkpoint, parameter count và paired predictions. Chỉ gọi mở rộng có ích khi so sánh ablation hỗ trợ nhận định. PyTorch/XGBoost và script huấn luyện chưa có trong repository; bước triển khai sau phải bổ sung và khóa môi trường.
+Chỉ bổ sung lr=3e-4 nếu validation cho thấy chưa hội tụ; áp ngân sách nhất quán A0–A2. Không sweep L/architecture trong lượt chính đầu, không tăng ngân sách sau xem test. Một seed không chứng minh độ ổn định nhiều seed; báo đúng số seed từng model được lặp.
 
-Để triển khai realtime, đóng gói weights/state_dict, kiến trúc, label mapping, feature schema, transformers và window config; không chỉ lưu checkpoint rời. Benchmark flow hoàn tất không chứng minh khả năng phát hiện giữa flow. Snapshot model phải được train/evaluate trên snapshot theo tài liệu 07 và 10.
+## 7. Quy trình và kiểm tra trước train chính
+
+1. Kiểm tra hashes, target alignment, support lớp, train-only transforms và window contract; không flow/history ngoài benchmark hoặc xuyên split/block.
+2. Smoke batch train: shapes/mapping, loss hữu hạn, forward/backward. Kiểm tra singleton/mask không NaN, attention padding weight=0.
+3. Trong eval mode, thay future input không đổi hidden quá khứ; thay giá trị input bị mask không đổi prediction. Causal test không thay kiểm chứng timestamp raw.
+4. Khóa Python/NumPy/PyTorch/DataLoader seeds và deterministic settings; shuffle targets train, giữ timestep. Không resample validation/test.
+5. Lưu train/validation loss, Macro-F1, per-class recall và valid-length metrics mỗi epoch. Best checkpoint chọn bằng validation theo quy tắc hòa [04](04_mo_hinh_baseline.md).
+6. Giữ train/validation riêng, không refit train+validation; khóa cả baseline và TCN trước test. A2 vẫn là mô hình mở rộng cần báo cáo dù A0/A1 tốt hơn; không đổi tên finalist thành bằng chứng mở rộng thắng.
+7. Lưu checkpoints/state_dict, model/window config, weights, curves, parameter count, runtime, RAM/VRAM và predictions có target IDs/score columns/mapping hash.
+
+## 8. Diễn giải kết quả và rủi ro
+
+A2 so riêng với từng baseline, tham chiếu flow-only chọn bằng validation, tham chiếu gồm history chọn bằng validation và A0/A1. Nếu chỉ thắng flow-only nhưng thua history, ghi đúng lợi ích quan sát, chưa vượt đối chứng có lịch sử. Nếu A2 không hơn A1 thì chưa có bằng chứng phần mở rộng giúp cải thiện. Không làm yếu baseline hoặc đổi test để đạt mục tiêu.
+
+Báo support lớp hiếm, valid length/span, sampling-induced block boundaries và phụ thuộc trong cùng capture. Nhiều flow/seed không tạo thêm sự kiện độc lập. RF/XGBoost mạnh, lịch sử ít tín hiệu hoặc gần trần là kết quả có thể xảy ra.
+
+## 9. Nghiệm thu và chuyển sang Linux
+
+Có hai benchmark hợp lệ, A0/A1/A2 cùng contract, checkpoints/logs/paired predictions, ablation, resource report và kết luận thật theo [06](06_danh_gia_va_bao_cao.md). Thiếu dataset/model hoặc chưa vượt baseline ghi rõ chưa hoàn thành/chưa đạt; tài liệu không phải bằng chứng nghiệm thu.
+
+Bundle A2 gồm weights, model config, transformer/schema/mapping, G/H/L/mask/time/segmentation rules và extractor config; xem [10](10_trien_khai_realtime_linux.md). Benchmark full-flow chỉ hỗ trợ detector khi flow hoàn tất. Không gọi inference kernel nhanh là phát hiện sớm giữa flow; snapshot cần dữ liệu/model tương ứng riêng.

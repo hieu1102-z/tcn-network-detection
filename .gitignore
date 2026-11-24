@@ -2,6 +2,16 @@ data
 private
 __pycache__/
 *.py[cod]
+.venv/
+/tmp/
+# Ignore experiment files; keep FINAL runs available for team commits.
+/artifacts/baseline/**
+!/artifacts/baseline/**/
+!/artifacts/baseline/*/*/FINAL/**
+/artifacts/tcn/**
+!/artifacts/tcn/**/
+!/artifacts/tcn/*/*/FINAL/**
+/reports/baseline/
 /reports/**/eda-chunks-*/
 /reports/**/eda_labels_smoke/
 

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "dataset": "cicids2017",
+  "source_run": "20261118T171644-28c13510",
+  "files": {
+    "config.json": "f1e9f2acfeaaeed295af8db908f114ccc5621af9d64f2261008c0cec9901fa6b",
+    "data_reference.json": "fc9380c28c81ef51e8cf5a6bc4e5ec1e95bc76de56e9917b8277ec1f7423a4a4",
+    "feature_schema.json": "565d99906d4ae9c981e858af1ca02e247363879014c5f6bc9174d50cfcc838a6",
+    "label_mapping.json": "054a67dfae93c6d6724c1d9af81563e61d64c8a24a8fd5dc28dcd7e80a367925",
+    "window_config.json": "651e8a4ae8ed59578da447aada6e2794f3635543986f1a011b5f068e27e64d41",
+    "scaler.joblib": "f726f94dbe9120cfe95daad47f8aaabf7f985d3e42d8455e66f6c4714fa83019",
+    "A0_tcn_last_ce/best_model.pt": "5da2f61a6eb08adefaf2be97810a7e335d3adc1757f48665b1ce7cae7de150bf",
+    "A0_tcn_last_ce/best_metadata.json": "d1bb0ff4132e2f8780ae74e7f4cdf9b473bcbc3f9923cc00b8bfaaaf28e56aed",
+    "A1_tcn_last/best_model.pt": "3df37d1ebc6feb661b346fee3349cfaa9cf5e63e1210c2c249b01771993adc25",
+    "A1_tcn_last/best_metadata.json": "7d14da98b4857e4b863f2bf35d68d7bd822fb788fa17d2db6de4630dea65d590",
+    "A2_tcn_attention/best_model.pt": "dce3416f704491c81dc69283465e756e626fa1780c7d7a82df66534b556a0727",
+    "A2_tcn_attention/best_metadata.json": "af2787ec3a78479dc84da70a2860300a383cda538eccfac1551eee6d5d10c70e",
+    "preprocessor.pkl": "319b46fe4bc8d7596b1ed12634dd31182907adbfd7d8c4236d59279becb89bd6"
+  }
+}

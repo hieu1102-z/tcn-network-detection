@@ -1,0 +1,9 @@
+{
+  "scope": "A1-A0: class weighting; A2-A1: attention with weighted CE; A2-A0: readout and loss both change; available pairs only; one seed",
+  "delta_validation_macro_f1_A1_minus_A0": -0.0024630348935009705,
+  "delta_test_macro_f1_A1_minus_A0": -0.0033057790771622297,
+  "delta_validation_macro_f1_A2_minus_A1": 0.015515011983334825,
+  "delta_test_macro_f1_A2_minus_A1": 0.010693691630876523,
+  "delta_validation_macro_f1_A2_minus_A0": 0.013051977089833855,
+  "delta_test_macro_f1_A2_minus_A0": 0.007387912553714293
+}

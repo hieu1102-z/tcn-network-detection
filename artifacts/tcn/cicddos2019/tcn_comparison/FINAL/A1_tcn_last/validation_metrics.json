@@ -1,0 +1,19 @@
+{
+  "accuracy": 0.878530134892684,
+  "macro_precision": 0.8369918326343156,
+  "macro_recall": 0.8124858036472721,
+  "macro_f1": 0.8088025473954499,
+  "weighted_f1": 0.8736225988187244,
+  "balanced_accuracy": 0.8124858036472721,
+  "fpr_benign": 0.02064189639099747,
+  "missing_support_labels": [],
+  "n_rows": 30098,
+  "n_classes": 12,
+  "zero_division": 0,
+  "recall_attack_binary": 0.9997343839922086,
+  "loss": 0.41599208875838684,
+  "loss_type": "weighted_ce",
+  "evaluation_seconds": 1.4816484000002674,
+  "rows_per_second": 20313.86123725073,
+  "timing_scope": "window building + transfer + inference + loss, excludes split loading and metrics"
+}

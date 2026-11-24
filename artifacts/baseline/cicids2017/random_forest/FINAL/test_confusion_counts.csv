@@ -1,0 +1,11 @@
+true_label,BENIGN,Bot,DDoS,DoS GoldenEye,DoS Hulk,DoS Slowhttptest,DoS slowloris,FTP-Patator,PortScan,SSH-Patator
+BENIGN,7388,20,5,25,39,3,0,0,0,5
+Bot,2,290,0,0,0,0,0,0,0,0
+DDoS,3,0,4924,0,0,0,1,0,0,0
+DoS GoldenEye,0,0,0,1402,1,5,0,0,0,0
+DoS Hulk,0,0,0,0,6589,0,3,0,0,0
+DoS Slowhttptest,0,0,0,0,0,829,0,0,0,0
+DoS slowloris,13,0,0,2,0,0,869,0,0,0
+FTP-Patator,0,0,0,0,0,0,0,1158,0,0
+PortScan,0,0,0,0,0,0,0,0,5440,0
+SSH-Patator,1,0,0,0,0,0,0,0,0,870

@@ -1,0 +1,14 @@
+{
+  "artifact_format": "single_model_v1",
+  "model_file": "best_model.joblib",
+  "criterion": "validation_macro_f1",
+  "score": 0.7260868186137452,
+  "trial": 2,
+  "tie_break": "keep_first",
+  "objective": "multi:softprob",
+  "best_iteration": 359,
+  "selected_boosting_rounds": 360,
+  "early_stopping_criterion": "unweighted_validation_mlogloss",
+  "early_stopping_best_logloss": 0.38141163795059085,
+  "model_size_bytes": 856238
+}

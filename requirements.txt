@@ -4,3 +4,10 @@ matplotlib
 seaborn
 scikit-learn
 jupyter
+xgboost
+ipykernel
+tqdm
+joblib
+threadpoolctl
+nbformat
+nbclient

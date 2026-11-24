@@ -1,0 +1,14 @@
+{
+  "status": "validation_completed",
+  "completed_models": [
+    "A0_tcn_last_ce",
+    "A1_tcn_last",
+    "A2_tcn_attention"
+  ],
+  "tested_models": [
+    "A0_tcn_last_ce",
+    "A1_tcn_last",
+    "A2_tcn_attention"
+  ],
+  "test_completed": true
+}
