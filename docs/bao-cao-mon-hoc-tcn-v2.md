@@ -255,17 +255,17 @@ Về thực hành, quy trình tạo ra dữ liệu có thể truy vết, các no
 
 Đối tượng nghiên cứu là các mô hình phân loại có giám sát trên đặc trưng flow và chuỗi flow. Mỗi dataset được thu gọn còn khoảng 200.000 flow, bao gồm train, validation và test. CICIDS2017 được đánh giá trên tập con 10 lớp sau khi loại năm nhãn; CICDDoS2019 được đánh giá trên tập con 12 lớp sau khi loại WebDDoS. Phạm vi EDA vẫn mô tả đầy đủ 15 và 13 nhãn có giá trị của nguồn CSV cục bộ.
 
-Phạm vi kết quả đã hoàn thành gồm phân loại đa lớp ngoại tuyến trên hai benchmark và ứng dụng dự đoán CSV/Live chạy CPU trên Windows và Linux. Capture thật đã được kiểm tra với A2 cho cả hai dataset trên Windows; trên Kali Linux, phiên CICIDS2017/A2 đã hoàn thành toàn luồng. Chuỗi kết thúc tại flow cần dự đoán, đặc trưng được sử dụng sau khi flow hoàn tất; Live có thêm thời gian chờ sắp thứ tự. Kết quả vận hành xác nhận chức năng, chưa đo độ chính xác trên mạng thực hoặc khả năng phát hiện sớm giữa flow.
+Phạm vi kết quả đã hoàn thành gồm phân loại đa lớp ngoại tuyến trên hai benchmark và ứng dụng dự đoán CSV/Live chạy CPU trên Windows và Linux. Capture thật đã được kiểm tra với A2 cho cả hai dataset trên Windows; trên Kali Linux. Chuỗi kết thúc tại flow cần dự đoán, đặc trưng được sử dụng sau khi flow hoàn tất; Live có thêm thời gian chờ sắp thứ tự.
 
 ## 4. Phương pháp thực hiện
 
 Quá trình nghiên cứu được thực hiện theo các bước: khảo sát toàn bộ CSV để nhận diện vấn đề chất lượng; xác định phạm vi nhãn và đặc trưng; xây dựng benchmark có các nhóm flow liên tục; chia tập và fit bộ tiền xử lý chỉ trên train; huấn luyện các baseline; huấn luyện ba cấu hình TCN; cuối cùng tổng hợp và phân tích kết quả đã lưu. Mọi lựa chọn trial và checkpoint đều dựa trên validation. Test được sử dụng để đánh giá cấu hình sau bước lựa chọn.
 
-Nguồn số liệu thực nghiệm là các run FINAL và hai bộ dữ liệu đã hoàn tất tiền xử lý của dự án, được tổng hợp trong [báo cáo EDA](reports/EDA.md), [báo cáo tiền xử lý](reports/preprocess.md) và [báo cáo huấn luyện](reports/Train.md), cập nhật ngày 19/11/2026. Bản v2 đối chiếu các kết quả đã lưu, không chạy lại EDA, tiền xử lý hoặc huấn luyện. Mỗi cấu hình chốt có một seed: baseline dùng 42 trên cả hai bộ; TCN dùng 30 với CICIDS2017 và 42 với CICDDoS2019. Seed sampling/split tương ứng là 30 và 42. Các kết luận được giới hạn theo thiết kế này. Phần triển khai cập nhật riêng đến 22/11/2026 từ tài liệu kiểm thử ứng dụng và log/summary Linux do người triển khai cung cấp; không thay đổi metric huấn luyện.
-
 ## 5. Bố cục báo cáo
 
-Chương 1 trình bày cơ sở lý thuyết về dữ liệu lưu lượng, các thuật toán phân loại, TCN và thang đo đánh giá. Chương 2 mô tả bài toán, kiến trúc xử lý dữ liệu và thiết kế các mô hình. Chương 3 trình bày riêng kết quả EDA và kết quả tiền xử lý, sau đó mô tả môi trường huấn luyện, kết quả trên từng dataset và các phân tích so sánh. Phần cuối tổng hợp kết quả đạt được, hạn chế và các nội dung triển khai cần hoàn thiện.
+Chương 1 trình bày cơ sở lý thuyết về dữ liệu lưu lượng, các thuật toán phân loại, TCN và thang đo đánh giá.
+Chương 2 mô tả bài toán, kiến trúc xử lý dữ liệu và thiết kế các mô hình.
+Chương 3 trình bày riêng kết quả EDA và kết quả tiền xử lý, sau đó mô tả môi trường huấn luyện, kết quả trên từng dataset và các phân tích so sánh. Phần cuối tổng hợp kết quả đạt được, hạn chế và các nội dung triển khai cần hoàn thiện.
 
 # CHƯƠNG 1 CƠ SỞ LÝ THUYẾT
 
@@ -339,7 +339,7 @@ Early stopping theo dõi kết quả validation qua các epoch hoặc boosting r
 
 ### 1.6.3. Các chỉ số đánh giá
 
-Precision phản ánh tỷ lệ dự đoán đúng trong các mẫu được gán vào một lớp; recall phản ánh tỷ lệ phát hiện được trong các mẫu thật của lớp đó. F1 cân bằng hai đại lượng. Macro-F1 lấy trung bình F1 theo lớp, còn Weighted-F1 cân theo số mẫu. Accuracy phản ánh tỷ lệ đúng trên toàn bộ test [4].
+Precision phản ánh tỷ lệ dự đoán đúng trong các mẫu được gán vào một lớp; recall phản ánh tỷ lệ phát hiện được trong các mẫu thật của lớp đó. F1 cân bằng hai đại lượng. Macro-F1 lấy trung bình F1 theo lớp, còn Weighted-F1 cân bằng theo số mẫu. Accuracy phản ánh tỷ lệ đúng trên toàn bộ test [4].
 
 Macro-F1 được chọn làm tiêu chí chính vì đề tài cần đánh giá cả lớp ít mẫu. Báo cáo đồng thời dùng BENIGN FPR để thể hiện tỷ lệ lưu lượng bình thường bị cảnh báo thành tấn công. Support là số mẫu thật của từng lớp; metric trên lớp ít support cần được diễn giải thận trọng. Định nghĩa chi tiết của các phép đo tuân theo tài liệu đánh giá của scikit-learn [4].
 
@@ -369,7 +369,7 @@ Luồng đã xây dựng là CSV nguồn → kiểm tra chất lượng → ch�
 
 ### 2.2.2. Nhánh phát hiện trên Linux
 
-Nhánh triển khai trong `model_depoy` gồm đọc CSV hoặc capture packet, trích xuất flow, áp preprocessor/scaler của dataset, quản lý history theo host đích, suy luận CPU và trả kết quả qua web local. Backend Windows dùng Npcap, Linux dùng libpcap qua ctypes. Ứng dụng đã vận hành trên Kali Linux trong VMware; bằng chứng và giới hạn được trình bày tại mục 3.9, tách khỏi metric benchmark ngoại tuyến.
+Nhánh triển khai gồm đọc CSV hoặc capture packet, trích xuất flow, áp preprocessor/scaler của dataset, quản lý history theo host đích, suy luận CPU và trả kết quả qua web local. Backend Windows dùng Npcap, Linux dùng libpcap qua ctypes. Ứng dụng đã vận hành trên Kali Linux trong VMware; bằng chứng và giới hạn được trình bày tại mục 3.9, tách khỏi metric benchmark ngoại tuyến.
 
 ## 2.3. Dữ liệu và phương pháp khảo sát
 
@@ -395,13 +395,13 @@ Các vấn đề chính được ghi nhận gồm record rỗng, nhãn hiếm, g
 
 Benchmark chính dùng tập con 10 lớp CICIDS2017 và 12 lớp CICDDoS2019, gồm BENIGN. CICIDS2017 loại Heartbleed, Web Attack - Sql Injection, Infiltration, Web Attack - XSS và Web Attack - Brute Force, tổng 2.227 dòng nguồn. CICDDoS2019 loại WebDDoS với 439 dòng nguồn. Các nhãn bị loại không được đổi thành BENIGN hay OTHER; dữ liệu raw được giữ nguyên.
 
-Căn cứ lựa chọn là support theo flow và số component có thể phân bổ vào ba split. Quyết định phạm vi bổ sung ngày 17/11/2026 được đưa ra sau khi đã xem các thí nghiệm cũ. Vì vậy, không dùng mức thay đổi Macro-F1 giữa benchmark 12/13 lớp cũ và 10/12 lớp mới để kết luận mô hình tiến bộ. Toàn bộ so sánh trong bản v2 dùng các run đã huấn luyện, đánh giá lại trên benchmark mới. Số liệu và lý do từng nhãn được trình bày ở mục 3.3.1.
+Căn cứ lựa chọn là support theo flow và số component có thể phân bổ vào ba split. Quyết định phạm vi bổ sung được đưa ra sau khi đã xem các thí nghiệm cũ. Vì vậy, không dùng mức thay đổi Macro-F1 giữa benchmark 12/13 lớp cũ và 10/12 lớp mới để kết luận mô hình tiến bộ. Toàn bộ so sánh dùng các run đã huấn luyện, đánh giá lại trên benchmark mới. Số liệu và lý do từng nhãn được trình bày ở mục 3.3.1.
 
 ### 2.4.2. Hợp đồng đặc trưng
 
 Đầu vào có 13 đặc trưng số và 3 chiều one-hot của Protocol, tổng cộng 16 chiều. Các đặc trưng số mô tả duration, cổng, số packet, số byte, độ dài packet trung bình, khoảng thời gian giữa packet và tốc độ flow. Danh sách đầy đủ được trình bày ở Phụ lục A.
 
-IP, Flow ID, Timestamp và Label không được dùng làm predictor. IP và thời gian phục vụ grouping hoặc truy vết. Hai cột SYN Flag Count và ACK Flag Count đã được loại khỏi hợp đồng. Tập đặc trưng hiện đủ phục vụ thực nghiệm ngoại tuyến, nhưng tính tương thích với extractor Linux chưa được xác nhận hoàn chỉnh. Việc giữ 16 chiều trong train không tự chứng minh rằng extractor khi triển khai tái lập đúng 16 chiều cùng ngữ nghĩa.
+IP, Flow ID, Timestamp và Label không được dùng làm predictor. IP và thời gian phục vụ grouping hoặc truy vết. Hai cột SYN Flag Count và ACK Flag Count đã được loại khỏi hợp đồng.
 
 ### 2.4.3. Làm sạch và fit các phép biến đổi
 
@@ -413,7 +413,7 @@ Feature xuất ra được điền thiếu và mã hóa nhưng chưa scale. DT, 
 
 ### 2.4.4. Quy tắc thời gian và dựng block
 
-CICIDS2017 dùng quy tắc parse ngày/tháng/năm trong khoảng 03–07/07/2017; các giờ 1–5 được giả định tương ứng 13–17, còn giờ 8–12 được giữ. CICDDoS2019 giữ ngày ISO 2018-12-01 theo CSV cục bộ. Những quy tắc này là quyết định xử lý của dự án đối với dữ liệu đang có, không phải khẳng định mọi timestamp nguồn đã được phục hồi chính xác từ PCAP.
+CICIDS2017 dùng quy tắc parse ngày/tháng/năm trong khoảng 03–07/07/2017; các giờ 1–5 được giả định tương ứng 13–17, còn giờ 8–12 được giữ. CICDDoS2019 giữ ngày ISO 2018-12-01 theo CSV cục bộ.
 
 Flow được sắp xếp trong capture và máy đích theo thời điểm kết thúc ước tính từ timestamp cộng duration. Khi hòa thời gian, source hash và record index được dùng để tạo thứ tự xác định. Các timestamp có độ phân giải hạn chế khiến thứ tự này chỉ là xấp xỉ; causal convolution trong mô hình không thể khắc phục một thứ tự đầu vào chưa hoàn toàn chính xác.
 
@@ -517,7 +517,7 @@ Ba đối chiếu là A1−A0 cho weighting, A2−A1 cho attention pooling kết
 
 ### 2.7.1. Kiểm chứng extractor và hợp đồng đặc trưng
 
-Ứng dụng sử dụng contract `legacy-captured-tail-v1`, tạo 13 feature số và Protocol từ Ethernet IPv4 TCP/UDP liên quan IPv4 của interface được chọn. Không capture promiscuous, không hỗ trợ Linux `any`, loopback, IPv6 hoặc monitor mode. Packet fragment, lỗi hoặc ngoài phạm vi được bỏ qua có thống kê. Với quy mô môn học, dữ liệu train được chấp nhận làm dữ liệu tham chiếu; đối chiếu đầy đủ PCAP–CSV không phải điều kiện mở Live. Kiểm thử fixture và pipeline kiểm tra tính nhất quán của chương trình, chưa chứng minh feature tái lập đúng toàn bộ CSV train.
+Ứng dụng tạo 13 feature số và Protocol từ Ethernet IPv4 TCP/UDP liên quan IPv4 của interface được chọn. Không capture promiscuous, không hỗ trợ Linux `any`, loopback, IPv6 hoặc monitor mode. Packet fragment, lỗi hoặc ngoài phạm vi được bỏ qua có thống kê. Với quy mô môn học, dữ liệu train được chấp nhận làm dữ liệu tham chiếu; đối chiếu đầy đủ PCAP–CSV không phải điều kiện mở Live. Kiểm thử fixture và pipeline kiểm tra tính nhất quán của chương trình, chưa chứng minh feature tái lập đúng toàn bộ CSV train.
 
 ### 2.7.2. Đóng gói model và các thành phần tiền xử lý
 
@@ -553,7 +553,7 @@ Mã chương trình được chia theo nhiệm vụ để tách xử lý dữ li
 | `notebooks/TCN/` | Chuẩn bị chuỗi, huấn luyện và đánh giá A0/A1/A2 |
 | `data/processed/<dataset>/current/` | Đường dẫn benchmark đang sử dụng |
 | `artifacts/baseline/` và `artifacts/tcn/` | Checkpoint, cấu hình, dự đoán và metric |
-| `model_depoy/` | Ứng dụng CSV/Live, bundle đóng gói, web local, lịch sử và hướng dẫn Windows/Linux |
+| `model_deploy/` | Ứng dụng CSV/Live, bundle đóng gói, web local, lịch sử và hướng dẫn Windows/Linux |
 
 Mỗi dataset có notebook TCN riêng, trong đó ba cấu hình được huấn luyện bằng ba cell độc lập và dùng chung các hàm xử lý. Notebook không phụ thuộc những script ghi chú trong thư mục riêng của dự án để thực hiện huấn luyện.
 
@@ -1370,6 +1370,7 @@ Chưa có phiên tấn công lab được gắn nhãn và đối soát trong b�
 Độ trễ khoảng hai phút phù hợp watermark 121 giây, không phải thời gian model tính toán đơn thuần. Ở snapshot cuối, queue lag là 0,951 ms; CPU là 24,471% theo quy ước một logical CPU bằng 100%; RSS hiện tại 477.147.136 byte, khoảng 455,04 MiB. Đây là các giá trị lấy mẫu cuối, không phải CPU/RAM trung bình hoặc đỉnh cả phiên. Chưa có p99, benchmark tải dài hạn hoặc FPR có ground truth.
 
 Trong quá trình chuyển máy, từng xuất hiện worker exit -4; chưa xác định nguyên nhân gốc. Một máy Kali khác gặp exit -8 (shell 136, SIGFPE), với traceback ở phép Conv1d khi smoke test TCN. Thử tắt `torch.backends.mkldnn.enabled` trong tiến trình worker cho mã thoát 0; chạy preflight thông thường vẫn lỗi vì worker mới không kế thừa thiết lập Python trong tiến trình trước. Đã hướng dẫn đặt `torch.backends.mkldnn.enabled = False` sau import torch trong model.py để áp dụng cho đường nạp model, nhưng chưa có xác nhận preflight đầy đủ và Live trên máy này sau sửa. Đây là hướng khắc phục theo kết quả chẩn đoán, chưa kết luận nguyên nhân nội bộ MKLDNN hoặc khả năng tương thích mọi CPU/VM. Cảnh báo NNPACK unsupported hardware từng xuất hiện ở phiên chạy được; cần phân biệt cảnh báo đó với lỗi native làm worker dừng.
+
 ## 3.10. Đánh giá tổng hợp và hạn chế
 
 Hai benchmark cung cấp common targets, mapping và split thống nhất cho tám mô hình trên mỗi dataset. Đối chiếu hash nguồn dữ liệu trong báo cáo Train xác nhận năm baseline và TCN cùng tham chiếu benchmark tương ứng. So sánh vẫn khác lượng thông tin: baseline dùng một flow, TCN có thêm history; ngân sách tìm kiếm, regularization và phần cứng cũng khác. Vì vậy, kết quả là chất lượng các cấu hình đã chạy, chưa chứng minh ưu thế tuyệt đối của một họ thuật toán.
