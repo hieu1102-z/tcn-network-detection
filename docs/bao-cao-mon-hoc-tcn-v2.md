@@ -201,6 +201,10 @@
 - Bảng 3.30. Macro-F1 của hai nhóm độ dài history ở đầu và cuối dải 1–16 trên test.
 - Bảng 3.31. Chi phí của trial baseline được chọn và file best_model.joblib.
 - Bảng 3.32. Số tham số, checkpoint và tài nguyên TCN đã ghi nhận.
+- Bảng 3.33. Môi trường triển khai Kali Linux đã ghi nhận.
+- Bảng 3.34. Phạm vi kiểm thử chức năng và suy luận khi triển khai.
+- Bảng 3.35. Kết quả phiên Live CICIDS2017/A2 trên Kali Linux.
+- Bảng 3.36. Độ trễ và tài nguyên ghi nhận trong phiên Kali Linux.
 
 ## DANH SÁCH TỪ VIẾT TẮT
 
@@ -239,7 +243,7 @@ Hai bộ dữ liệu CICIDS2017 và CICDDoS2019 được sử dụng cho hai th�
 
 Mục đích của đề tài là xây dựng một quy trình thực nghiệm từ khảo sát dữ liệu, tiền xử lý đến huấn luyện và đánh giá mô hình phân loại tấn công. Quy trình cần tạo ra một bộ dữ liệu thu gọn thống nhất cho từng dataset, cho phép baseline và TCN được đánh giá trên cùng các flow đích, nhãn và tập kiểm tra.
 
-Trên nền dữ liệu đó, đề tài thiết kế TCN sử dụng attention pooling có mask kết hợp trạng thái cuối, rồi so sánh với các baseline và các cấu hình TCN đối chứng. Mục tiêu cải thiện được đánh giá chủ yếu bằng Macro-F1, kết hợp độ chính xác, kết quả từng lớp và tỷ lệ cảnh báo nhầm. Phần triển khai hướng đến bộ phát hiện chạy trên Linux sau khi kiểm chứng tính tương thích của quá trình trích xuất đặc trưng.
+Trên nền dữ liệu đó, đề tài thiết kế TCN sử dụng attention pooling có mask kết hợp trạng thái cuối, rồi so sánh với các baseline và các cấu hình TCN đối chứng. Mục tiêu cải thiện được đánh giá chủ yếu bằng Macro-F1, kết hợp độ chính xác, kết quả từng lớp và tỷ lệ cảnh báo nhầm. Phần triển khai xây dựng ứng dụng CSV/Live trên Windows và Linux, lấy dữ liệu train làm tham chiếu trong phạm vi môn học và tách kết quả vận hành chức năng khỏi đánh giá độ chính xác trên mạng thật.
 
 ### 2.2. Ý nghĩa
 
@@ -251,13 +255,13 @@ Về thực hành, quy trình tạo ra dữ liệu có thể truy vết, các no
 
 Đối tượng nghiên cứu là các mô hình phân loại có giám sát trên đặc trưng flow và chuỗi flow. Mỗi dataset được thu gọn còn khoảng 200.000 flow, bao gồm train, validation và test. CICIDS2017 được đánh giá trên tập con 10 lớp sau khi loại năm nhãn; CICDDoS2019 được đánh giá trên tập con 12 lớp sau khi loại WebDDoS. Phạm vi EDA vẫn mô tả đầy đủ 15 và 13 nhãn có giá trị của nguồn CSV cục bộ.
 
-Phạm vi kết quả đã hoàn thành là phân loại đa lớp ngoại tuyến trên hai benchmark. Chuỗi được xây dựng từ dữ liệu CSV có thời gian xấp xỉ và kết thúc tại flow cần dự đoán. Thời điểm sử dụng đặc trưng là sau khi flow hoàn tất. Các kết quả trong báo cáo không được diễn giải thành khả năng phát hiện sớm giữa flow hoặc hiệu quả giám sát trực tiếp trên mạng chưa được kiểm thử.
+Phạm vi kết quả đã hoàn thành gồm phân loại đa lớp ngoại tuyến trên hai benchmark và ứng dụng dự đoán CSV/Live chạy CPU trên Windows và Linux. Capture thật đã được kiểm tra với A2 cho cả hai dataset trên Windows; trên Kali Linux, phiên CICIDS2017/A2 đã hoàn thành toàn luồng. Chuỗi kết thúc tại flow cần dự đoán, đặc trưng được sử dụng sau khi flow hoàn tất; Live có thêm thời gian chờ sắp thứ tự. Kết quả vận hành xác nhận chức năng, chưa đo độ chính xác trên mạng thực hoặc khả năng phát hiện sớm giữa flow.
 
 ## 4. Phương pháp thực hiện
 
 Quá trình nghiên cứu được thực hiện theo các bước: khảo sát toàn bộ CSV để nhận diện vấn đề chất lượng; xác định phạm vi nhãn và đặc trưng; xây dựng benchmark có các nhóm flow liên tục; chia tập và fit bộ tiền xử lý chỉ trên train; huấn luyện các baseline; huấn luyện ba cấu hình TCN; cuối cùng tổng hợp và phân tích kết quả đã lưu. Mọi lựa chọn trial và checkpoint đều dựa trên validation. Test được sử dụng để đánh giá cấu hình sau bước lựa chọn.
 
-Nguồn số liệu thực nghiệm là các run FINAL và hai bộ dữ liệu đã hoàn tất tiền xử lý của dự án, được tổng hợp trong [báo cáo EDA](reports/EDA.md), [báo cáo tiền xử lý](reports/preprocess.md) và [báo cáo huấn luyện](reports/Train.md), cập nhật ngày 19/11/2026. Bản v2 đối chiếu các kết quả đã lưu, không chạy lại EDA, tiền xử lý hoặc huấn luyện. Mỗi cấu hình chốt có một seed: baseline dùng 42 trên cả hai bộ; TCN dùng 30 với CICIDS2017 và 42 với CICDDoS2019. Seed sampling/split tương ứng là 30 và 42. Các kết luận được giới hạn theo thiết kế này.
+Nguồn số liệu thực nghiệm là các run FINAL và hai bộ dữ liệu đã hoàn tất tiền xử lý của dự án, được tổng hợp trong [báo cáo EDA](reports/EDA.md), [báo cáo tiền xử lý](reports/preprocess.md) và [báo cáo huấn luyện](reports/Train.md), cập nhật ngày 19/11/2026. Bản v2 đối chiếu các kết quả đã lưu, không chạy lại EDA, tiền xử lý hoặc huấn luyện. Mỗi cấu hình chốt có một seed: baseline dùng 42 trên cả hai bộ; TCN dùng 30 với CICIDS2017 và 42 với CICDDoS2019. Seed sampling/split tương ứng là 30 và 42. Các kết luận được giới hạn theo thiết kế này. Phần triển khai cập nhật riêng đến 22/11/2026 từ tài liệu kiểm thử ứng dụng và log/summary Linux do người triển khai cung cấp; không thay đổi metric huấn luyện.
 
 ## 5. Bố cục báo cáo
 
@@ -365,7 +369,7 @@ Luồng đã xây dựng là CSV nguồn → kiểm tra chất lượng → ch�
 
 ### 2.2.2. Nhánh phát hiện trên Linux
 
-Nhánh triển khai gồm trích xuất flow từ PCAP/lưu lượng, áp đúng preprocessor và schema, quản lý history theo host đích, suy luận và ghi log. Đây là hướng thiết kế; các báo cáo nguồn hiện mới xác nhận hoàn tất thực nghiệm ngoại tuyến, chưa có kết quả vận hành Linux.
+Nhánh triển khai trong `model_depoy` gồm đọc CSV hoặc capture packet, trích xuất flow, áp preprocessor/scaler của dataset, quản lý history theo host đích, suy luận CPU và trả kết quả qua web local. Backend Windows dùng Npcap, Linux dùng libpcap qua ctypes. Ứng dụng đã vận hành trên Kali Linux trong VMware; bằng chứng và giới hạn được trình bày tại mục 3.9, tách khỏi metric benchmark ngoại tuyến.
 
 ## 2.3. Dữ liệu và phương pháp khảo sát
 
@@ -513,13 +517,25 @@ Ba đối chiếu là A1−A0 cho weighting, A2−A1 cho attention pooling kết
 
 ### 2.7.1. Kiểm chứng extractor và hợp đồng đặc trưng
 
+Ứng dụng sử dụng contract `legacy-captured-tail-v1`, tạo 13 feature số và Protocol từ Ethernet IPv4 TCP/UDP liên quan IPv4 của interface được chọn. Không capture promiscuous, không hỗ trợ Linux `any`, loopback, IPv6 hoặc monitor mode. Packet fragment, lỗi hoặc ngoài phạm vi được bỏ qua có thống kê. Với quy mô môn học, dữ liệu train được chấp nhận làm dữ liệu tham chiếu; đối chiếu đầy đủ PCAP–CSV không phải điều kiện mở Live. Kiểm thử fixture và pipeline kiểm tra tính nhất quán của chương trình, chưa chứng minh feature tái lập đúng toàn bộ CSV train.
+
 ### 2.7.2. Đóng gói model và các thành phần tiền xử lý
+
+Gói ZIP chứa mã ứng dụng, giao diện, launcher, requirements, tài liệu, fixture/test và hai bundle với A0/A1/A2. Mỗi bundle giữ checkpoint, preprocessor, scaler, schema, mapping, cấu hình cửa sổ và manifest SHA256; không huấn luyện hoặc fit lại khi deploy. Gói không mang theo `.venv`, driver, dữ liệu train hoặc runtime. Máy đích chuẩn bị Python/thư viện và backend capture; ứng dụng không tự cài đặt, cấp quyền hoặc sửa cấu hình mạng.
 
 ### 2.7.3. Quản lý lịch sử flow và trạng thái host
 
+History được giữ xuyên suốt phiên theo ngày UTC và host đích, với L=16, gap=120 giây, horizon=600 giây và block=64. History ngắn được left-padding cùng mask; không cần đợi đủ 16 flow. Flow engine giữ timeout 120 giây, bộ đệm sắp thứ tự packet 1 giây và watermark flow 121 giây. Flow quá muộn để đưa vào thứ tự đã phát bị loại, không sửa dự đoán cũ.
+
 ### 2.7.4. Suy luận và ghi log cảnh báo
 
+Web nghe localhost, có các chế độ CSV, Live và Lịch sử Live. Mỗi lần chỉ chạy một job CSV hoặc một phiên Live; dataset, model và interface được chọn trước phiên. Live cập nhật kết quả khi flow đủ điều kiện, không đợi Stop. Bộ lọc IP nguồn, IP đích và nhãn kết hợp AND; bảng Live giữ 2.000 kết quả gần nhất, lịch sử đọc file đầy đủ và phân trang không bị giới hạn tổng 2.000 dòng. Nhãn và score là đầu ra model, chưa phải ground truth hoặc độ tin cậy đã hiệu chuẩn.
+
+Các file phiên gồm `flows.csv`, `predictions.csv`, `rejected_flows.csv`, `health.jsonl` và `summary.json`, nằm dưới `runtime/live/<YYYYMMDD-mã>/`; kết quả CSV nằm dưới `runtime/jobs/`. Stop đóng capture, drain queue, flush flow và hoàn tất ghi kết quả. Ứng dụng không lưu payload/PCAP live, không tự tạo kết nối Internet hoặc chặn traffic.
+
 ### 2.7.5. Xử lý lỗi và giám sát tài nguyên
+
+Queue/reorder được giới hạn 32 MiB và state/flow chờ theo giới hạn hiện tại 10.000. Drops backend, packet lỗi/muộn, flow thiếu hoặc sai feature và quá tải có thể bỏ qua được ghi nhận theo nguyên nhân; phiên tiếp tục dự đoán flow hợp lệ và mang chất lượng `degraded`. Không xóa flow đang mở hoặc reset history chỉ vì drops. Lỗi capture, model/preprocessing, đĩa hoặc lỗi nội bộ không xác định vẫn dừng có kiểm soát. Trạng thái chạy và chất lượng dữ liệu tách biệt: Stop sạch có thể là `completed` nhưng `complete=false` và `session_quality=degraded`.
 
 ## 2.8. Tổ chức chương trình đã xây dựng
 
@@ -537,6 +553,7 @@ Mã chương trình được chia theo nhiệm vụ để tách xử lý dữ li
 | `notebooks/TCN/` | Chuẩn bị chuỗi, huấn luyện và đánh giá A0/A1/A2 |
 | `data/processed/<dataset>/current/` | Đường dẫn benchmark đang sử dụng |
 | `artifacts/baseline/` và `artifacts/tcn/` | Checkpoint, cấu hình, dự đoán và metric |
+| `model_depoy/` | Ứng dụng CSV/Live, bundle đóng gói, web local, lịch sử và hướng dẫn Windows/Linux |
 
 Mỗi dataset có notebook TCN riêng, trong đó ba cấu hình được huấn luyện bằng ba cell độc lập và dùng chung các hàm xử lý. Notebook không phụ thuộc những script ghi chú trong thư mục riêng của dự án để thực hiện huấn luyện.
 
@@ -1269,22 +1286,90 @@ Checkpoint A2 khoảng 329,15 KiB ở CICIDS2017 và 95,59 KiB ở CICDDoS2019, 
 
 ## 3.9. Kết quả triển khai trên Linux
 
-Các báo cáo nguồn hiện chỉ xác nhận hoàn tất benchmark và huấn luyện ngoại tuyến; `deployment_ready=false`. Chưa có số liệu vận hành Linux/replay/live để điền các nội dung dưới đây. Đây là các hạng mục cần kiểm chứng tiếp, không được suy từ metric test CSV.
+Ứng dụng đã hoàn thành luồng packet thật → flow → feature → preprocessing/scaler → history/mask → TCN → kết quả web/CSV trên Kali Linux trong VMware. Phần này cập nhật đến ngày 22/11/2026 từ tài liệu kiểm thử của gói và log/summary do người triển khai cung cấp. Phiên Linux thật xác nhận CICIDS2017/A2; không suy rộng thành nghiệm thu capture thật cho mọi dataset/model hoặc mọi máy Linux. Cờ `deployment_ready=false` trong artifact benchmark phản ánh trạng thái kiểm chứng dữ liệu lúc tạo artifact, được giữ nguyên; không dùng cờ đó để phủ nhận chức năng Live đã chạy hoặc đổi thành chứng nhận độ chính xác thực tế.
 
 ### 3.9.1. Môi trường Linux và phiên bản extractor
 
+*Bảng 3.33. Môi trường triển khai Kali Linux đã ghi nhận*
+
+| Thành phần | Giá trị |
+| --- | --- |
+| Hệ điều hành và nền tảng | Kali GNU/Linux Rolling 2026.2, x86_64, máy ảo VMware |
+| Python | 3.13.12, 64 bit, virtual environment riêng của ứng dụng |
+| Thư viện model | PyTorch 2.11.0+cpu; NumPy 2.5.4; pandas 3.0.6; SciPy 1.18.1; scikit-learn 1.9.1; joblib 1.6.0 |
+| Capture | libpcap 1.11.0, TPACKET_V3; gọi qua ctypes |
+| Interface được chọn | eth0, IPv4 192.168.142.129 |
+| Quyền | CAP_NET_RAW cấp tạm cho tiến trình qua setpriv, chạy dưới UID/GID người dùng Kali |
+| Model của phiên thật | CICIDS2017, A2_tcn_attention, CPU |
+| Feature contract | legacy-captured-tail-v1 |
+
+Ứng dụng nạp libpcap và liệt kê được interface khi chưa có quyền capture, nhưng preflight trả `permission_denied` nếu thiếu CAP_NET_RAW. Sau khi người vận hành chạy bằng quyền tạm, probe trả `ready_to_check`; quyền mở handle và link type chỉ được xác nhận khi Start, không suy từ việc liệt kê interface. Giao diện VMware eth0 quan sát lưu lượng liên quan máy ảo, không đại diện toàn bộ lưu lượng máy Windows chủ hoặc toàn mạng LAN.
+
 ### 3.9.2. Kết quả kiểm chứng tương thích đặc trưng
+
+Trong phạm vi môn học, CSV train và bundle đã khóa được xem là dữ liệu tham chiếu, chấp nhận sai khác trích xuất khi chạy Live. Không thực hiện chiến dịch đối chiếu đầy đủ PCAP–CSV và không đặt yêu cầu parity làm điều kiện chạy demo. Các kiểm thử parser/flow, fixture và streaming xác nhận hành vi chương trình theo contract hiện tại; số chiều hoặc tên cột giống nhau không chứng minh byte/length và lifecycle hoàn toàn tương đương nguồn train.
+
+Phiên Kali ghi nhận 36 packet lớn và 86 packet có byte đuôi ngoài chiều dài IP, tổng 492 byte đuôi. Các bộ đếm mô tả đặc điểm packet quan sát được, chưa xác định nguyên nhân hoặc lượng sai số feature. Không tự cộng padding, đổi contract hoặc chỉnh adapter để làm số liệu khớp. Cả 44 flow trong phiên đều qua kiểm tra đầu vào và được dự đoán, nhưng điều này chưa đo được độ chính xác nhãn trên mạng thật.
 
 ### 3.9.3. Kết quả đóng gói và đối chiếu suy luận Windows Linux
 
+Gói portable có hai bundle, tổng cộng sáu checkpoint A0/A1/A2, được kiểm tra file theo SHA256 và sử dụng đường dẫn tương đối với vị trí ứng dụng. Không cần đọc notebook, dữ liệu train hoặc artifact gốc khi chạy. Hướng dẫn cài Python, thư viện CPU, libpcap và quyền capture nằm tại [hướng dẫn Linux](../model_depoy/docs/LINUX.md); kết quả kiểm thử trước đó tại [báo cáo kiểm thử ứng dụng](../model_depoy/docs/VALIDATION.md).
+
+*Bảng 3.34. Phạm vi kiểm thử chức năng và suy luận khi triển khai*
+
+| Môi trường | Bằng chứng | Phạm vi kết luận |
+| --- | --- | --- |
+| Windows, regression hỗ trợ Linux | 76 bài: 75 đạt, 1 bỏ qua do quyền tạo symlink | CSV/HTTP, streaming, bundle, portable và các chức năng liên quan; không thay cho capture Linux |
+| Kali WSL2, Python 3.14.7 | 12 bài chức năng và 25 bài HTTP/lịch sử đạt | Parser, quyền, pipeline/engine mô phỏng và lịch sử; không phải suy luận model thật trong VMware |
+| Kali VMware, Python 3.13.12 | Worker nạp hai bundle và dự đoán 5 dòng cho mỗi model, cả sáu cấu hình | Smoke CPU đạt trong lần kiểm tra được cung cấp; đã từng có worker lỗi native ở lần chạy khác |
+| Windows/Npcap, A2 hai dataset | Phiên chính 180 giây và phiên mở lại 3 giây đều completed | Capture thật, tiếp tục khi dữ liệu lỗi, dự đoán trước Stop và lưu CSV |
+| Kali VMware/libpcap, CICIDS2017/A2 | Phiên thật 337 packet, 44 dự đoán, completed | Toàn luồng Live hoạt động trên cấu hình được ghi nhận |
+
+Trên Windows, phiên chính CICIDS2017 nhận 75.960 packet, trích 217 flow, dự đoán 208 và loại 9 flow; backend báo 1.767 drops nhưng phiên tiếp tục, có 57 dự đoán trước Stop. CICDDoS2019 nhận 17.963 packet, trích 217 flow, dự đoán 212, loại 5 flow và có 33 dự đoán trước Stop; drops báo bằng 0. Cả hai kết thúc `completed/degraded`; phiên mở lại cũng hoàn thành. Đây là bằng chứng giữ chức năng khi dữ liệu không đầy đủ.
+
+Chưa có phép đối chiếu cùng đầu vào trên hai OS với logits/history/mask được thu và so trực tiếp. Không dùng smoke test hoặc nhãn trùng để tuyên bố logits Windows–Linux tương đương theo tolerance. Capture thật Linux với CICDDoS2019 và A0/A1 chưa được xác nhận trong các log được cung cấp.
+
 ### 3.9.4. Kịch bản replay PCAP
+
+Chưa thực hiện replay PCAP có ground truth để nghiệm thu. Phần triển khai hiện phục vụ đọc CSV và capture live; kết quả live dưới đây không được xem là kết quả replay hoặc phép kiểm chứng parity với CSV train.
 
 ### 3.9.5. Kịch bản lưu lượng bình thường trong lab
 
+Phiên `20261121-4d6e529f87f2` chạy CICIDS2017/A2 trên eth0, từ 12:19:41,966 đến 12:24:44,491 UTC ngày 21/11/2026, tương ứng khoảng 19:19–19:24 giờ Việt Nam, dài khoảng 302,524 giây. Log HTTP do người triển khai cung cấp cho thấy cursor kết quả tăng trong lúc capture, trước Stop; summary là số liệu cuối phiên, gồm cả phần xử lý khi Stop.
+
+*Bảng 3.35. Kết quả phiên Live CICIDS2017/A2 trên Kali Linux*
+
+| Chỉ tiêu | Giá trị |
+| --- | ---: |
+| Packet nhận / parse thành công | 337 / 337 |
+| Flow trích xuất / dự đoán thành công | 44 / 44 |
+| Flow bị bỏ | 0 |
+| Drops backend báo | 0 |
+| Nhãn BENIGN / DoS Hulk do model dự đoán | 42 / 2 |
+| Flow đang mở / chờ xử lý sau Stop | 0 / 0 |
+| Queue/reorder sau Stop | 0 byte |
+| Queue lớn nhất được ghi nhận | 58.881 byte |
+| Trạng thái / chất lượng | completed / no_reported_loss |
+
+Summary ghi `complete=true`, `error=null`, `stop_requested=true` và lý do đã đóng capture, drain queue, flush flow. Các dấu hiệu này xác nhận kết thúc sạch theo bộ đếm ứng dụng. Drops bằng 0 chỉ phản ánh thống kê backend báo được, không chứng minh tuyệt đối không mất packet. Phiên là lưu lượng thông thường khi demo, chưa có bộ nhãn độc lập để coi toàn bộ 44 flow là ground truth BENIGN.
+
 ### 3.9.6. Kịch bản tấn công trong lab
+
+Chưa có phiên tấn công lab được gắn nhãn và đối soát trong bằng chứng Linux hiện tại. Hai kết quả DoS Hulk là nhãn model phát ra, không xác nhận có tấn công thật; cũng chưa đủ cơ sở tính false positive. Chưa báo cáo precision, recall, Macro-F1 hoặc FPR của Live từ phiên này.
 
 ### 3.9.7. Độ trễ và tỷ lệ cảnh báo nhầm trong vận hành
 
+*Bảng 3.36. Độ trễ và tài nguyên ghi nhận trong phiên Kali Linux*
+
+| Chỉ tiêu | p50 | p95 | Phạm vi đo |
+| --- | ---: | ---: | --- |
+| Prediction latency | 121,308 giây | 122,461 giây | 44 mẫu, từ thời điểm cuối flow đến phát kết quả |
+| End-to-end latency | 121,400 giây | 174,307 giây | 44 mẫu, từ thời điểm bắt đầu flow đến phát kết quả |
+| Thời gian batch suy luận | 179,062 ms | 513,861 ms | 22 batch |
+
+Độ trễ khoảng hai phút phù hợp watermark 121 giây, không phải thời gian model tính toán đơn thuần. Ở snapshot cuối, queue lag là 0,951 ms; CPU là 24,471% theo quy ước một logical CPU bằng 100%; RSS hiện tại 477.147.136 byte, khoảng 455,04 MiB. Đây là các giá trị lấy mẫu cuối, không phải CPU/RAM trung bình hoặc đỉnh cả phiên. Chưa có p99, benchmark tải dài hạn hoặc FPR có ground truth.
+
+Trong quá trình chuyển máy, từng xuất hiện worker exit -4; chưa xác định nguyên nhân gốc. Một máy Kali khác gặp exit -8 (shell 136, SIGFPE), với traceback ở phép Conv1d khi smoke test TCN. Thử tắt `torch.backends.mkldnn.enabled` trong tiến trình worker cho mã thoát 0; chạy preflight thông thường vẫn lỗi vì worker mới không kế thừa thiết lập Python trong tiến trình trước. Đã hướng dẫn đặt `torch.backends.mkldnn.enabled = False` sau import torch trong model.py để áp dụng cho đường nạp model, nhưng chưa có xác nhận preflight đầy đủ và Live trên máy này sau sửa. Đây là hướng khắc phục theo kết quả chẩn đoán, chưa kết luận nguyên nhân nội bộ MKLDNN hoặc khả năng tương thích mọi CPU/VM. Cảnh báo NNPACK unsupported hardware từng xuất hiện ở phiên chạy được; cần phân biệt cảnh báo đó với lỗi native làm worker dừng.
 ## 3.10. Đánh giá tổng hợp và hạn chế
 
 Hai benchmark cung cấp common targets, mapping và split thống nhất cho tám mô hình trên mỗi dataset. Đối chiếu hash nguồn dữ liệu trong báo cáo Train xác nhận năm baseline và TCN cùng tham chiếu benchmark tương ứng. So sánh vẫn khác lượng thông tin: baseline dùng một flow, TCN có thêm history; ngân sách tìm kiếm, regularization và phần cứng cũng khác. Vì vậy, kết quả là chất lượng các cấu hình đã chạy, chưa chứng minh ưu thế tuyệt đối của một họ thuật toán.
@@ -1293,11 +1378,13 @@ Nếu chọn bằng validation Macro-F1, ứng viên là XGBoost cho CICIDS2017 
 
 Phạm vi 10/12 lớp không bao gồm các nhãn đã loại; không so Macro-F1 với benchmark cũ để kết luận mô hình tiến bộ. Quota thay prevalence nhãn, group split trong capture chưa đo tổng quát sang ngày/host/sự kiện mới. Bot và UDP-lag vẫn có ít component đánh giá. Mỗi cấu hình có một seed; CICIDS2017 còn khác seed baseline/TCN, chưa có trung bình nhiều lần, độ lệch chuẩn hoặc khoảng tin cậy.
 
-Thời gian CSV được chấp nhận xấp xỉ; feature validation còn provisional. Softmax chưa calibration, attention weight chưa phải bằng chứng nhân quả hoặc lời giải thích bảo đảm đúng. Chưa có latency p95/p99, peak CPU RAM, throughput end-to-end hoặc kiểm định extractor realtime. Các giới hạn này cần được giải quyết trước khi coi checkpoint ngoại tuyến là detector đã sẵn sàng vận hành.
+Thời gian CSV được chấp nhận xấp xỉ; feature validation còn provisional. Softmax chưa calibration, attention weight chưa phải bằng chứng nhân quả hoặc lời giải thích bảo đảm đúng. Live đã hoạt động và có latency p50/p95 cho một phiên Kali CICIDS2017/A2, nhưng chưa có p99, peak CPU/RAM toàn phiên, benchmark tải dài hạn hoặc độ chính xác Live có ground truth. Phần triển khai đáp ứng demo môn học, chưa đủ bằng chứng cho hệ thống phát hiện sẵn sàng vận hành thực tế trên mọi máy và mạng.
 
 ## 3.11. Kết chương
 
 EDA làm rõ phân bố lớp, chất lượng và độ dư thừa đặc trưng của hai nguồn; preprocess chuyển thành hai benchmark 200.061 và 200.047 target với 10/12 lớp, chung dữ liệu giữa baseline và TCN, đầy đủ mask/history và các kiểm tra chia tập. Huấn luyện hoàn tất năm baseline và ba TCN trên mỗi bộ. XGBoost dẫn đầu CICIDS2017, A2 dẫn đầu CICDDoS2019; tác động của weighting/attention cần được đọc theo từng đối chiếu cùng FPR và support, trong phạm vi đánh giá ngoại tuyến đã công bố.
+
+Ứng dụng triển khai bổ sung dự đoán CSV, capture/predict liên tục, bộ lọc và đọc lại lịch sử. Capture thật A2 đã hoàn thành cho hai dataset trên Windows và CICIDS2017 trên Kali Linux; phiên Linux có 44 dự đoán, Stop sạch. Đây là kết quả hoàn thành chức năng, chưa chuyển các metric benchmark thành độ chính xác trên mạng thật.
 
 # KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
 
@@ -1309,19 +1396,27 @@ Trên các benchmark này, năm baseline và ba cấu hình TCN được huấn 
 
 XGBoost dẫn đầu CICIDS2017 với test Macro-F1 0,9941; TCN A2 đạt 0,9815 và chưa vượt baseline mạnh nhất. Trên CICDDoS2019, A2 dẫn đầu với Macro-F1 0,8308, hơn XGBoost 6,1398 điểm phần trăm, nhưng RF có FPR thấp hơn. A1 giảm Macro-F1 so với A0 trên cả hai bộ; A2 cải thiện A1 ở cả hai, chỉ vượt A0 trên CICDDoS2019. Các kết quả xác định lợi ích và giới hạn của thiết kế trong những run đã thực hiện.
 
+Gói model_depoy triển khai CPU với hai bundle và sáu lựa chọn model, hỗ trợ CSV, Live và lịch sử qua web localhost. Windows/Npcap đã xác nhận A2 cho cả hai dataset và tiếp tục chạy khi drops/flow lỗi; Kali VMware/libpcap đã xác nhận CICIDS2017/A2 với 337 packet và 44 dự đoán, kết thúc completed/no_reported_loss. Kết quả được lưu CSV và summary để xem lại; gói ZIP không chứa runtime hoặc môi trường ảo của máy phát triển.
+
 ## 2. Những hạn chế còn tồn tại
 
 Mỗi cấu hình chốt mới có một seed, chưa đo độ biến thiên qua nhiều lần chạy; baseline và TCN CICIDS2017 dùng seed khác nhau. Phạm vi đã thu hẹp còn 10/12 lớp, không chứng minh khả năng nhận diện các nhãn bị loại. Một số lớp còn ít component đánh giá; quota và group split trong capture chưa đại diện phân bố tự nhiên hoặc khả năng tổng quát sang mạng, ngày, host và sự kiện mới.
 
-Thứ tự thời gian còn xấp xỉ, byte/length semantics và extractor parity chưa hoàn tất kiểm chứng. Chưa có metric replay/live Linux, latency p95/p99, peak CPU RAM hoặc thông lượng end-to-end. Các checkpoint vẫn chưa được xác nhận sẵn sàng triển khai với đặc trưng từ PCAP mới.
+Thứ tự thời gian còn xấp xỉ; byte/length semantics và extractor parity chưa hoàn tất kiểm chứng, được chấp nhận là giới hạn của demo môn học. Có số liệu vận hành và latency p50/p95 cho một phiên Linux, nhưng chưa có ground truth Live, p99, peak CPU/RAM toàn phiên hoặc benchmark thông lượng. Capture Linux chưa xác nhận đủ hai dataset/sáu model trên mạng thật. Một máy Kali khác gặp SIGFPE tại Conv1d; tắt MKLDNN đã giúp worker thử nghiệm thoát 0 nhưng chưa xác nhận lại toàn luồng sau cấu hình. Vì vậy không bảo đảm chạy trên mọi CPU/VM hoặc độ chính xác trên mạng mới.
 
 ## 3. Kiến nghị và hướng phát triển
 
 ### 3.1. Hoàn thiện kiểm chứng extractor trên hai dataset
 
+Nếu mở rộng ngoài phạm vi môn học, bổ sung mẫu PCAP–CSV có nguồn rõ ràng để đo sai khác byte/length và lifecycle; hiện không lấy công việc này làm điều kiện sử dụng demo.
+
 ### 3.2. Đóng gói và triển khai detector trên Linux
 
+Gói và hướng dẫn Linux đã có; bước tiếp theo là xác nhận lại máy gặp lỗi MKLDNN và capture thật CICDDoS2019, A0/A1 trên Linux. Ghi riêng cấu hình CPU/VM, phiên bản thư viện, log và kết quả Stop/mở lại; không suy rộng từ smoke test sang nghiệm thu Live.
+
 ### 3.3. Đánh giá replay và các kịch bản lab
+
+Bổ sung traffic bình thường và tấn công có ground truth để tính FPR/recall Live, đồng thời đo p99, peak RAM/CPU và khả năng chịu tải trên cùng cấu hình.
 
 ### 3.4. Đánh giá nhiều seed và độ bất định của kết quả
 
@@ -1422,8 +1517,54 @@ Sau khi benchmark được đưa vào `current/`, người thực hiện đặt 
 
 ### D.1. Phiên bản và cấu hình extractor
 
+Nguồn môi trường là output uname, os-release, phiên bản Python/thư viện và preflight do người triển khai cung cấp: Kali Rolling 2026.2 x86_64 trong VMware, Python 3.13.12, PyTorch 2.11.0+cpu và libpcap 1.11.0. Interface eth0 có IPv4 192.168.142.129; contract legacy-captured-tail-v1. Timeout flow 120 giây, reorder packet 1 giây, watermark flow 121 giây, không lưu payload/PCAP. Hướng dẫn lệnh vận hành nằm tại [LINUX.md](../model_depoy/docs/LINUX.md).
+
 ### D.2. Kết quả đối chiếu flow và đặc trưng
+
+Chưa có báo cáo parity PCAP–CSV hoặc đối chiếu logits cùng đầu vào Windows–Linux. Worker smoke đã trả ready=true với hai bundle, mỗi bundle xác minh 13 file theo manifest và dự đoán mẫu cho A0/A1/A2. Kết quả này kiểm tra khả năng nạp và suy luận, không chứng minh ngữ nghĩa feature Live tương đương dữ liệu train. Hai bundle là hai pipeline độc lập; mỗi phiên chọn một dataset/model.
 
 ### D.3. Cấu hình detector và kịch bản lab
 
+Phiên thật dùng CICIDS2017/A2, eth0, libpcap và quyền CAP_NET_RAW tạm thời cho tiến trình dưới người dùng Kali. Không chạy toàn bộ ứng dụng dưới root và không thay capability lâu dài của Python. Web nghe localhost:8765. Người vận hành Start, theo dõi kết quả tăng trước Stop và kết thúc phiên; chưa có nhãn tấn công lab độc lập.
+
 ### D.4. Log cảnh báo và số liệu vận hành
+
+Summary do người triển khai cung cấp được đọc tại `runtime/live/20261121-4d6e529f87f2/summary.json` trên máy Kali. Các trường chính được trích để truy vết bảng 3.35–3.36:
+
+```json
+{
+  "id": "20261121-4d6e529f87f2",
+  "dataset": "cicids2017",
+  "model": "A2_tcn_attention",
+  "backend": "libpcap",
+  "platform": "Linux",
+  "mode": "predict_experimental",
+  "feature_contract": "legacy-captured-tail-v1",
+  "started_at": "2026-11-21T12:19:41.966369+00:00",
+  "ended_at": "2026-11-21T12:24:44.490713+00:00",
+  "status": "completed",
+  "session_quality": "no_reported_loss",
+  "complete": true,
+  "packet_count": 337,
+  "parsed_packets": 337,
+  "flow_count": 44,
+  "prediction_count": 44,
+  "skipped_flows": 0,
+  "drops": 0,
+  "distribution": {"DoS Hulk": 2, "BENIGN": 42},
+  "pending_flows": 0,
+  "active_flows": 0,
+  "queue_bytes": 0,
+  "max_queue_bytes": 58881,
+  "queue_lag_ms": 0.951,
+  "cpu_percent": 24.471,
+  "rss_bytes": 477147136,
+  "rss_kind": "current",
+  "prediction_latency_ms": {"samples": 44, "p50": 121307.676, "p95": 122460.518},
+  "end_to_end_latency_ms": {"samples": 44, "p50": 121400.125, "p95": 174307.29},
+  "inference_batch_ms": {"samples": 22, "p50": 179.062, "p95": 513.861},
+  "error": null
+}
+```
+
+Đây là trích đoạn từ summary đã cung cấp, không phải một phiên mới được chạy khi cập nhật báo cáo. File runtime của máy Kali không được nhập vào repository hoặc ZIP. Log chẩn đoán trên máy Kali khác là model-worker-debug.log (SIGFPE ở Conv1d) và model-worker-no-mkldnn.log (người triển khai báo mã thoát 0); chưa có kết quả Live thành công trên máy này sau sửa. Mục 3.9 phân biệt các máy và mức bằng chứng để tránh coi một lần chẩn đoán đạt là nghiệm thu toàn bộ triển khai.

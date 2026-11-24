@@ -1,19 +1,21 @@
 # Báo cáo thực nghiệm: EDA, preprocess, baseline và TCN mở rộng
 
-**Cập nhật:** 13/11/2026 (Asia/Saigon).
-**Phạm vi:** hai thực nghiệm độc lập CICIDS2017 và CICDDoS2019; dữ liệu CSV flow hiện có trong dự án.
-**Trạng thái:** đã hoàn tất huấn luyện và đánh giá offline các run `FINAL`: 5 baseline và 3 cấu hình TCN trên mỗi dataset. Các kết quả dưới đây lấy từ artifact và output notebook đã lưu ngày 13/11/2026. Kiểm chứng extractor Linux chưa hoàn tất.
+**Cập nhật preprocess:** 19/11/2026 (Asia/Saigon).
+**Phạm vi hiện hành:** hai benchmark độc lập, CICIDS2017 subset 10 lớp và CICDDoS2019 subset 12 lớp, từ các CSV flow cục bộ.
+**Trạng thái:** phần dữ liệu và preprocess (mục 1–7, 15.2) đã đối chiếu với code và dữ liệu `current/`. Mục 8–14 còn giữ bản tổng hợp huấn luyện ngày 13/11/2026 trên benchmark 12/13 lớp cũ, chưa đồng bộ với các artifact `FINAL` hiện tại. Các bảng metrics cũ không phải kết quả của benchmark mới. Kiểm chứng extractor Linux chưa hoàn tất.
 
-## 1. Mục tiêu và hai run chuẩn
+## 1. Mục tiêu và hai run preprocess hiện hành
 
 Mỗi dataset được thu gọn thành khoảng 200.000 flow tổng train + validation + test. Mỗi flow đã chọn là một target; baseline và TCN sử dụng cùng target IDs, nhãn và split. Hai dataset không được trộn để chia ngẫu nhiên. TCN mở rộng dùng attention pooling có mask kết hợp trạng thái cuối; ba cấu hình A0/A1/A2 được dùng để phân tích ảnh hưởng của class weighting và readout attention.
 
-| Dataset | Run chuẩn | Số lớp | Tổng flow | Marker |
-| --- | --- | ---: | ---: | --- |
-| CICIDS2017 | `20261112T220520-f58fea10` | 12 | 200.039 | OFFLINE_COMPLETED |
-| CICDDoS2019 | `20261112T221858-5523ff88` | 13 | 200.049 | OFFLINE_COMPLETED |
+| Dataset | Source run của current | Số lớp | Tổng target | Seed sampling/split | Marker |
+| --- | --- | ---: | ---: | ---: | --- |
+| CICIDS2017 | `20261118T171644-28c13510` | 10 | 200.061 | 30 | OFFLINE_COMPLETED |
+| CICDDoS2019 | `20261117T200149-24f34b6d` | 12 | 200.047 | 42 | OFFLINE_COMPLETED |
 
-Nguồn kết quả là các artifact đã lưu trong [run CICIDS2017](../data/processed/cicids2017/current/) và [run CICDDoS2019](../data/processed/cicddos2019/current/). Báo cáo này đọc và tổng hợp các artifact, không khẳng định đã tái tính độc lập mọi checksum hoặc chạy lại toàn bộ raw. Các benchmark tabular/flow-sequence cũ không phải dữ liệu chuẩn cho so sánh mô hình trong báo cáo này.
+Nguồn preprocess là [current CICIDS2017](../data/processed/cicids2017/current/) và [current CICDDoS2019](../data/processed/cicddos2019/current/); run ID và checksum gốc nằm trong `CURRENT_SOURCE.json`. Mục 3–7 mô tả dữ liệu hiện hành theo quyết định nhãn ngày 17/11. Đã kiểm tra checksum artifact và một số invariant trực tiếp từ manifest; không chạy lại preprocess trên raw trong lần cập nhật báo cáo này.
+
+Hai benchmark cũ `20261112T220520-f58fea10` (CICIDS2017, 12 lớp, 200.039 target) và `20261112T221858-5523ff88` (CICDDoS2019, 13 lớp, 200.049 target) vẫn được giữ để truy vết. Chúng là phạm vi của số liệu huấn luyện lưu ở mục 8–14; không thay bằng cách lọc lớp trong bảng metrics rồi coi là kết quả benchmark mới.
 
 ## 2. Dữ liệu nguồn và EDA
 
@@ -34,107 +36,121 @@ Nguồn: [EDA CICIDS2017](../reports/cicids2017/eda/all/eda_report.md), [EDA CIC
 
 ## 3. Quyết định phạm vi nhãn
 
-### 3.1. CICIDS2017: loại ba nhãn, giữ 12 lớp
+Phạm vi hiện hành được chốt ngày **17/11/2026**: **CICIDS2017 subset 10 lớp** và **CICDDoS2019 subset 12 lớp**, đều tính cả BENIGN. [Quyết định phạm vi nhãn](../private/plan/decision/20261117-label-scope-cicids2017-10-cicddos2019-12.md) thay thế phạm vi 12/13 lớp trước đây. Tại thời điểm lập quyết định, code/config và dữ liệu chưa cập nhật; các run trong `current/` được kiểm tra ở đây đã triển khai bộ lọc mới.
 
-| Nhãn loại | Dòng EDA | Train / validation / test ở run cũ | Lý do |
-| --- | ---: | --- | --- |
-| Heartbleed | 11 | 4 / 4 / 3 | Quá ít mẫu đánh giá; mỗi split chỉ có một component mang lớp |
-| Web Attack - Sql Injection | 21 | 15 / 6 / 0 | Chỉ có hai component trong run cũ, không thể phủ ba split mà giữ nguyên nhóm |
-| Infiltration | 36 | 25 / 6 / 5 | Validation/test chỉ 6/5 mẫu, thiếu support cho đánh giá chính trong phạm vi dự án |
+### 3.1. CICIDS2017: loại năm nhãn, giữ 10 lớp
 
-Run cũ dùng làm bằng chứng là `20261112T212625-6a0dffa8`, không đạt data gate do thiếu SQL Injection ở test. Component phụ thuộc feature contract và cách dựng block; không đồng nghĩa số sự kiện tấn công độc lập của toàn bộ dataset.
+| Nhãn canonical bị loại | Dòng EDA / dòng loại thực tế | Căn cứ quyết định |
+| --- | ---: | --- |
+| Heartbleed | 11 | Quá ít mẫu để đánh giá từng lớp trên ba split |
+| Web Attack - Sql Injection | 21 | Run trước quyết định loại ba nhãn chỉ có hai component mang lớp; không phủ đủ ba split khi giữ nguyên nhóm |
+| Infiltration | 36 | Run trước quyết định loại ba nhãn có support validation/test chỉ 6/5 |
+| Web Attack - XSS | 652 | Bổ sung theo quyết định 17/11; benchmark 12 lớp có support validation/test 115/68, chỉ 2/2 component |
+| Web Attack - Brute Force | 1.507 | Bổ sung theo quyết định 17/11; benchmark 12 lớp có support validation/test 210/213, chỉ 4/4 component |
+| **Tổng** | **2.227** | **Năm nhãn ngoài phạm vi benchmark mới** |
 
-Tổng **68 flow** của ba nhãn đã được loại thực tế trong run mới. Đây là quyết định thu hẹp phạm vi do support đánh giá, không kết luận nhãn sai hoặc dữ liệu hỏng. Không chọn nhãn loại bằng kết quả dự đoán của model. Web Attack - XSS được giữ vì có 652 flow và đủ support thực tế.
+Các bằng chứng support/component trên thuộc các run cũ, không phải số liệu của `current/`. Run `20261112T212625-6a0dffa8` là căn cứ của quyết định loại ba nhãn đầu; run `20261112T220520-f58fea10` là căn cứ khi loại thêm hai nhãn Web Attack. Trong run hiện hành, `reports/excluded_labels.csv` xác nhận đã loại đủ 2.227 dòng trước cleaning feature, tăng 2.159 dòng so với phạm vi 12 lớp.
 
-Bộ lọc chạy sau chuẩn hóa/mapping nhãn, trước cleaning feature, dựng block, sampling và split. Raw bất biến; không đổi nhãn loại thành BENIGN hoặc OTHER. Nhãn Web Attack có dấu en dash được ánh xạ sang canonical dùng dấu `-`. `excluded_by_scope` được đếm riêng với quarantine và record rỗng.
+Mười nhãn giữ lại là BENIGN, Bot, DDoS, DoS GoldenEye, DoS Hulk, DoS Slowhttptest, DoS slowloris, FTP-Patator, PortScan và SSH-Patator. Phạm vi này không đánh giá khả năng phân loại Web Attack, Infiltration hoặc Heartbleed đã loại.
 
-Báo cáo kết quả cuối phải ghi **CICIDS2017 subset 12 lớp**; không tuyên bố đánh giá đủ 15 lớp gốc. Không so metrics 12 lớp với metrics 15 lớp như cùng một bài toán. Xem [quyết định chi tiết](../private/plan/decision/20261112-exclude-rare-cicids2017-labels.md).
+### 3.2. CICDDoS2019: loại WebDDoS, giữ 12 lớp
 
-### 3.2. CICDDoS2019: giữ 13 lớp, gồm WebDDoS
+WebDDoS có **439 dòng EDA**, được loại đủ 439 dòng trong run hiện hành. Benchmark 13 lớp cũ `20261112T221858-5523ff88` có 109/16/30 target train/validation/test, với 12/1/2 component mang lớp. Validation chỉ có 16 target trong một component là bằng chứng hạn chế về đánh giá từng lớp.
 
-Không loại nhãn CICDDoS2019. WebDDoS có 439 flow sau cleaning; quota 149, thực chọn 155 do chọn nguyên block. Support là 109/16/30, số component mang lớp theo split là 12/1/2 (tổng 15).
+Giữ BENIGN, DrDoS_DNS, DrDoS_LDAP, DrDoS_MSSQL, DrDoS_NetBIOS, DrDoS_NTP, DrDoS_SNMP, DrDoS_SSDP, DrDoS_UDP, Syn, TFTP và UDP-lag. DrDoS_NTP và UDP-lag được giữ theo quyết định; không loại thêm để ép đúng 10 lớp. Benchmark mới không đánh giá WebDDoS.
 
-WebDDoS đã qua gate đủ lớp nhưng support validation/test còn ít, đặc biệt validation chỉ có một component. Metrics lớp này sẽ có độ bất định cao; không diễn giải đủ coverage thành đánh giá ổn định. Không tuyên bố đã giữ toàn bộ nhãn hiếm: quota theo code hiện tại dùng căn bậc hai tần suất, có cap, nên không bảo đảm chọn mọi flow của lớp hiếm.
+### 3.3. Cách áp dụng và giới hạn của quyết định
+
+Pipeline chuẩn hóa alias nhãn rồi mới lọc phạm vi, trước cleaning feature, dựng block, sampling và split. Các nhãn Web Attack dùng dấu en dash được ánh xạ sang tên canonical có dấu `-`. Nhãn ngoài phạm vi không được đổi thành BENIGN/OTHER; nhãn thiếu hoặc không hợp lệ được xử lý riêng. Raw được giữ nguyên; `excluded_by_scope` tách khỏi record rỗng và quarantine.
+
+Quyết định thu hẹp phạm vi dựa trên số mẫu/nhóm đánh giá và yêu cầu khoảng 10 nhãn, không kết luận các nhãn bị loại là sai hoặc không thể học. Component do pipeline dựng không tương đương số sự kiện mạng độc lập. Quyết định được đưa ra **sau khi đã xem kết quả thí nghiệm cũ**; vì vậy phải công khai thời điểm thay đổi và không so Macro-F1 giữa hai phạm vi để kết luận mô hình tiến bộ. So sánh baseline–TCN mới cần cùng benchmark, mapping, split và target IDs, huấn luyện/đánh giá lại; không chỉ xóa các lớp khỏi bảng metric cũ.
 
 ## 4. Quy trình preprocess đã thực hiện
 
 ### 4.1. Cấu hình và đọc dữ liệu
 
-Pipeline: `src/preprocess.py --mode benchmark-200k`; method `within-capture-block-component-200k-v2`. Cấu hình được chụp trong `run_config.json` mỗi run, là nguồn tái lập ưu tiên khi config hiện hành thay đổi.
+Điểm vào là [src/preprocess.py](../src/preprocess.py), chế độ `--mode benchmark-200k`; logic chính nằm trong [benchmark_200k.py](../src/preprocessing/benchmark_200k.py) và [compact_index.py](../src/preprocessing/compact_index.py), method `within-capture-block-component-200k-v2`. Các mode tabular/flow-sequence là track khác. Cấu hình thực dùng lấy từ `run_config.json` của từng run, thay vì suy từ giá trị mặc định CLI hoặc tài liệu thiết kế.
 
-| Tham số thực dùng | Giá trị ở cả hai run |
-| --- | --- |
-| Nguồn đọc | Toàn bộ CSV (`all_rows=true`) |
-| Chunk | 25.000 record |
-| Mục tiêu tổng target | 200.000 |
-| Seed | 42 |
-| Tỷ lệ split mục tiêu | 70% / 15% / 15% |
-| Block tối đa | 64 flow |
-| Chuỗi tối đa L | 16 flow, gồm target cuối |
-| Gap G | 120 giây |
-| Horizon H | 600 giây |
-| Feature shard tối đa | 25.000 dòng |
-| Giới hạn ước tính fit | 4 GiB (`max_fit_gib`), không phải giới hạn cứng RSS toàn tiến trình |
+| Tham số thực dùng | CICIDS2017 current | CICDDoS2019 current |
+| --- | --- | --- |
+| Nguồn đọc | 8 CSV, toàn bộ record | 11 CSV, toàn bộ record |
+| Encoding | cp1252 | utf-8-sig |
+| Chunk | 25.000 record | 25.000 record |
+| Mục tiêu tổng target | 200.000 | 200.000 |
+| Seed sampling/split | **30** | **42** |
+| Tỷ lệ split mục tiêu | 70% / 15% / 15% | 70% / 15% / 15% |
+| Block tối đa | 64 flow | 64 flow |
+| Chuỗi tối đa L, gồm target cuối | 16 flow | 16 flow |
+| Gap G / horizon H | 120 / 600 giây | 120 / 600 giây |
+| Feature shard tối đa | 25.000 dòng | 25.000 dòng |
+| Giới hạn ước tính fit | 4 GiB | 4 GiB |
 
-Pipeline kiểm tra dung lượng trước chạy, hash nguồn, đọc chunk và tạo row ID `source_sha256:raw_record_index` trước lọc. Index tạm chỉ lưu metadata gọn với host/capture ID; không lưu toàn bộ vector 50 triệu flow. Sau chọn block, đọc lại CSV để lấy feature và tính fingerprint **chỉ cho flow đã chọn**; kiểm tra hash nguồn giữa các lượt.
+Cả hai run có `all_rows=true`, `pilot=false`; trường `nrows=100000` trong snapshot không giới hạn dữ liệu khi bật `all_rows`. `max_fit_gib` kiểm tra ước tính cấp phát khi fit, không giới hạn cứng RSS toàn tiến trình. Seed trên điều khiển chọn block/chia component, cần phân biệt với seed huấn luyện model; không mặc định hai dataset đều chia bằng seed 42. Snapshot cho biết seed thực dùng, không tự chứng minh quá trình lựa chọn seed.
 
-### 4.2. Cleaning
+Sau kiểm tra dung lượng, pipeline hash từng nguồn và cấp chỉ số record CSV gốc từ 0, trước khi bỏ record rỗng/lọc nhãn. Định danh ổn định là `source_sha256:raw_record_index`. Lượt đầu làm sạch và lưu metadata gọn trên đĩa với ID số cho capture/host; không lưu toàn bộ vector feature hoặc fingerprint của 50 triệu dòng vào SQLite. Sau chọn block, pipeline đọc lại CSV để lấy feature/fingerprint **chỉ cho flow đã chọn**, đối chiếu metadata và hash nguồn giữa các lượt. CSV vẫn được quét lại; đây không phải thao tác đọc ngẫu nhiên riêng 200.000 dòng.
 
-1. Bỏ record rỗng và ghi count. Mapping nhãn bằng bảng alias; lọc nhãn ngoài phạm vi riêng. Nhãn thiếu/lạ không tự chuyển thành ATTACK.
-2. Nhãn không hợp lệ, IP sai, timestamp không parse/ngoài rule, protocol không hợp lệ, duration thiếu/âm/không hữu hạn/không nguyên hoặc vượt miền metadata bị cách ly theo reason.
-3. Duration 0 được giữ. Numeric missing, parse failure, Inf, overflow float32 và invalid port chuyển thành missing phù hợp policy, có thống kê; không xóa toàn bộ flow chỉ vì rate vô cực.
-4. Giá trị âm hữu hạn ngoài duration không tự lấy trị tuyệt đối hoặc loại hàng loạt. Các feature sentinel/header chưa rõ semantics đã ở ngoài allowlist; kiểm tra này không chứng nhận toàn bộ cột raw hợp lệ.
-5. Median imputation, Protocol encoder và StandardScaler chỉ fit trên các target thuộc train đã khóa split. Không fit lại bằng validation/test.
+### 4.2. Cleaning và biến đổi train-only
 
-Cell counts trong `cleaning_summary.csv` áp dụng trước row quarantine nhưng sau lọc nhãn ngoài phạm vi; nhiều ô lỗi có thể nằm trên một dòng. Không cộng số ô lỗi để suy số dòng bị loại.
+1. Bỏ record toàn rỗng, chuẩn hóa nhãn và lọc nhãn ngoài phạm vi. Nhãn thiếu/lạ không tự chuyển thành ATTACK.
+2. Cách ly dòng có nhãn không hợp lệ, IP không hợp lệ, timestamp không parse/ngoài rule, Protocol không nguyên hoặc ngoài 0–255; duration thiếu/âm/không hữu hạn/không nguyên hoặc lớn hơn `10^15` microsecond cũng bị cách ly. Reason kết hợp được ghi để đối soát dòng.
+3. Duration 0 được giữ. Numeric missing, lỗi parse, Inf và overflow float32 chuyển thành missing; cổng không nguyên hoặc ngoài 0–65.535 cũng chuyển missing. Không xóa cả flow chỉ vì rate vô cực.
+4. Giá trị âm hữu hạn ngoài các miền kiểm tra trên không tự lấy trị tuyệt đối hoặc loại hàng loạt. Các feature sentinel/header chưa rõ ngữ nghĩa nằm ngoài allowlist. Đây không phải chứng nhận mọi cột raw đều hợp lệ.
+5. Sau khi khóa split, loại cột số toàn missing trên train, fit median imputer và Protocol one-hot `handle_unknown='ignore'`, rồi loại feature hằng theo train. Fit StandardScaler trên biểu diễn train đã impute/encode. Mọi bước học từ dữ liệu chỉ dùng **toàn bộ train targets**, mỗi flow một lần; validation/test chỉ transform.
+
+Trong hai run hiện tại, cả 13 feature số và ba cột one-hot Protocol đều được giữ, tổng **16 feature**. Cell counts trong `cleaning_summary.csv` áp dụng sau lọc nhãn ngoài phạm vi nhưng trước row quarantine; nhiều ô lỗi có thể thuộc cùng dòng. Không cộng số ô lỗi để suy số dòng bị loại hoặc số ô đã impute trong benchmark.
 
 ### 4.3. Thời gian và dựng block
 
-CICIDS2017 dùng rule `cicids-daytime-v1`: parse D/M/Y, chấp nhận ngày 03–07/07/2017; giờ 1–5 được giả định chuyển thành 13–17, giờ 8–12 giữ nguyên. CICDDoS2019 dùng `cicddos-local-20181201-v1`, giữ ngày ISO 2018-12-01 theo CSV, không tự đổi ngày theo tên archive.
+CICIDS2017 dùng `cicids-daytime-v1`: parse D/M/Y, chấp nhận ngày 03–07/07/2017; giờ 1–5 được giả định chuyển thành 13–17, giờ 8–12 giữ nguyên, giờ 6–7 và các giờ ngoài rule bị loại. Parser hỗ trợ timestamp có hoặc không có giây. CICDDoS2019 dùng `cicddos-local-20181201-v1`, giữ ngày ISO 2018-12-01 theo CSV, không tự đổi ngày theo tên archive.
 
-Cả hai có `time_validation=accepted_approximate`, timezone `capture-local-naive`, `exact_packet_order=false`. Thứ tự chính: capture, destination host, thời điểm kết thúc ước tính (`Timestamp + Flow Duration` microsecond), source hash, record index. Timestamp CICIDS2017 có độ phân giải hạn chế; duration và tie-break không tái tạo chính xác thứ tự packet hoặc chứng minh strict event-time causality.
+Capture ID trong implementation được lấy từ ngày timestamp đã parse; không mặc định mỗi CSV là một capture riêng. Thứ tự chính là capture, destination host, thời điểm kết thúc ước tính (`Timestamp + Flow Duration` microsecond), source hash và record index. Cả hai run có `time_validation=accepted_approximate`, timezone `capture-local-naive` và `exact_packet_order=false`. Độ phân giải timestamp cùng tie-break chỉ tạo thứ tự tái lập, không khôi phục chính xác thứ tự packet hoặc chứng minh strict event-time causality.
 
-Dựng block cùng capture và destination host, tách khi gap vượt G, span vượt H hoặc đủ 64 flow. Không dùng nhãn để cắt block. Đây là **chuỗi flow**, không phải chuỗi packet; một chuỗi có thể gồm nhiều kết nối đến cùng host.
+Block gồm các flow cùng capture và host đích; bắt đầu block mới khi gap giữa hai flow liên tiếp vượt G, span từ flow đầu vượt H hoặc block đã đủ 64 flow. Nhãn chỉ phục vụ histogram và sampling, không dùng để cắt block. Đây là **chuỗi flow**, có thể gồm nhiều kết nối đến cùng host; không phải chuỗi packet.
 
 ### 4.4. Sampling và split theo component
 
-Ngân sách BENIGN khởi đầu tối đa một phần tư target (50.000). Phần còn lại phân bổ theo trọng số căn bậc hai số flow từng lớp có cap số flow sẵn có. Chọn nguyên block, ưu tiên lớp ít flow trước và thứ tự có seed; không cắt dòng cuối block để ép đúng 200.000.
+Ngân sách BENIGN khởi đầu tối đa một phần tư mục tiêu, tức 50.000. Phần còn lại phân bổ theo trọng số căn bậc hai tần suất lớp, có cap bằng số flow sẵn có. Chọn nguyên block, ưu tiên lớp ít flow trước và thứ tự có seed, rồi bổ sung block nếu chưa đủ ngân sách. Không cắt block để ép đúng 200.000; quota từng lớp là mục tiêu mềm, nên BENIGN có thể thấp hoặc cao hơn 50.000 và một số lớp chưa đạt quota khi tổng ngân sách đã đầy.
 
-Trên tập đã chọn, các block chứa predictor fingerprint giống nhau được nối thành component, kể cả khi nhãn khác nhau. Chia nguyên component gần tỷ lệ 70/15/15; không để cùng fingerprint predictor hoặc component giao split. Fingerprint tính trên numeric predictor đã chuẩn hóa missing/float32 và Protocol, trước fit transformer; không chứng minh các flow khác fingerprint là độc lập về host, sự kiện hoặc ngữ cảnh.
+Trên các flow đã chọn, fingerprint được tính từ numeric predictor trước imputation/scaling, chuẩn hóa missing/float32/signed zero, kết hợp Protocol. Các block chứa cùng fingerprint được nối bắc cầu thành component, kể cả khi nhãn khác nhau. Flow trùng predictor được giữ và chia cùng nhóm; pipeline không xóa hàng loạt duplicate.
 
-Đây là group benchmark **trong capture**, không phải temporal holdout hay unseen-host/unseen-event evaluation. Quota có dùng nhãn để thiết kế benchmark; dữ liệu thu gọn không giữ phân bố tự nhiên của mạng vận hành.
+Chia nguyên component bằng thuật toán greedy dựa trên histogram nhãn để tiến gần 70/15/15 và duy trì coverage lớp; không chia ngẫu nhiên từng dòng hoặc window chồng lấn. Không để cùng fingerprint predictor hoặc component giao split. Kiểm tra này không chứng minh flow khác fingerprint độc lập về host, sự kiện hay ngữ cảnh.
 
-### 4.5. Tạo history và biểu diễn dùng chung
+Đây là **group benchmark trong capture**, không phải temporal holdout hay unseen-host/unseen-event evaluation. Sampling/split có dùng nhãn để thiết kế benchmark nhưng không dùng điểm model. Quota làm thay đổi phân bố so với raw; metrics trên benchmark không trực tiếp ước lượng hiệu năng ở phân bố traffic tự nhiên.
 
-Mỗi flow được chọn có đúng một cửa sổ kết thúc tại chính nó, tối đa 15 flow trước + target, trong cùng block/split, không vượt G/H. Giữ target có history ngắn, left-padding và mask tường minh; không lấy thêm raw history ngoài benchmark.
+### 4.5. History, feature và biểu diễn dùng chung
 
-Feature lưu một bản `float32`, đã impute/encode nhưng **chưa scale**, trong `.npy` shards. Notebook TCN scale token thật bằng scaler train-only rồi pad bằng zero; model áp mask sau projection, trong residual block và khi pooling. Các mô hình trả cùng y và target IDs:
+Mỗi flow được chọn có đúng một cửa sổ kết thúc tại chính nó, tối đa 15 flow trước + target, cùng block/split và đáp ứng G/H. History chỉ lấy từ benchmark đã chọn, không lấy thêm raw ngoài benchmark, không nối hai block độc lập. Nhãn là nhãn target cuối; không dùng nhãn của các flow lịch sử làm predictor.
 
-| Model / biểu diễn | Input |
+Feature lưu một bản `float32` đã impute/encode nhưng **chưa scale** trong các `.npy` shard. Loader dựng history theo manifest. Khi scale chuỗi, chỉ scale token thật, sau đó left-pad bằng zero trong không gian model; mask boolean phân biệt padding với flow có giá trị zero. Giữ cả target đầu block và history ngắn, không bỏ warm-up để thay đổi tập test.
+
+| Biểu diễn do loader hỗ trợ | Input với F=16, L=16 |
 | --- | --- |
-| Flow-only baseline | `[B,16]`, feature target cuối |
-| TCN | `[B,16,16]` = batch × feature × timestep; kèm mask `[B,16]` |
+| Flow-only | `[B,16]`, feature của target cuối |
+| Sequence cho TCN | `[B,16,16]` = batch × feature × timestep, mask `[B,16]` |
+| History thống kê | `[B,82]` = last + mean + std + min + max + span_seconds + valid_count |
 
-Trong các notebook FINAL, DT/RF/XGBoost dùng flow chưa scale; SVM/KNN fit StandardScaler trong pipeline chỉ trên train, TCN fit StandardScaler trên mỗi train flow duy nhất một lần và lưu scaler cùng model. Cả hai run có 13 numeric feature và ba cột Protocol one-hot (0, 17, 6), tổng **16 feature**. Protocol 0 hiện có trong schema, chưa tự loại vì kết quả smoke extractor; cần đối chiếu semantics trước deploy.
+History thống kê tính trên token thật của feature chưa scale, std có `ddof=0`; singleton có std=0, span=0, count=1. `history_schema.json` và loader có hỗ trợ representation này, không tự xác nhận RF-history/XGBoost-history đã được huấn luyện. DT/RF/XGBoost có thể dùng feature chưa scale; SVM/KNN và TCN cần scaler train-only. Pipeline đã lưu scaler trong `preprocessor.pkl`; notebook có thể fit/lưu scaler trong pipeline model trên cùng train flows duy nhất, không fit trên token lịch sử lặp hoặc padding.
 
-Numeric allowlist: Flow Duration; Source Port; Destination Port; Total Fwd Packets; Total Backward Packets; Total Length of Fwd Packets; Total Length of Bwd Packets; Fwd Packet Length Mean; Bwd Packet Length Mean; Flow IAT Mean; Flow IAT Std; Flow Bytes/s; Flow Packets/s. IP, Flow ID, Timestamp và Label phục vụ truy vết/grouping, không làm predictor. SYN Flag Count và ACK Flag Count đã bị loại khỏi contract.
+Numeric allowlist: Flow Duration; Source Port; Destination Port; Total Fwd Packets; Total Backward Packets; Total Length of Fwd Packets; Total Length of Bwd Packets; Fwd Packet Length Mean; Bwd Packet Length Mean; Flow IAT Mean; Flow IAT Std; Flow Bytes/s; Flow Packets/s. Ba cột Protocol có thứ tự `Protocol_value:0`, `Protocol_value:17`, `Protocol_value:6`. IP, Flow ID, Timestamp, source/row IDs và Label không vào predictor. SYN Flag Count và ACK Flag Count đã bị loại khỏi contract; Protocol 0 được giữ theo schema thực tế, còn ngữ nghĩa với extractor cần kiểm chứng trước deploy.
 
-## 5. Kết quả cleaning và thu gọn
+## 5. Kết quả cleaning và thu gọn hiện tại
 
 | Hạng mục | CICIDS2017 | CICDDoS2019 |
 | --- | ---: | ---: |
 | Record nguồn | 3.119.345 | 50.063.112 |
 | Record rỗng bị bỏ | 288.602 | 0 |
-| Ngoài phạm vi nhãn | 68 | 0 |
+| Ngoài phạm vi nhãn | 2.227 | 439 |
 | Quarantine invalid_duration | 115 | 0 |
-| Flow đủ điều kiện vào index | 2.830.560 | 50.063.112 |
-| Block raw | 193.962 | 785.692 |
-| Block được chọn | 6.022 | 6.145 |
-| Flow được chọn / fingerprint thực tính | 200.039 | 200.049 |
+| Flow đủ điều kiện vào index | 2.828.401 | 50.062.673 |
+| Host đích khác nhau trong index | 19.112 | 598 |
+| Block trước sampling | 193.931 | 785.685 |
+| Block được chọn | 6.123 | 6.130 |
+| Component được chọn, đếm trực tiếp manifest | 5.911 | 5.989 |
+| Flow được chọn / fingerprint thực tính | 200.061 | 200.047 |
 
-Đối soát CICIDS2017: 288.602 + 68 + 115 + 2.830.560 = 3.119.345. Các record rỗng giải thích count thiếu nhãn EDA; không diễn giải 288.602 thành số flow hợp lệ bị xóa. CICDDoS2019 không quarantine dòng theo metadata rule hiện tại, nhưng vẫn có ô numeric cần xử lý.
+Đối soát CICIDS2017: **288.602 + 2.227 + 115 + 2.828.401 = 3.119.345**. CICDDoS2019: **439 + 50.062.673 = 50.063.112**. 115 dòng duration không hợp lệ của CICIDS2017 thuộc BENIGN; EDA có 2.273.097 BENIGN, còn 2.272.982 sau cleaning. Các record rỗng không phải flow giao tiếp hợp lệ bị xóa. CICDDoS2019 không có dòng quarantine theo rule hiện hành, nhưng vẫn có ô numeric cần xử lý.
 
-| Cell issue trước quarantine, sau lọc nhãn | CICIDS2017 | CICDDoS2019 |
+| Cell issue trước quarantine, sau lọc phạm vi | CICIDS2017 | CICDDoS2019 |
 | --- | ---: | ---: |
 | Flow Bytes/s: missing | 1.358 | 249.024 |
 | Flow Bytes/s: Inf | 1.509 | 1.114.212 |
@@ -142,102 +158,142 @@ Numeric allowlist: Flow Duration; Source Port; Destination Port; Total Fwd Packe
 | Flow Duration: zero | 2.867 | 1.363.236 |
 | Flow Duration: metadata_invalid | 115 | 0 |
 
-Các giá trị trên là thống kê nguồn trong phạm vi, không phải số ô đã impute trong benchmark 200k. Theo policy, Inf/missing không mặc định khiến cả dòng bị loại.
+Các count trên tổng hợp từ `cleaning_summary.csv` trên nguồn trong phạm vi, không phải số ô được impute trong benchmark 200k. Theo policy, Inf/missing không mặc định khiến cả dòng bị loại.
 
-### 5.1. Tổng và tỷ lệ split
+### 5.1. Phân bố trước/sau thu gọn và quota
 
-| Dataset | Train | Validation | Test | Tổng | Dư so với mục tiêu |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| CICIDS2017 | 140.010 | 30.103 | 29.926 | 200.039 | 39 (0,0195%) |
-| CICDDoS2019 | 139.934 | 30.026 | 30.089 | 200.049 | 49 (0,0245%) |
-
-Sai lệch nằm trong tolerance ±2%; chấp nhận để bảo toàn block/component. Cả hai run có `missing_class_support=[]` và không có split rỗng.
-
-### 5.2. Support theo lớp
-
-Các bảng dưới lấy trực tiếp từ `reports/split_support.csv`. Component tổng là số component mang lớp trong tập được chọn; không cộng các count này giữa lớp để suy số component toàn benchmark.
+Các bảng lấy từ `reports/sampling_summary.csv`. Flow sau cleaning đã loại nhãn ngoài phạm vi và quarantine; count EDA của các nhãn bị loại được trình bày ở mục 3. Quota tổng bằng 200.000 nhưng thực chọn có thể lệch do bảo toàn block.
 
 **CICIDS2017**
 
-| Nhãn | Train | Validation | Test | Tổng | Component tổng |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| BENIGN | 34892 | 7477 | 7477 | 49846 | 3947 |
-| Bot | 1372 | 288 | 306 | 1966 | 86 |
-| DDoS | 22610 | 4864 | 4864 | 32338 | 506 |
-| DoS GoldenEye | 6453 | 1408 | 1344 | 9205 | 145 |
-| DoS Hulk | 30355 | 6528 | 6528 | 43411 | 549 |
-| DoS Slowhttptest | 3842 | 827 | 830 | 5499 | 90 |
-| DoS slowloris | 4030 | 875 | 891 | 5796 | 79 |
-| FTP-Patator | 5614 | 1154 | 1170 | 7938 | 134 |
-| PortScan | 25168 | 5440 | 5376 | 35984 | 564 |
-| SSH-Patator | 4121 | 917 | 859 | 5897 | 104 |
-| Web Attack - Brute Force | 1084 | 210 | 213 | 1507 | 29 |
-| Web Attack - XSS | 469 | 115 | 68 | 652 | 14 |
+| Nhãn | Flow sau cleaning | Quota | Target thực chọn |
+| --- | ---: | ---: | ---: |
+| BENIGN | 2.272.982 | 50.000 | 49.901 |
+| Bot | 1.966 | 1.966 | 1.966 |
+| DDoS | 128.027 | 32.853 | 32.912 |
+| DoS GoldenEye | 10.293 | 9.314 | 9.341 |
+| DoS Hulk | 231.073 | 44.135 | 44.172 |
+| DoS Slowhttptest | 5.499 | 5.499 | 5.499 |
+| DoS slowloris | 5.796 | 5.796 | 5.796 |
+| FTP-Patator | 7.938 | 7.938 | 7.938 |
+| PortScan | 158.930 | 36.602 | 36.639 |
+| SSH-Patator | 5.897 | 5.897 | 5.897 |
 
 **CICDDoS2019**
 
-| Nhãn | Train | Validation | Test | Tổng | Component tổng |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| BENIGN | 35000 | 7500 | 7500 | 50000 | 3748 |
-| DrDoS_DNS | 11261 | 2432 | 2432 | 16125 | 244 |
-| DrDoS_LDAP | 7358 | 1600 | 1600 | 10558 | 163 |
-| DrDoS_MSSQL | 10623 | 2304 | 2304 | 15231 | 238 |
-| DrDoS_NetBIOS | 10107 | 2176 | 2176 | 14459 | 223 |
-| DrDoS_NTP | 5484 | 1152 | 1213 | 7849 | 123 |
-| DrDoS_SNMP | 11392 | 2432 | 2432 | 16256 | 241 |
-| DrDoS_SSDP | 8122 | 1728 | 1728 | 11578 | 180 |
-| DrDoS_UDP | 8828 | 1920 | 1920 | 12668 | 198 |
-| Syn | 6336 | 1344 | 1344 | 9024 | 141 |
-| TFTP | 22223 | 4800 | 4736 | 31759 | 489 |
-| UDP-lag | 3091 | 622 | 674 | 4387 | 70 |
-| WebDDoS | 109 | 16 | 30 | 155 | 15 |
+| Nhãn | Flow sau cleaning | Quota | Target thực chọn |
+| --- | ---: | ---: | ---: |
+| BENIGN | 56.863 | 50.000 | 50.059 |
+| DrDoS_DNS | 5.071.011 | 16.103 | 16.125 |
+| DrDoS_LDAP | 2.179.930 | 10.558 | 10.558 |
+| DrDoS_MSSQL | 4.522.492 | 15.207 | 15.231 |
+| DrDoS_NetBIOS | 4.093.279 | 14.468 | 14.523 |
+| DrDoS_NTP | 1.202.642 | 7.842 | 7.849 |
+| DrDoS_SNMP | 5.159.870 | 16.243 | 16.256 |
+| DrDoS_SSDP | 2.610.611 | 11.553 | 11.578 |
+| DrDoS_UDP | 3.134.645 | 12.660 | 12.668 |
+| Syn | 1.582.289 | 8.994 | 9.024 |
+| TFTP | 20.082.580 | 32.044 | 31.824 |
+| UDP-lag | 366.461 | 4.328 | 4.352 |
 
-### 5.3. Coverage history thực tế
+Ở CICIDS2017, các lớp Bot, DoS Slowhttptest, DoS slowloris, FTP-Patator và SSH-Patator được giữ toàn bộ flow sau cleaning trong run này. Không suy rộng thành quy tắc luôn giữ mọi lớp hiếm. BENIGN chiếm 24,94% benchmark CICIDS2017 và 25,02% benchmark CICDDoS2019; tỷ trọng BENIGN trong các record EDA tương ứng khoảng 72,87% và 0,1136%. Tỷ lệ EDA CICIDS2017 dùng mẫu số gồm record rỗng; tỷ lệ benchmark chỉ tính target hợp lệ.
+
+### 5.2. Tổng và tỷ lệ split
+
+| Dataset | Train | Validation | Test | Tổng | Dư so với mục tiêu |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CICIDS2017 | 140.152 | 30.022 | 29.887 | 200.061 | 61 (0,0305%) |
+| CICDDoS2019 | 139.976 | 30.098 | 29.973 | 200.047 | 47 (0,0235%) |
+
+Tỷ lệ thực train/validation/test là 70,05% / 15,01% / 14,94% ở CICIDS2017 và 69,97% / 15,05% / 14,98% ở CICDDoS2019. Gate tổng số target chấp nhận sai lệch ±2%; không có split rỗng và cả hai có `missing_class_support=[]`. Đủ coverage xác nhận lớp hiện diện, không chứng minh đánh giá ổn định qua nhiều sự kiện.
+
+### 5.3. Support theo lớp và component ở từng split
+
+Các bảng lấy từ `reports/split_support.csv`. Cột component là số component mang lớp ở train/validation/test. Một component có thể mang nhiều nhãn, nên không cộng count giữa các lớp để suy tổng component toàn benchmark.
+
+**CICIDS2017 subset 10 lớp**
+
+| Nhãn | Train | Validation | Test | Tổng | Component train / val / test |
+| --- | ---: | ---: | ---: | ---: | --- |
+| BENIGN | 34.931 | 7.485 | 7.485 | 49.901 | 1.743 / 1.139 / 1.141 |
+| Bot | 1.374 | 300 | 292 | 1.966 | 72 / 7 / 8 |
+| DDoS | 23.056 | 4.928 | 4.928 | 32.912 | 362 / 77 / 77 |
+| DoS GoldenEye | 6.525 | 1.408 | 1.408 | 9.341 | 103 / 22 / 22 |
+| DoS Hulk | 30.924 | 6.656 | 6.592 | 44.172 | 349 / 104 / 103 |
+| DoS Slowhttptest | 3.850 | 820 | 829 | 5.499 | 64 / 13 / 13 |
+| DoS slowloris | 4.021 | 891 | 884 | 5.796 | 51 / 14 / 14 |
+| FTP-Patator | 5.617 | 1.163 | 1.158 | 7.938 | 96 / 19 / 19 |
+| PortScan | 25.695 | 5.504 | 5.440 | 36.639 | 403 / 86 / 85 |
+| SSH-Patator | 4.159 | 867 | 871 | 5.897 | 74 / 15 / 15 |
+
+**CICDDoS2019 subset 12 lớp**
+
+| Nhãn | Train | Validation | Test | Tổng | Component train / val / test |
+| --- | ---: | ---: | ---: | ---: | --- |
+| BENIGN | 35.041 | 7.509 | 7.509 | 50.059 | 1.541 / 1.096 / 1.094 |
+| DrDoS_DNS | 11.261 | 2.432 | 2.432 | 16.125 | 168 / 38 / 38 |
+| DrDoS_LDAP | 7.358 | 1.600 | 1.600 | 10.558 | 110 / 25 / 25 |
+| DrDoS_MSSQL | 10.623 | 2.304 | 2.304 | 15.231 | 166 / 36 / 36 |
+| DrDoS_NetBIOS | 10.171 | 2.176 | 2.176 | 14.523 | 156 / 34 / 34 |
+| DrDoS_NTP | 5.484 | 1.213 | 1.152 | 7.849 | 86 / 19 / 18 |
+| DrDoS_SNMP | 11.392 | 2.432 | 2.432 | 16.256 | 165 / 38 / 38 |
+| DrDoS_SSDP | 8.122 | 1.728 | 1.728 | 11.578 | 126 / 27 / 27 |
+| DrDoS_UDP | 8.828 | 1.920 | 1.920 | 12.668 | 138 / 30 / 30 |
+| Syn | 6.336 | 1.344 | 1.344 | 9.024 | 99 / 21 / 21 |
+| TFTP | 22.288 | 4.800 | 4.736 | 31.824 | 342 / 75 / 74 |
+| UDP-lag | 3.072 | 640 | 640 | 4.352 | 48 / 10 / 10 |
+
+Bot vẫn là lớp ít nhóm đánh giá nhất ở CICIDS2017: validation/test chỉ có 7/8 component với 300/292 target. UDP-lag có 10/10 component và 640/640 target validation/test ở CICDDoS2019. Các giới hạn support này cần được giữ khi diễn giải metric từng lớp của thực nghiệm mới.
+
+### 5.4. Coverage history thực tế
 
 | Dataset | Split | Target có đủ 16 flow | Tỷ lệ | Target chỉ có 1 flow |
 | --- | --- | ---: | ---: | ---: |
-| CICIDS2017 | Train | 104.350 | 74,53% | 3.159 |
-| CICIDS2017 | Validation | 20.319 | 67,50% | 1.434 |
-| CICIDS2017 | Test | 20.176 | 67,42% | 1.429 |
-| CICDDoS2019 | Train | 102.974 | 73,59% | 3.209 |
-| CICDDoS2019 | Validation | 19.102 | 63,62% | 1.462 |
-| CICDDoS2019 | Test | 19.094 | 63,46% | 1.474 |
+| CICIDS2017 | train | 104.262 | 74,39% | 3.202 |
+| CICIDS2017 | validation | 20.094 | 66,93% | 1.460 |
+| CICIDS2017 | test | 19.987 | 66,88% | 1.461 |
+| CICDDoS2019 | train | 103.041 | 73,61% | 3.202 |
+| CICDDoS2019 | validation | 19.165 | 63,68% | 1.457 |
+| CICDDoS2019 | test | 19.047 | 63,55% | 1.471 |
 
-Nguồn: `reports/history_coverage.csv` mỗi run. Các target còn lại có 2–15 flow thật và padding. Có đủ chiều tensor không đồng nghĩa mọi target đều có 16 flow thật. Khi đánh giá TCN, nên báo thêm kết quả theo valid length; không bỏ các target thiếu history để làm thay đổi test set so với baseline.
+Nguồn: `reports/history_coverage.csv` mỗi run. Các target còn lại có 2–15 flow thật và padding. Tensor đủ 16 timestep không có nghĩa mọi target có 16 flow thật. Không bỏ target thiếu history để làm thay đổi tập test so với baseline; khi đánh giá TCN cần báo thêm metric theo valid length.
 
-### 5.4. Lưu trữ và tài nguyên đã quan sát
+### 5.5. Lưu trữ và tài nguyên đã quan sát
 
 | Artifact / mốc | CICIDS2017 | CICDDoS2019 |
 | --- | ---: | ---: |
-| Scratch index sau copy selected metadata (byte) | 202.760.192 | 3.228.028.928 |
-| Manifest cuối (byte) | 70.189.056 | 69.472.256 |
+| Scratch index sau copy selected metadata (byte) | 202.612.736 | 3.227.996.160 |
+| Manifest cuối (byte) | 70.156.288 | 69.398.528 |
+| Feature shards | 10 | 10 |
 | Scratch tự dọn sau thành công | Có | Có |
 
-Đây là size snapshot trong `reports/storage_report.json`, không phải peak disk/RAM đo liên tục và không bao gồm toàn bộ `.npy`, metadata CSV, journal/temp phát sinh đồng thời. Fingerprint chỉ tính trên 200.039/200.049 flow đã chọn giúp giảm index; pipeline vẫn phải đọc/hash raw và sort metadata toàn nguồn. Không suy thời gian chạy chính xác từ tên run; chưa có số đo wall time/RSS đầy đủ trong các artifact tổng hợp ở đây.
+Kích thước trên là snapshot trong `reports/storage_report.json`, không phải peak disk/RAM đo liên tục và không bao gồm toàn bộ shard, metadata CSV hoặc journal/temp đồng thời. Chỉ tính fingerprint cho 200.061/200.047 flow đã chọn giúp giảm index; pipeline vẫn đọc/hash raw và sort metadata toàn nguồn. Không suy thời gian chạy/RSS chính xác từ tên run hoặc các snapshot dung lượng.
 
 ## 6. Kiểm tra hoàn tất và chống leakage
 
-Hai run đều có `OFFLINE_COMPLETED`, `offline_training_ready=true`, `deployment_ready=false`. Các check sau đều `true` trong `reports/leakage_checks.json`:
+Hai run có `OFFLINE_COMPLETED`, `offline_training_ready=true`, `deployment_ready=false`. Các check sau đều `true` trong `reports/leakage_checks.json`:
 
 | Check | Ý nghĩa trong phạm vi pipeline |
 | --- | --- |
 | one_target_per_stored_flow | Mỗi flow lưu có đúng một target |
-| no_predictor_cross_split | Fingerprint predictor theo định nghĩa hiện tại không xuất hiện ở nhiều split |
+| no_predictor_cross_split | Fingerprint predictor không xuất hiện ở nhiều split |
 | no_component_cross_split | Component không bị chia qua các split |
 | train_fit_count | Số dòng fit transformer khớp số target train |
 | all_exported | Mọi flow đã chọn có vị trí shard xuất |
-| history_block_split_order_gap_span | History cùng block/split, thứ tự, gap và span đạt invariant |
+| history_block_split_order_gap_span | History cùng block/split, đúng thứ tự, gap và span |
 
-Transformer fit trên 140.010 dòng CICIDS2017 và 139.934 dòng CICDDoS2019. Checks không chứng minh hoàn toàn không có tương quan host/capture hoặc mọi dạng leakage khác. Quy trình không giữ riêng host/ngày/sự kiện chỉ cho test; đây là giới hạn phương pháp cần công bố.
+Transformer fit trên **140.152** dòng CICIDS2017 và **139.976** dòng CICDDoS2019, khớp `feature_schema.fit_rows`. Checks không chứng minh không còn mọi dạng tương quan host/capture hoặc leakage; không có holdout host/ngày/sự kiện riêng.
 
-Common targets được khóa bằng SHA-256 do pipeline ghi:
+Common targets hiện tại được khóa bằng SHA-256:
 
 | Dataset | common_targets.csv SHA-256 |
 | --- | --- |
-| CICIDS2017 | `925ba9be126bb08adb6fe11c07235e0b61fe7dd305a4c5f779fc5a58d0bb0c33` |
-| CICDDoS2019 | `fb13756c3b4389de4b1fb9bb36e92cba52dacd8a92e1bccdc2107fa175539fb4` |
+| CICIDS2017 | `30e3943f1498c31693b744e1c483503d3af6a90a107ce30718d19aaf150596eb` |
+| CICDDoS2019 | `576075b135b34766f05d52498e9b020c1f31511c44dc755751ee83a049c86b66` |
 
-Hash schema/source manifest/window contract và config cũng có trong `leakage_checks.json`. Không cập nhật hoặc đổi marker run cũ để hợp thức hóa kết quả; nếu đổi feature/scope/cleaning/split thì tạo run mới và huấn luyện lại các model cần so sánh.
+Trong lần cập nhật báo cáo ngày 19/11/2026, đã tính lại checksum của **45 file/dataset** được liệt kê trong `CURRENT_SOURCE.json`, tất cả khớp. Đã mở manifest ở chế độ chỉ đọc để đối chiếu số flow/target và split: đúng 200.061/200.047 target duy nhất, mỗi stored flow là một target; số fingerprint và component giao split đều bằng 0. Đây là kiểm tra artifact hiện có, không phải chạy lại preprocess trên toàn raw hoặc kiểm định lại mọi invariant của pipeline.
+
+Hash schema/source manifest/window contract/config có trong `leakage_checks.json`; checksum file và source run gốc có trong `CURRENT_SOURCE.json`. Đổi feature, scope, cleaning hoặc split phải tạo run mới và huấn luyện/đánh giá lại các model cần so sánh; không sửa marker/hash run cũ để hợp thức hóa kết quả.
 
 ## 7. Cấu trúc artifact và cách sử dụng cho mô hình
 
@@ -274,11 +330,15 @@ Hash schema/source manifest/window contract và config cũng có trong `leakage_
     preprocessing_report.md
 ```
 
-`.npy` chứa feature matrix của flow; metadata CSV chứa nhãn/khóa truy vết. SQLite giữ membership/history, nhãn và split; `shards.csv` ánh xạ vị trí và checksum. Pipeline không nhân bản toàn bộ feature thành một tensor `[N,F,L]` lưu sẵn: loader dựng cửa sổ theo manifest, giúp các representation dùng chung nguồn. Không có thêm dataset target riêng cho TCN.
+`current/` là bản benchmark được chọn cho notebook, có thêm `CURRENT_SOURCE.json` để ghi source run ID và checksum lúc đưa dữ liệu vào sử dụng. Ngày sao chép theo giờ Asia/Saigon là 18/11/2026, lúc 17:26 với CICIDS2017 và 14:51 với CICDDoS2019. Không dùng tên thư mục `current/` làm định danh thay cho run/hash.
 
-Các notebook baseline FINAL dùng [benchmark_data.py](../src/baseline/benchmark_data.py) để đọc feature của target; notebook TCN đọc `.npy` và history trong SQLite để dựng chuỗi. Cả hai đối chiếu `common_targets.csv`, schema, mapping và checksum của `current/`. Chỉ shuffle thứ tự train targets, giữ thứ tự timestep; không fit scaler bằng validation/test. Các baseline dùng benchmark khác không được đưa vào so sánh này.
+`.npy` chứa feature flow; metadata CSV chứa nhãn và khóa truy vết; SQLite giữ membership/history, nhãn và split; `shards.csv` ánh xạ vị trí và checksum. Không lưu thêm tensor history chồng lấn `[N,F,L]`; loader dựng cửa sổ theo batch từ cùng feature nguồn. [benchmark_data.py](../src/baseline/benchmark_data.py) đọc flow-only; `iter_benchmark_batches` trong `benchmark_200k.py` hỗ trợ flow/history/sequence. Chỉ shuffle train targets, giữ nguyên timestep và tập validation/test.
 
-## 8. Phạm vi và nguồn kết quả FINAL
+`data_reference.json` của 10 baseline FINAL và hai run TCN tổng hợp hiện tại đều tham chiếu đúng source run và common-target hash mới của dataset tương ứng. Liên kết provenance này không thay bước đối soát dự đoán/metrics khi cập nhật kết quả huấn luyện. **Mục 8–14 dưới đây còn giữ nội dung tổng hợp ngày 13/11/2026 trên benchmark 12/13 lớp cũ; không dùng những số liệu đó làm kết quả của preprocess 10/12 lớp hiện tại.**
+
+## 8. Phạm vi và nguồn kết quả FINAL — bản tổng hợp 13/11/2026
+
+> Mục 8–14 giữ nội dung của benchmark cũ: CICIDS2017 12 lớp và CICDDoS2019 13 lớp. Các đường dẫn `FINAL` hiện đã tham chiếu benchmark mới 10/12 lớp; số liệu và các xác nhận đối soát trong phần cũ này chưa được cập nhật lại từ những artifact đó. Không dùng chúng để kết luận chất lượng mô hình trên `current/` hiện tại.
 
 Báo cáo tổng hợp **16 mô hình đã huấn luyện**: Decision Tree, Random Forest, XGBoost, Linear SVM, KNN và A0/A1/A2 trên từng dataset. Mỗi mô hình phân loại đa lớp cho flow target cuối. Các thư mục có timestamp khác không được trộn vào bảng kết quả FINAL.
 
@@ -368,7 +428,7 @@ CICIDS2017: A0 chạy hết 20 epoch; A1 kết thúc ở epoch 20, đồng thờ
 
 Artifact ghi Windows 11 x64, CPU Intel64 Family 6 Model 154, 12 logical CPU, RAM khoảng 15,65 GiB, Python 3.13.14; NumPy 2.5.4, pandas 3.0.6, scikit-learn 1.9.1, XGBoost 3.4.1. TCN chạy NVIDIA GeForce RTX 2050 với PyTorch 2.11.0+cu128, CUDA runtime 12.8; baseline chạy CPU. Đây là phiên bản môi trường ghi trong run, không phải yêu cầu mọi máy phải dùng chính xác phần cứng đó.
 
-## 11. Metric và kết quả tổng hợp
+## 11. Metric và kết quả tổng hợp — benchmark cũ 12/13 lớp
 
 Macro-F1 là trung bình F1 của mọi lớp trong mapping, mỗi lớp có trọng số bằng nhau; đây là metric chính để chọn trial/checkpoint. Weighted-F1 lấy trung bình theo support; Accuracy tính tỷ lệ đúng toàn bộ flow. Macro-Precision/Macro-Recall lấy trung bình từng lớp, không lấy F1 từ cặp precision/recall đã trung bình. BENIGN FPR = số BENIGN bị dự đoán thành bất kỳ attack / tổng BENIGN; càng thấp càng tốt. Balanced Accuracy bằng Macro-Recall ở các split này vì tất cả lớp đều có support. Các trường hợp chia 0 dùng zero_division=0.
 
@@ -514,7 +574,9 @@ Các thời gian sau là phép đo của run đã lưu. Với baseline, cột tr
 
 Checkpoint A2 khoảng 96 KiB, nhỏ hơn RF/XGBoost trong các run này; đây chỉ là file model, không gồm scaler, metadata, runtime PyTorch và bộ đệm lịch sử. Peak CUDA allocated của TCN khoảng 205,6–205,7 MiB, không đại diện toàn bộ VRAM tiến trình/driver. Peak CPU RAM chưa đo; không suy số 0 từ trường null. KNN fit nhanh do giữ mẫu train, nhưng batch prediction test tốn khoảng 12 giây.
 
-## 14. Kết luận thực nghiệm và phạm vi triển khai
+## 14. Kết luận thực nghiệm và phạm vi triển khai — benchmark cũ
+
+Các kết luận về điểm model dưới đây thuộc bản tổng hợp 13/11/2026, chưa áp dụng cho benchmark 10/12 lớp hiện hành.
 
 1. Hai benchmark thu gọn dùng chung targets/splits/feature schema cho baseline và TCN; kết quả FINAL có thể đối chiếu ở mức cùng bài toán và tập đánh giá.
 2. CICIDS2017 subset 12 lớp: RF dẫn đầu về test Macro-F1; A2 chưa vượt RF, dù cải thiện so với A0/A1 và các baseline còn lại. Không kết luận đề tài đã đạt mục tiêu vượt toàn bộ baseline trên cả hai dataset.
@@ -529,7 +591,9 @@ Bước triển khai tiếp theo là kiểm chứng extractor/feature contract, 
 
 ## 15. Bằng chứng và cách truy vết
 
-### 15.1. Notebook và artifact FINAL
+### 15.1. Notebook và artifact FINAL hiện tại
+
+Các liên kết dưới trỏ đến notebook và artifact hiện tại. `data_reference.json` của chúng đã ghi benchmark mới ở mục 1; vì vậy chúng không còn là nguồn để kiểm chứng nguyên trạng các bảng 12/13 lớp lưu từ ngày 13/11 ở mục 8–14. Khi cập nhật phần huấn luyện, cần tổng hợp lại metrics/predictions và nội dung đối soát từ đúng artifact, không chỉ thay run ID hoặc số lớp trong tiêu đề.
 
 | Mô hình | Notebook CICIDS2017 | Notebook CICDDoS2019 | Artifact FINAL |
 | --- | --- | --- | --- |
@@ -542,12 +606,19 @@ Bước triển khai tiếp theo là kiểm chứng extractor/feature contract, 
 
 Baseline: `config.json`, `trials.csv`, `best_metadata.json`, `data_reference.json`, `environment.json`, `run_status.json` ghi cấu hình, lựa chọn và trạng thái. TCN: thêm `comparison.csv`, `validation_comparison.csv`, `class_weights.csv`, `window_config.json`, `ablation_deltas.json`; mỗi variant có `epochs.csv`, `resources.json`, `best_metadata.json` và `best_model.pt`.
 
-Metrics được lấy từ `validation_metrics.json` / `test_metrics.json`; từng lớp từ `*_per_class.csv`; đối chiếu target từ `*_predictions.csv`; confusion matrix từ `*_confusion_counts.csv` và `*_confusion_normalized.csv`. TCN còn có `*_by_valid_length.csv` và hình learning curve/confusion matrix. Các file này cho phép kiểm tra số liệu báo cáo mà không train lại.
+Metrics được lấy từ `validation_metrics.json` / `test_metrics.json`; từng lớp từ `*_per_class.csv`; đối chiếu target từ `*_predictions.csv`; confusion matrix từ `*_confusion_counts.csv` và `*_confusion_normalized.csv`. TCN còn có `*_by_valid_length.csv` và hình learning curve/confusion matrix. Các file này là nguồn để cập nhật và đối soát phần kết quả trên benchmark mới mà không cần train lại chỉ để viết báo cáo.
 
 ### 15.2. Bằng chứng preprocess đang sử dụng
 
 | Nội dung | CICIDS2017 current | CICDDoS2019 current |
 | --- | --- | --- |
+| CURRENT_SOURCE.json | [CURRENT_SOURCE.json](../data/processed/cicids2017/current/CURRENT_SOURCE.json) | [CURRENT_SOURCE.json](../data/processed/cicddos2019/current/CURRENT_SOURCE.json) |
+| run_config.json | [run_config.json](../data/processed/cicids2017/current/run_config.json) | [run_config.json](../data/processed/cicddos2019/current/run_config.json) |
+| label_scope.json | [label_scope.json](../data/processed/cicids2017/current/label_scope.json) | [label_scope.json](../data/processed/cicddos2019/current/label_scope.json) |
+| label_mapping.json | [label_mapping.json](../data/processed/cicids2017/current/label_mapping.json) | [label_mapping.json](../data/processed/cicddos2019/current/label_mapping.json) |
+| feature_schema.json | [feature_schema.json](../data/processed/cicids2017/current/feature_schema.json) | [feature_schema.json](../data/processed/cicddos2019/current/feature_schema.json) |
+| window_config.json | [window_config.json](../data/processed/cicids2017/current/window_config.json) | [window_config.json](../data/processed/cicddos2019/current/window_config.json) |
+| common_targets.csv | [common_targets.csv](../data/processed/cicids2017/current/common_targets.csv) | [common_targets.csv](../data/processed/cicddos2019/current/common_targets.csv) |
 | data_gate.json | [data_gate.json](../data/processed/cicids2017/current/reports/data_gate.json) | [data_gate.json](../data/processed/cicddos2019/current/reports/data_gate.json) |
 | row_cleaning.json | [row_cleaning.json](../data/processed/cicids2017/current/reports/row_cleaning.json) | [row_cleaning.json](../data/processed/cicddos2019/current/reports/row_cleaning.json) |
 | excluded_labels.csv | [excluded_labels.csv](../data/processed/cicids2017/current/reports/excluded_labels.csv) | [excluded_labels.csv](../data/processed/cicddos2019/current/reports/excluded_labels.csv) |
@@ -557,4 +628,6 @@ Metrics được lấy từ `validation_metrics.json` / `test_metrics.json`; t�
 | leakage_checks.json | [leakage_checks.json](../data/processed/cicids2017/current/reports/leakage_checks.json) | [leakage_checks.json](../data/processed/cicddos2019/current/reports/leakage_checks.json) |
 | readiness.json | [readiness.json](../data/processed/cicids2017/current/reports/readiness.json) | [readiness.json](../data/processed/cicddos2019/current/reports/readiness.json) |
 
-Source run IDs và hash common targets ở mục 1/6 vẫn là định danh benchmark; thư mục `current/` giúp đường dẫn notebook ổn định. Muốn tái lập cần giữ raw/source hashes, cấu hình chụp trong run, toàn bộ dataset current và artifact model. Tên `FINAL` là nhãn thư mục kết quả, không thay cho checksum hoặc bằng chứng nhiều lần chạy độc lập.
+Source run IDs và hash common targets ở mục 1/6 là định danh benchmark hiện hành; thư mục `current/` giúp đường dẫn notebook ổn định. Các báo cáo bổ sung gồm `row_quality_by_label.csv`, `cleaning_summary.csv` và `storage_report.json`. Muốn tái lập cần giữ raw/source hashes, cấu hình chụp trong run, toàn bộ benchmark và artifact model tương ứng. Tên `FINAL` là nhãn thư mục kết quả, không thay cho checksum hoặc bằng chứng nhiều lần chạy độc lập.
+
+Căn cứ phương pháp: [thiết kế preprocess/chia tập](03_tien_xu_ly_va_chia_tap.md), [baseline và history](04_mo_hinh_baseline.md), [TCN/mask](05_tcn_mo_rong.md), [đánh giá và giới hạn benchmark](06_danh_gia_va_bao_cao.md), [feature contract PCAP](07_pcap_va_trich_xuat_dac_trung.md) và [triển khai Linux](10_trien_khai_realtime_linux.md). Các tài liệu thiết kế có nội dung từ ngày 12/11; khi mô tả số lớp, seed và dữ liệu thực chạy, báo cáo này dùng quyết định nhãn ngày 17/11 cùng code và snapshot của hai run hiện hành.
