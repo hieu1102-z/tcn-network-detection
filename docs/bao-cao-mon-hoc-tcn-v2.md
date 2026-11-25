@@ -585,7 +585,7 @@ EDA quét toàn bộ 8 CSV CICIDS2017 và 11 CSV CICDDoS2019, đọc lần lư�
 
 Số file, số record, nhãn, missing, Inf và giá trị âm là thống kê toàn nguồn đã quét. Count hữu hạn, mean, std, min và max cũng được tổng hợp streaming trên toàn nguồn; std dùng ddof=1. Các phân vị, Pearson, ngoại lai và hình tổng quan tính trên mẫu. Thống kê theo lớp tính trên mẫu phân tầng, có thể giữ toàn bộ lớp nhỏ. Mẫu EDA 200.000 record phục vụ khảo sát; benchmark gần 200.000 target được tạo ở giai đoạn sau có mục đích và thành phần khác.
 
-Nguồn số liệu của mục này là [báo cáo tổng hợp EDA](reports/EDA.md), các bảng và hình dưới `reports/<dataset>/eda/all/`. Các kết luận chỉ áp dụng cho CSV cục bộ đã quét, không mặc định bao phủ toàn bộ bản phát hành dataset.
+Các kết luận chỉ áp dụng cho CSV cục bộ đã quét, không mặc định bao phủ toàn bộ bản phát hành dataset.
 
 *Bảng 3.2. Tổng quan hai nguồn dữ liệu trong khảo sát EDA*
 
@@ -823,7 +823,7 @@ Hai dataset có phân bố khác nhau mạnh nên được xử lý và huấn l
 
 ### 3.3.1. Phạm vi nhãn và phiên bản benchmark
 
-Quy trình dùng method `within-capture-block-component-200k-v2`, tạo hai benchmark độc lập với tổng mục tiêu 200.000 target mỗi bộ và tỷ lệ train/validation/test 70/15/15. Theo [báo cáo tiền xử lý](reports/preprocess.md), CICIDS2017 dùng source run `20261118T171644-28c13510`, CICDDoS2019 dùng `20261117T200149-24f34b6d`. Hai bộ đã được đưa vào `current/` ngày 18/11/2026; run ID và checksum xác định phiên bản, tên `current/` chỉ là đường dẫn ổn định.
+Quy trình tạo hai benchmark độc lập với tổng mục tiêu 200.000 target mỗi bộ và tỷ lệ train/validation/test 70/15/15.
 
 *Bảng 3.10. Các nhãn bị loại khỏi phạm vi benchmark chính và căn cứ lựa chọn*
 
@@ -836,7 +836,7 @@ Quy trình dùng method `within-capture-block-component-200k-v2`, tạo hai benc
 | CICIDS2017 | Web Attack - Brute Force | 1.507 | Benchmark 12 lớp trước đó có 210/213 target validation/test, chỉ 4/4 component |
 | CICDDoS2019 | WebDDoS | 439 | Benchmark 13 lớp trước đó có 16/30 target validation/test, chỉ 1/2 component |
 
-Ba nhãn đầu CICIDS2017 đã được loại theo quyết định 12/11; XSS, Web Attack - Brute Force và WebDDoS được loại bổ sung theo quyết định 17/11. Tổng ngoài phạm vi là 2.227 dòng CICIDS2017 và 439 dòng CICDDoS2019. Đây là count nguồn, không phải số target chỉ cần trừ khỏi benchmark cũ. Bộ lọc được đặt sau chuẩn hóa alias, trước cleaning feature, dựng block, sampling và split; nhãn loại được đếm riêng, raw được giữ nguyên.
+Tổng ngoài phạm vi là 2.227 dòng CICIDS2017 và 439 dòng CICDDoS2019. Đây là count nguồn, không phải số target chỉ cần trừ khỏi benchmark cũ. Bộ lọc được đặt sau chuẩn hóa alias, trước cleaning feature, dựng block, sampling và split; nhãn loại được đếm riêng, raw được giữ nguyên.
 
 Quyết định thu hẹp phục vụ khả năng đánh giá theo số mẫu/nhóm, không chứng minh các lớp bị loại sai hoặc không thể học. Do đã xem các thí nghiệm cũ trước khi chốt phạm vi mới, báo cáo công bố thay đổi này và chỉ so các mô hình đã chạy lại trên cùng benchmark mới. EDA vẫn giữ đủ nhãn nguồn; metric từ đây trở đi áp dụng cho 10/12 lớp được giữ, đều gồm BENIGN.
 
@@ -845,8 +845,6 @@ Quyết định thu hẹp phục vụ khả năng đánh giá theo số mẫu/nh
 `src/preprocess.py` nhận CLI; `benchmark_200k.py` thực hiện cleaning, sampling, split, cửa sổ và các gate; `compact_index.py` dùng SQLite cho metadata gọn. Hai run đọc toàn bộ raw theo chunk 25.000 record, shard tối đa 25.000 dòng, `max_fit_gib=4`, `min_free_gib=1`, `pilot=false`, `all_rows=true`. Seed sampling/split là 30 ở CICIDS2017 và 42 ở CICDDoS2019, phân biệt với seed huấn luyện baseline.
 
 Luồng thực hiện gồm khóa config và hash nguồn → gán record index → chuẩn hóa/lọc nhãn và cleaning → sort metadata/dựng block → chọn nguyên block theo quota → đọc lại feature được chọn/tính fingerprint → nối component/chia split → dựng target/history → fit biến đổi chỉ trên train → xuất shard/manifest và nghiệm thu. Source hash được đối chiếu giữa các lượt đọc để phát hiện raw thay đổi.
-
-Index toàn nguồn chỉ lưu metadata gọn và ID số cho capture/host. Vector feature và fingerprint chỉ tính cho selected flows ở lượt sau, giảm dữ liệu trung gian cho hơn 50 triệu record CICDDoS2019. `nrows=100000` trong snapshot bị bỏ qua khi `all_rows=true`; `train_budget=50000` thuộc track khác, không làm giảm số dòng fit của benchmark-200k. `max_fit_gib` là giới hạn ước tính cấp phát khi fit, chưa phải RSS cứng của tiến trình.
 
 ### 3.3.3. Chính sách làm sạch và đối soát số dòng
 
@@ -885,7 +883,7 @@ Các count lỗi ô được tổng hợp trên nguồn trong phạm vi, chưa p
 
 ### 3.3.4. Kết quả chuẩn hóa thời gian và dựng block
 
-CICIDS2017 dùng rule `cicids-daytime-v1`: parse ngày/tháng/năm trong khoảng 03–07/07/2017, chấp nhận chuỗi có hoặc không có giây; giờ 1–5 được giả định thành 13–17, giờ 8–12 giữ nguyên, các giờ ngoài rule bị loại. CICDDoS2019 dùng `cicddos-local-20181201-v1`, giữ ngày ISO 2018-12-01 của CSV cục bộ, không suy ngày từ tên archive/dataset.
+CICIDS2017: parse ngày/tháng/năm trong khoảng 03–07/07/2017, chấp nhận chuỗi có hoặc không có giây; giờ 1–5 được giả định thành 13–17, giờ 8–12 giữ nguyên, các giờ ngoài rule bị loại. CICDDoS2019: giữ ngày ISO 2018-12-01 của CSV cục bộ, không suy ngày từ tên archive/dataset.
 
 Capture ID được lấy theo ngày timestamp đã parse. Trong cùng capture và host đích, flow được sắp theo end estimate = Timestamp + Flow Duration; hòa thời gian dùng source hash và raw record index. Timezone lưu `capture-local-naive`, time validation là `accepted_approximate`. Thứ tự này có thể tái lập nhưng chưa phải chronology packet chính xác hoặc UTC đã xác minh.
 
@@ -1437,8 +1435,6 @@ Bổ sung attention + CE không weight, đối chứng không history và thí n
 
 [4] scikit-learn developers. *Metrics and scoring quantifying the quality of predictions*. [nguồn](https://scikit-learn.org/stable/modules/model_evaluation.html). Truy cập ngày 13/11/2026.
 
-[5] Tài liệu và kết quả thực nghiệm của dự án. [Báo cáo EDA](reports/EDA.md), [báo cáo tiền xử lý](reports/preprocess.md), [báo cáo huấn luyện và đánh giá](reports/Train.md), benchmark `current/` và các run `FINAL`, cập nhật ngày 19/11/2026.
-
 # PHỤ LỤC
 
 ## Phụ lục A Danh sách đặc trưng và phạm vi nhãn
@@ -1470,37 +1466,9 @@ CICIDS2017 giữ BENIGN, Bot, DDoS, DoS GoldenEye, DoS Hulk, DoS Slowhttptest, D
 
 CICDDoS2019 giữ BENIGN, DrDoS_DNS, DrDoS_LDAP, DrDoS_MSSQL, DrDoS_NetBIOS, DrDoS_NTP, DrDoS_SNMP, DrDoS_SSDP, DrDoS_UDP, Syn, TFTP và UDP-lag; loại WebDDoS với 439 dòng nguồn. Lý do support/nhóm được trình bày ở mục 3.3.1, đối chiếu label_scope.json cùng run; không relabel nhãn loại sang BENIGN/OTHER.
 
-## Phụ lục B Chỉ mục dữ liệu và kết quả
+## Phụ lục B Hướng dẫn tái lập tiền xử lý và huấn luyện
 
-### B.1. Benchmark sử dụng
-
-| Dataset | Source run | Dữ liệu đang sử dụng |
-| --- | --- | --- |
-| CICIDS2017 | `20261118T171644-28c13510` | [current](../data/processed/cicids2017/current/) |
-| CICDDoS2019 | `20261117T200149-24f34b6d` | [current](../data/processed/cicddos2019/current/) |
-
-### B.2. Notebook và run FINAL
-
-| Mô hình | Notebook 2017 | Notebook 2019 | FINAL 2017 | FINAL 2019 |
-| --- | --- | --- | --- | --- |
-| DT | [notebook](../notebooks/baseline/01_decision_tree_cicids2017.ipynb) | [notebook](../notebooks/baseline/01_decision_tree_cicddos2019.ipynb) | [artifact](../artifacts/baseline/cicids2017/decision_tree/FINAL/) | [artifact](../artifacts/baseline/cicddos2019/decision_tree/FINAL/) |
-| RF | [notebook](../notebooks/baseline/02_random_forest_cicids2017.ipynb) | [notebook](../notebooks/baseline/02_random_forest_cicddos2019.ipynb) | [artifact](../artifacts/baseline/cicids2017/random_forest/FINAL/) | [artifact](../artifacts/baseline/cicddos2019/random_forest/FINAL/) |
-| XGBoost | [notebook](../notebooks/baseline/03_xgboost_cicids2017.ipynb) | [notebook](../notebooks/baseline/03_xgboost_cicddos2019.ipynb) | [artifact](../artifacts/baseline/cicids2017/xgboost/FINAL/) | [artifact](../artifacts/baseline/cicddos2019/xgboost/FINAL/) |
-| Linear SVM | [notebook](../notebooks/baseline/04_svm_cicids2017.ipynb) | [notebook](../notebooks/baseline/04_svm_cicddos2019.ipynb) | [artifact](../artifacts/baseline/cicids2017/svm/FINAL/) | [artifact](../artifacts/baseline/cicddos2019/svm/FINAL/) |
-| KNN | [notebook](../notebooks/baseline/05_knn_cicids2017.ipynb) | [notebook](../notebooks/baseline/05_knn_cicddos2019.ipynb) | [artifact](../artifacts/baseline/cicids2017/knn/FINAL/) | [artifact](../artifacts/baseline/cicddos2019/knn/FINAL/) |
-| TCN A0/A1/A2 | [notebook](../notebooks/TCN/TCN-cicids2017.ipynb) | [notebook](../notebooks/TCN/TCN-cicddos2019.ipynb) | [artifact](../artifacts/tcn/cicids2017/tcn_comparison/FINAL/) | [artifact](../artifacts/tcn/cicddos2019/tcn_comparison/FINAL/) |
-
-### B.3. Thành phần bằng chứng
-
-Các báo cáo nguồn là [EDA](reports/EDA.md), [tiền xử lý](reports/preprocess.md) và [huấn luyện](reports/Train.md). Chỉ mục artifact và checksum trong các tài liệu này dùng để truy vết số liệu; bản v2 không tạo một lần thực nghiệm mới.
-
-`config.json` và `trials.csv` mô tả cấu hình cùng các lần thử; `best_metadata.json` cho biết trial hoặc epoch được chọn. `data_reference.json` xác định nguồn dữ liệu và checksum. `*_metrics.json`, `*_per_class.csv`, `*_confusion_counts.csv` và `*_predictions.csv` lần lượt lưu metric, chi tiết lớp, confusion matrix và dự đoán từng target. TCN có thêm `epochs.csv`, `resources.json`, `class_weights.csv` và `*_by_valid_length.csv`.
-
-Theo trạng thái được mô tả trong báo cáo Train, các bảng comparison.csv TCN còn ghi test_status=not_evaluated khi tổng hợp, trong khi từng A0/A1/A2 đã có test_metrics, predictions, test_protocol và run_status ghi đủ ba tested_models, test_completed=true. Vì vậy, kết quả được lấy trực tiếp trong từng thư mục model và gắn với best checkpoint; bảng tổng hợp chưa cập nhật không được dùng để kết luận chưa test. Đây là trạng thái được ghi trong tài liệu nguồn, không phải xác nhận lại trạng thái hiện tại của từng file trong lần biên soạn v2.
-
-## Phụ lục C Hướng dẫn tái lập tiền xử lý và huấn luyện
-
-### C.1. Lệnh tạo benchmark
+### B.1. Lệnh tạo benchmark
 
 Hai lệnh dưới là lệnh tương đương các tham số chính của snapshot preprocess, không phải bản ghi nguyên văn lệnh lịch sử; lần biên soạn v2 không chạy lại các lệnh này. Seed sampling/split là 30 cho CICIDS2017 và 42 cho CICDDoS2019. Khi tái lập cần sử dụng đúng raw, cấu hình và phạm vi nhãn tương ứng với source run đã ghi.
 
@@ -1510,62 +1478,16 @@ Hai lệnh dưới là lệnh tương đương các tham số chính của snaps
 .\.venv\Scripts\python.exe src\preprocess.py --mode benchmark-200k --dataset cicddos2019 --config configs\preprocessing\cicddos2019-200k.json --all-rows --total-samples 200000 --chunk 25000 --seed 42 --max-fit-gib 4
 ```
 
-### C.2. Trình tự chạy notebook
+### B.2. Trình tự chạy notebook
 
 Sau khi benchmark được đưa vào `current/`, người thực hiện đặt đường dẫn DATA_DIR, HELPER_DIR và ARTIFACTS_DIR trong cell cấu hình. Baseline đọc feature target và chạy các trial; TCN kiểm tra metadata, chuẩn bị scaler, dựng chuỗi rồi chạy lần lượt các cell A0, A1 và A2. Các cell đánh giá dùng checkpoint được chọn từ validation. Lần chạy mới cần một run ID riêng để bảo toàn kết quả cũ.
 
-## Phụ lục D Bằng chứng triển khai Linux
+## Phụ lục C Bằng chứng triển khai Linux
 
-### D.1. Phiên bản và cấu hình extractor
+### C.1. Phiên bản và cấu hình extractor
 
 Nguồn môi trường là output uname, os-release, phiên bản Python/thư viện và preflight do người triển khai cung cấp: Kali Rolling 2026.2 x86_64 trong VMware, Python 3.13.12, PyTorch 2.11.0+cpu và libpcap 1.11.0. Interface eth0 có IPv4 192.168.142.129; contract legacy-captured-tail-v1. Timeout flow 120 giây, reorder packet 1 giây, watermark flow 121 giây, không lưu payload/PCAP. Hướng dẫn lệnh vận hành nằm tại [LINUX.md](../model_depoy/docs/LINUX.md).
 
-### D.2. Kết quả đối chiếu flow và đặc trưng
-
-Chưa có báo cáo parity PCAP–CSV hoặc đối chiếu logits cùng đầu vào Windows–Linux. Worker smoke đã trả ready=true với hai bundle, mỗi bundle xác minh 13 file theo manifest và dự đoán mẫu cho A0/A1/A2. Kết quả này kiểm tra khả năng nạp và suy luận, không chứng minh ngữ nghĩa feature Live tương đương dữ liệu train. Hai bundle là hai pipeline độc lập; mỗi phiên chọn một dataset/model.
-
-### D.3. Cấu hình detector và kịch bản lab
+### C.2. Cấu hình detector và kịch bản lab
 
 Phiên thật dùng CICIDS2017/A2, eth0, libpcap và quyền CAP_NET_RAW tạm thời cho tiến trình dưới người dùng Kali. Không chạy toàn bộ ứng dụng dưới root và không thay capability lâu dài của Python. Web nghe localhost:8765. Người vận hành Start, theo dõi kết quả tăng trước Stop và kết thúc phiên; chưa có nhãn tấn công lab độc lập.
-
-### D.4. Log cảnh báo và số liệu vận hành
-
-Summary do người triển khai cung cấp được đọc tại `runtime/live/20261121-4d6e529f87f2/summary.json` trên máy Kali. Các trường chính được trích để truy vết bảng 3.35–3.36:
-
-```json
-{
-  "id": "20261121-4d6e529f87f2",
-  "dataset": "cicids2017",
-  "model": "A2_tcn_attention",
-  "backend": "libpcap",
-  "platform": "Linux",
-  "mode": "predict_experimental",
-  "feature_contract": "legacy-captured-tail-v1",
-  "started_at": "2026-11-21T12:19:41.966369+00:00",
-  "ended_at": "2026-11-21T12:24:44.490713+00:00",
-  "status": "completed",
-  "session_quality": "no_reported_loss",
-  "complete": true,
-  "packet_count": 337,
-  "parsed_packets": 337,
-  "flow_count": 44,
-  "prediction_count": 44,
-  "skipped_flows": 0,
-  "drops": 0,
-  "distribution": {"DoS Hulk": 2, "BENIGN": 42},
-  "pending_flows": 0,
-  "active_flows": 0,
-  "queue_bytes": 0,
-  "max_queue_bytes": 58881,
-  "queue_lag_ms": 0.951,
-  "cpu_percent": 24.471,
-  "rss_bytes": 477147136,
-  "rss_kind": "current",
-  "prediction_latency_ms": {"samples": 44, "p50": 121307.676, "p95": 122460.518},
-  "end_to_end_latency_ms": {"samples": 44, "p50": 121400.125, "p95": 174307.29},
-  "inference_batch_ms": {"samples": 22, "p50": 179.062, "p95": 513.861},
-  "error": null
-}
-```
-
-Đây là trích đoạn từ summary đã cung cấp, không phải một phiên mới được chạy khi cập nhật báo cáo. File runtime của máy Kali không được nhập vào repository hoặc ZIP. Log chẩn đoán trên máy Kali khác là model-worker-debug.log (SIGFPE ở Conv1d) và model-worker-no-mkldnn.log (người triển khai báo mã thoát 0); chưa có kết quả Live thành công trên máy này sau sửa. Mục 3.9 phân biệt các máy và mức bằng chứng để tránh coi một lần chẩn đoán đạt là nghiệm thu toàn bộ triển khai.
