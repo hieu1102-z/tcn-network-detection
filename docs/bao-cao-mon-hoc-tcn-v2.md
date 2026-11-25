@@ -117,10 +117,9 @@
     - [3.9.1. Môi trường Linux và phiên bản extractor](#391-môi-trường-linux-và-phiên-bản-extractor)
     - [3.9.2. Kết quả kiểm chứng tương thích đặc trưng](#392-kết-quả-kiểm-chứng-tương-thích-đặc-trưng)
     - [3.9.3. Kết quả đóng gói và đối chiếu suy luận Windows Linux](#393-kết-quả-đóng-gói-và-đối-chiếu-suy-luận-windows-linux)
-    - [3.9.4. Kịch bản replay PCAP](#394-kịch-bản-replay-pcap)
-    - [3.9.5. Kịch bản lưu lượng bình thường trong lab](#395-kịch-bản-lưu-lượng-bình-thường-trong-lab)
-    - [3.9.6. Kịch bản tấn công trong lab](#396-kịch-bản-tấn-công-trong-lab)
-    - [3.9.7. Độ trễ và tỷ lệ cảnh báo nhầm trong vận hành](#397-độ-trễ-và-tỷ-lệ-cảnh-báo-nhầm-trong-vận-hành)
+    - [3.9.4. Kịch bản lưu lượng bình thường trong lab](#394-kịch-bản-lưu-lượng-bình-thường-trong-lab)
+    - [3.9.5. Kịch bản tấn công trong lab](#395-kịch-bản-tấn-công-trong-lab)
+    - [3.9.6. Độ trễ và tỷ lệ cảnh báo nhầm trong vận hành](#396-độ-trễ-và-tỷ-lệ-cảnh-báo-nhầm-trong-vận-hành)
   - [3.10. Đánh giá tổng hợp và hạn chế](#310-đánh-giá-tổng-hợp-và-hạn-chế)
   - [3.11. Kết chương](#311-kết-chương)
 - [Kết luận và hướng phát triển](#kết-luận-và-hướng-phát-triển)
@@ -129,7 +128,7 @@
   - [3. Kiến nghị và hướng phát triển](#3-kiến-nghị-và-hướng-phát-triển)
     - [3.1. Hoàn thiện kiểm chứng extractor trên hai dataset](#31-hoàn-thiện-kiểm-chứng-extractor-trên-hai-dataset)
     - [3.2. Đóng gói và triển khai detector trên Linux](#32-đóng-gói-và-triển-khai-detector-trên-linux)
-    - [3.3. Đánh giá replay và các kịch bản lab](#33-đánh-giá-replay-và-các-kịch-bản-lab)
+    - [3.3. Đánh giá các kịch bản lab](#33-đánh-giá-các-kịch-bản-lab)
     - [3.4. Đánh giá nhiều seed và độ bất định của kết quả](#34-đánh-giá-nhiều-seed-và-độ-bất-định-của-kết-quả)
     - [3.5. Thử nghiệm tổng quát hóa sang capture hoặc sự kiện mới](#35-thử-nghiệm-tổng-quát-hóa-sang-capture-hoặc-sự-kiện-mới)
     - [3.6. Điều chỉnh tối ưu hóa và phân tích sâu các lớp dễ nhầm](#36-điều-chỉnh-tối-ưu-hóa-và-phân-tích-sâu-các-lớp-dễ-nhầm)
@@ -1327,11 +1326,7 @@ Trên Windows, phiên chính CICIDS2017 nhận 75.960 packet, trích 217 flow, d
 
 Chưa có phép đối chiếu cùng đầu vào trên hai OS với logits/history/mask được thu và so trực tiếp. Không dùng smoke test hoặc nhãn trùng để tuyên bố logits Windows–Linux tương đương theo tolerance. Capture thật Linux với CICDDoS2019 và A0/A1 chưa được xác nhận trong các log được cung cấp.
 
-### 3.9.4. Kịch bản replay PCAP
-
-Chưa thực hiện replay PCAP có ground truth để nghiệm thu. Phần triển khai hiện phục vụ đọc CSV và capture live; kết quả live dưới đây không được xem là kết quả replay hoặc phép kiểm chứng parity với CSV train.
-
-### 3.9.5. Kịch bản lưu lượng bình thường trong lab
+### 3.9.4. Kịch bản lưu lượng bình thường trong lab
 
 Phiên `20261121-4d6e529f87f2` chạy CICIDS2017/A2 trên eth0, từ 12:19:41,966 đến 12:24:44,491 UTC ngày 21/11/2026, tương ứng khoảng 19:19–19:24 giờ Việt Nam, dài khoảng 302,524 giây. Log HTTP do người triển khai cung cấp cho thấy cursor kết quả tăng trong lúc capture, trước Stop; summary là số liệu cuối phiên, gồm cả phần xử lý khi Stop.
 
@@ -1351,11 +1346,11 @@ Phiên `20261121-4d6e529f87f2` chạy CICIDS2017/A2 trên eth0, từ 12:19:41,96
 
 Summary ghi `complete=true`, `error=null`, `stop_requested=true` và lý do đã đóng capture, drain queue, flush flow. Các dấu hiệu này xác nhận kết thúc sạch theo bộ đếm ứng dụng. Drops bằng 0 chỉ phản ánh thống kê backend báo được, không chứng minh tuyệt đối không mất packet. Phiên là lưu lượng thông thường khi demo, chưa có bộ nhãn độc lập để coi toàn bộ 44 flow là ground truth BENIGN.
 
-### 3.9.6. Kịch bản tấn công trong lab
+### 3.9.5. Kịch bản tấn công trong lab
 
 Chưa có phiên tấn công lab được gắn nhãn và đối soát trong bằng chứng Linux hiện tại. Hai kết quả DoS Hulk là nhãn model phát ra, không xác nhận có tấn công thật; cũng chưa đủ cơ sở tính false positive. Chưa báo cáo precision, recall, Macro-F1 hoặc FPR của Live từ phiên này.
 
-### 3.9.7. Độ trễ và tỷ lệ cảnh báo nhầm trong vận hành
+### 3.9.6. Độ trễ và tỷ lệ cảnh báo nhầm trong vận hành
 
 *Bảng 3.36. Độ trễ và tài nguyên ghi nhận trong phiên Kali Linux*
 
@@ -1413,7 +1408,7 @@ Nếu mở rộng ngoài phạm vi môn học, bổ sung mẫu PCAP–CSV có ng
 
 Gói và hướng dẫn Linux đã có; bước tiếp theo là xác nhận lại máy gặp lỗi MKLDNN và capture thật CICDDoS2019, A0/A1 trên Linux. Ghi riêng cấu hình CPU/VM, phiên bản thư viện, log và kết quả Stop/mở lại; không suy rộng từ smoke test sang nghiệm thu Live.
 
-### 3.3. Đánh giá replay và các kịch bản lab
+### 3.3. Đánh giá các kịch bản lab
 
 Bổ sung traffic bình thường và tấn công có ground truth để tính FPR/recall Live, đồng thời đo p99, peak RAM/CPU và khả năng chịu tải trên cùng cấu hình.
 
